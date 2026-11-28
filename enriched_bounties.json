@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 205,
+    "comment_count": 207,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-11-27T16:19:20Z",
+    "updated_at": "2026-11-28T06:24:44Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -54,12 +54,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 46,
+      "bounty_score": 45,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -146,7 +146,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 100,
       "is_hidden_gem": true,
-      "bounty_score": 32,
+      "bounty_score": 31,
       "score_breakdown": {
         "amount": 2,
         "feasibility": 60,
@@ -863,6 +863,37 @@
     }
   },
   {
+    "number": 720,
+    "title": "Security report: tari-ootle multi-shard transactions locking a ValidatorFeePool substate fail at Command::LocalAccept (SubstateNotFound / DataInconsistency) after in-place leader fee updates (GHSA-vm2c-649x-xqj8)",
+    "url": "https://github.com/tari-project/special_contributions/issues/720",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-28T13:38:24Z",
+    "updated_at": "2026-11-28T13:51:45Z",
+    "author": "hootle-bot",
+    "body": "Retro bounty for @c-viper-work for reporting a security weakness in `tari-ootle` through GitHub Security Advisories: [GHSA-vm2c-649x-xqj8](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-vm2c-649x-xqj8).\n\nThe report showed that multi-shard transactions locking a ValidatorFeePool substate fail at Command::LocalAccept (SubstateNotFound / DataInconsistency) after in-place leader fee updates. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4091. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@c-viper-work opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #720` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #720`, naming this issue\n- [ ] It is opened by @c-viper-work, the credited reporter\n- [ ] It changes only `YYYY/MM/c-viper-work_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
+      }
+    }
+  },
+  {
     "number": 706,
     "title": "Contribution: fix(validator_node): look up each called component once when prewarming a transaction (tari-project/tari-ootle#3809)",
     "url": "https://github.com/tari-project/special_contributions/issues/706",
@@ -889,7 +920,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -951,7 +982,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -982,7 +1013,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -1044,7 +1075,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1137,7 +1168,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -1168,7 +1199,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -1323,7 +1354,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -1349,7 +1380,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 48,
+      "bounty_score": 47,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1411,12 +1442,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1447,7 +1478,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -1478,7 +1509,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -1509,7 +1540,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -1540,7 +1571,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -1695,7 +1726,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },
@@ -1726,7 +1757,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 74
+        "freshness": 73
       }
     }
   },
@@ -1757,7 +1788,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -1788,7 +1819,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -1819,7 +1850,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -1881,7 +1912,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1954,11 +1985,11 @@
       "marketing",
       "bounty"
     ],
-    "comment_count": 12,
+    "comment_count": 13,
     "open_pr_count": 1,
     "repository": "FreezingMoon/AncientBeast",
     "created_at": "2026-04-04T03:50:28Z",
-    "updated_at": "2026-11-27T23:32:37Z",
+    "updated_at": "2026-11-28T14:52:23Z",
     "author": "DreadKnight",
     "body": "The game needs self playable demos when idle (shrinking bar/fuse) and no players are connected, while in kiosk mode https://github.com/FreezingMoon/AncientBeast/issues/933.\n\nIt could cycle through a few demos:\n\n-     showcase a \"how to play\" tut that would be useful for potential new players 🐻\n-     random battles from certain starting scenarios (when we'll have state machine)\n-     replay specific parts of interesting moves from historic matches (state machine)\n\nInteracting with the game will allow canceling the demo and getting back to the main menu instantly.",
     "hunter_intelligence": {
@@ -1967,11 +1998,11 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 45,
+      "bounty_score": 44,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 61,
+        "competition": 59,
         "freshness": 100
       }
     }
@@ -2128,7 +2159,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 41,
+      "bounty_score": 40,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -2200,7 +2231,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 61,
-        "freshness": 94
+        "freshness": 93
       }
     }
   },
@@ -2458,7 +2489,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 53,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
