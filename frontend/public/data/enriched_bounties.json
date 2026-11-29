@@ -89,7 +89,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 74
+        "freshness": 73
       }
     }
   },
@@ -1939,7 +1939,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 25,
-        "freshness": 36
+        "freshness": 35
       }
     }
   },
@@ -2166,7 +2166,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -2428,6 +2428,70 @@
         "feasibility": 60,
         "competition": 77,
         "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 994,
+    "title": "player coded cursor sprites [bounty: 20 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/994",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "bounty"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2016-05-30T07:14:50Z",
+    "updated_at": "2026-11-29T00:22:20Z",
+    "author": "DreadKnight",
+    "body": "The `interface/cursor.png` should be color coded for each player, at least the circle part.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
+      }
+    }
+  },
+  {
+    "number": 700,
+    "title": "time panic [bounty: 9 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/700",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "bounty"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2014-02-03T21:48:38Z",
+    "updated_at": "2026-11-29T01:13:31Z",
+    "author": "DreadKnight",
+    "body": "When a finite time pool is picked, the close icon from the full screen views should be glowing (but hopefully not the frame itself).",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
       }
     }
   },
