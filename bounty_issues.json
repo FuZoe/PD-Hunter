@@ -1369,22 +1369,6 @@
     "body": "When a finite time pool is picked, the close icon from the full screen views should be glowing (but hopefully not the frame itself)."
   },
   {
-    "number": 1748,
-    "title": "rock genre original sound tracks [bounty: 40 XTR per composition or 5 per find]",
-    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1748",
-    "state": "open",
-    "labels": [
-      "audio"
-    ],
-    "comment_count": 16,
-    "open_pr_count": 1,
-    "repository": "FreezingMoon/AncientBeast",
-    "created_at": "2020-08-18T13:02:07Z",
-    "updated_at": "2026-11-05T10:51:33Z",
-    "author": "DreadKnight",
-    "body": "There should be an alternative playlist for the game with rock music (probably no vocals at all or next to none).\r\nWe'll need at least 5 good rock type of tracks to get things going with this, under CC-BY-SA 4.0 licensing, requiring project to be mentioned and linked, along with artist."
-  },
-  {
     "number": 2032,
     "title": "user log-in via reown [bounty: 444 XTR]",
     "url": "https://github.com/FreezingMoon/AncientBeast/issues/2032",
@@ -1402,5 +1386,21 @@
     "updated_at": "2026-06-15T22:33:23Z",
     "author": "DreadKnight",
     "body": "Should be able to log into the game using web3 accounts or various crypto wallets.\r\nOne of the best ways to do so nowadays is https://reown.com\r\n\r\nRelated issue: #2632"
+  },
+  {
+    "number": 1748,
+    "title": "rock genre original sound tracks [bounty: 40 XTR per composition or 5 per find]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1748",
+    "state": "open",
+    "labels": [
+      "audio"
+    ],
+    "comment_count": 16,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2020-08-18T13:02:07Z",
+    "updated_at": "2026-11-05T10:51:33Z",
+    "author": "DreadKnight",
+    "body": "There should be an alternative playlist for the game with rock music (probably no vocals at all or next to none).\r\nWe'll need at least 5 good rock type of tracks to get things going with this, under CC-BY-SA 4.0 licensing, requiring project to be mentioned and linked, along with artist."
   }
 ]

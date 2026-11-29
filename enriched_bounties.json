@@ -177,12 +177,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 43,
+      "bounty_score": 42,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 57,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -213,7 +213,7 @@
         "amount": 40,
         "feasibility": 30,
         "competition": 63,
-        "freshness": 43
+        "freshness": 42
       },
       "risk_level": "Critical",
       "risk_warning": "This bounty appears superseded by comma.ai's internal vamOS work. Treat it as low-EV unless maintainers reconfirm that outside PRs can still win the remaining mainline-kernel reward.",
@@ -281,7 +281,7 @@
         "amount": 40,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -343,7 +343,7 @@
         "amount": 15,
         "feasibility": 60,
         "competition": 20,
-        "freshness": 94
+        "freshness": 93
       }
     }
   },
@@ -1291,7 +1291,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -1570,7 +1570,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -1601,7 +1601,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -1906,7 +1906,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -2035,7 +2035,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 27,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2395,7 +2395,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 17
+        "freshness": 16
       }
     }
   },
@@ -2496,36 +2496,6 @@
     }
   },
   {
-    "number": 1748,
-    "title": "rock genre original sound tracks [bounty: 40 XTR per composition or 5 per find]",
-    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1748",
-    "state": "open",
-    "labels": [
-      "audio"
-    ],
-    "comment_count": 16,
-    "open_pr_count": 1,
-    "repository": "FreezingMoon/AncientBeast",
-    "created_at": "2020-08-18T13:02:07Z",
-    "updated_at": "2026-11-05T10:51:33Z",
-    "author": "DreadKnight",
-    "body": "There should be an alternative playlist for the game with rock music (probably no vocals at all or next to none).\r\nWe'll need at least 5 good rock type of tracks to get things going with this, under CC-BY-SA 4.0 licensing, requiring project to be mentioned and linked, along with artist.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": false,
-      "bounty_score": 41,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 53,
-        "freshness": 88
-      }
-    }
-  },
-  {
     "number": 2032,
     "title": "user log-in via reown [bounty: 444 XTR]",
     "url": "https://github.com/FreezingMoon/AncientBeast/issues/2032",
@@ -2554,7 +2524,37 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 52,
-        "freshness": 17
+        "freshness": 16
+      }
+    }
+  },
+  {
+    "number": 1748,
+    "title": "rock genre original sound tracks [bounty: 40 XTR per composition or 5 per find]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1748",
+    "state": "open",
+    "labels": [
+      "audio"
+    ],
+    "comment_count": 16,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2020-08-18T13:02:07Z",
+    "updated_at": "2026-11-05T10:51:33Z",
+    "author": "DreadKnight",
+    "body": "There should be an alternative playlist for the game with rock music (probably no vocals at all or next to none).\r\nWe'll need at least 5 good rock type of tracks to get things going with this, under CC-BY-SA 4.0 licensing, requiring project to be mentioned and linked, along with artist.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 41,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 53,
+        "freshness": 88
       }
     }
   }
