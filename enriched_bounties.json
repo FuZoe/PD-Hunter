@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 208,
+    "comment_count": 209,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-11-29T08:36:56Z",
+    "updated_at": "2026-11-30T03:28:54Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -368,7 +368,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 3,
       "is_hidden_gem": false,
-      "bounty_score": 29,
+      "bounty_score": 28,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -888,7 +888,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1508,7 +1508,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1694,7 +1694,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 76
+        "freshness": 75
       }
     }
   },
@@ -1787,7 +1787,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1881,37 +1881,6 @@
         "feasibility": 60,
         "competition": 70,
         "freshness": 71
-      }
-    }
-  },
-  {
-    "number": 696,
-    "title": "Contest Winning: October Spooky Secrets 1st Place",
-    "url": "https://github.com/tari-project/special_contributions/issues/696",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-1000000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-25T20:51:39Z",
-    "updated_at": "2026-11-25T21:02:28Z",
-    "author": "Kelketek",
-    "body": "Win 1st place in the October Spooky Secrets build contest.\n\nFor @Seal-Clubber, the winner:\n\nPlease follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 50,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 98
       }
     }
   },
@@ -2459,7 +2428,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
