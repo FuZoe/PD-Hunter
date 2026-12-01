@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -89,7 +89,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -121,7 +121,7 @@
         "amount": 100,
         "feasibility": 60,
         "competition": 65,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -373,7 +373,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -826,7 +826,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -883,7 +883,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -919,7 +919,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1012,7 +1012,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 94
+        "freshness": 93
       }
     }
   },
@@ -1074,7 +1074,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 90
+        "freshness": 89
       }
     }
   },
@@ -1105,7 +1105,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 87
+        "freshness": 86
       }
     }
   },
@@ -1198,7 +1198,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -1229,7 +1229,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -1260,7 +1260,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -1353,7 +1353,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },
@@ -1384,7 +1384,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1441,7 +1441,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1472,7 +1472,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1503,7 +1503,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1632,7 +1632,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 78
+        "freshness": 77
       }
     }
   },
@@ -1663,7 +1663,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 76
+        "freshness": 75
       }
     }
   },
@@ -1730,37 +1730,6 @@
     }
   },
   {
-    "number": 723,
-    "title": "Security report: wallet: GHSA-5r6r-2862-6rxx bounty-L  retro-bounty",
-    "url": "https://github.com/tari-project/special_contributions/issues/723",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-30T13:25:40Z",
-    "updated_at": "2026-11-30T13:38:59Z",
-    "author": "SWvheerden",
-    "body": "Bounty payout for GHSA-5r6r-2862-6rxx",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
     "number": 716,
     "title": "Security report: tari-ootle rPC server reserves 6 MiB of read buffer per inbound substream from 4-byte length prefix (1572864x amplification, unauthenticated) (GHSA-wfmg-6gv5-8qp2)",
     "url": "https://github.com/tari-project/special_contributions/issues/716",
@@ -1782,7 +1751,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1813,7 +1782,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1875,12 +1844,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1939,7 +1908,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 25,
-        "freshness": 35
+        "freshness": 34
       }
     }
   },
@@ -2003,7 +1972,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 43,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -2066,7 +2035,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 90
+        "freshness": 89
       }
     }
   },
@@ -2098,7 +2067,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 18,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -2132,7 +2101,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 57
+        "freshness": 56
       }
     }
   },
@@ -2161,12 +2130,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 39,
+      "bounty_score": 38,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 97
+        "freshness": 96
       }
     }
   },
@@ -2297,7 +2266,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -2330,7 +2299,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -2362,7 +2331,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 79,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },

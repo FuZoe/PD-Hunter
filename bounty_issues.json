@@ -939,23 +939,6 @@
     "body": "Retro bounty for @JamBeeOnGit for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-jhc4-392q-5jvw](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-jhc4-392q-5jvw).\r\n\r\nThe report showed that epoch-checkpoint total_exhaust_burn is unbounded and overflows the indexer Amount accumulator, aborting it. \r\n\r\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2789. **No code work is required here.** Details stay in the advisory until it is published.\r\n\r\n## Done when\r\n\r\n@JamBeeOnGit opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #72` in the description and their XTM payout address on its own line.\r\n\r\n## Claim PR checklist\r\n\r\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\r\n\r\n- [ ] The description says `Fixes #72`, naming this issue\r\n- [ ] It is opened by @JamBeeOnGit, the reporter credited on the advisory\r\n- [ ] It changes only `YYYY/MM/JamBeeOnGit_\u003cMonth\u003e_contributions.md`\r\n- [ ] The description has the XTM payout address on its own line\r\n- [ ] No other merged PR has already claimed this issue\r\n"
   },
   {
-    "number": 723,
-    "title": "Security report: wallet: GHSA-5r6r-2862-6rxx bounty-L  retro-bounty",
-    "url": "https://github.com/tari-project/special_contributions/issues/723",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-30T13:25:40Z",
-    "updated_at": "2026-11-30T13:38:59Z",
-    "author": "SWvheerden",
-    "body": "Bounty payout for GHSA-5r6r-2862-6rxx"
-  },
-  {
     "number": 716,
     "title": "Security report: tari-ootle rPC server reserves 6 MiB of read buffer per inbound substream from 4-byte length prefix (1572864x amplification, unauthenticated) (GHSA-wfmg-6gv5-8qp2)",
     "url": "https://github.com/tari-project/special_contributions/issues/716",
