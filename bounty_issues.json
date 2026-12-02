@@ -61,11 +61,11 @@
       "car port",
       "bounty"
     ],
-    "comment_count": 10,
+    "comment_count": 11,
     "open_pr_count": 1,
     "repository": "commaai/opendbc",
     "created_at": "2026-05-31T22:10:24Z",
-    "updated_at": "2026-11-22T06:04:14Z",
+    "updated_at": "2026-12-01T14:24:13Z",
     "author": "adeebshihadeh",
     "body": "Let's get the new F-150s supported! Any [TRON platform](https://bluepilot.dev/2025/08/13/confirmed-tron-status-list/) car model is also eligible for this bounty.\n\nRequires a harness design (schematic), a high quality lateral port, and at least a proof-of-concept for longitudinal support.\n\nThe full $10k is for a normal openpilot experience: user is ready to go after installing compatible hardware and openpilot. $2k for support similar to the 2021 Toyota Rav4 Prime, where it works if the user manually configures extra parameters.\n\n\u003cimg width=\"1200\" height=\"800\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/51df485b-8762-4325-8bb8-8be3d4d56ff1\" /\u003e"
   },
@@ -144,11 +144,11 @@
       "bounty",
       "bounty_difficulty/medium"
     ],
-    "comment_count": 5,
+    "comment_count": 6,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-11-12T22:43:59Z",
-    "updated_at": "2026-11-14T15:57:45Z",
+    "updated_at": "2026-12-01T21:19:24Z",
     "author": "jberkowitzTT",
     "body": "# 📝 Background\n\nOpenVLA (openvla/openvla-7b) in models/experimental/openvla has reported runtime failures on a single Wormhole N150 and produces robot actions that do not align with the Hugging Face reference. The report attributes the output errors to three issues: missing SigLIP positional embeddings, missing Q/K weight permutation, and an off-by-one error when assembling the action-token sequence.\n\nThe submitted fixes were tested on N150. This bounty is for a working, tested OpenVLA path—not a performance optimization or a real-robot benchmark.\n\n# 🎯 What Success Looks Like\n\nSubmit one PR that satisfies all criteria below:\n- OpenVLA initializes and runs end-to-end inference on a single Wormhole N150 using the repository’s supported environment, without manual runtime patches.\n- SigLIP patch embeddings include the checkpoint’s positional embeddings, and a deterministic regression test compares the resulting features with the Hugging Face reference.\n- Q/K weights are mapped into the layout expected by the OpenVLA attention/RoPE path. A regression test compares intermediate language-model outputs with the Hugging Face reference.\n- predict_action returns the action tokens in the correct sequence, including the first action token produced during prefill; it does not shift action dimensions or use the EOS token as an action dimension.\n- Automated regression coverage checks SigLIP features, early-layer logits or hidden states, and decoded actions against a fixed reference checkpoint and fixed inputs. Document the reference environment and the numerical tolerances; agree those tolerances with the OpenVLA owner before final review. Include at least one stable case that checks token ordering explicitly.\n- The N150 end-to-end test and relevant existing OpenVLA tests pass. Provide the exact commands and test results in the PR.\n- No unrelated model behavior or test failures are introduced. Performance optimization, N300/T3K/Blackhole validation, and a LIBERO/Bridge or other robot benchmark are out of scope.\n\n# 💡 Problem to Solve\n\nThe report identifies three correctness defects:\n\n- The SigLIP path applies patch embeddings without adding the checkpoint’s pos_embed before the encoder.\n- OpenVLA’s Hugging Face-to-Meta key mapping renames weights but does not apply the Q/K permutation used by the TT-Transformers loader for the configured RoPE layout.\n- The action decoder keeps the prefill-produced first action token separately, then returns later decode tokens as the action sequence, shifting the action dimensions and allowing EOS to be interpreted as the gripper action.\n- It also reports seven N150 runtime blockers on the reported baseline (07fac6de536):\n- Transformers accesses language_model before initialization in _supports_sdpa.\n- post_init calls tie_weights with an unsupported argument.\n- generate passes a cache object that fails an assertion.\n- OpenVLA passes the string \"prefill\" where the TT-Transformers API expects Mode.PREFILL.\n- Prefill RoPE uses the row-major cosine matrix instead of the prefill-specific slice.\n- The timm version check rejects a version allowed by the declared dependency range.\n- The test requests FABRIC_1D on a one-chip mesh, which is rejected by current fabric initialization.\n- Before opening the bounty, confirm which reported runtime failures still reproduce on current main; remove any already-resolved items from the final scope. The reported pre-existing test_siglip_intermediate failure is not part of this bounty unless the owner confirms it is required to validate these fixes.\n\n\nOriginal model integration: [PR #34985](https://github.com/tenstorrent/tt-metal/pull/34985).\n\n\nThis bounty is subject to the [Tenstorrent Bounty Program Terms \u0026 Conditions](https://docs.tenstorrent.com/bounty_terms.html)."
   },
@@ -1024,6 +1024,227 @@
     "body": "Retro bounty for @Ahmadsm2005 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-wxp4-rq8h-jcvf](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-wxp4-rq8h-jcvf).\n\nThe report showed that an unauthenticated peer could knock a validator's HotStuff worker out of `Running` with one malformed consensus message, and that a restart timed at an epoch boundary could leave the validator stranded on a different epoch genesis. It included a root-cause analysis, reproductions against a LocalNet committee and suggested fixes. The reporter tested locally only and did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2738 and tari-project/tari-ootle#2746. **No code work is required here.**\n\n## Done when\n\n@Ahmadsm2005 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #43` in the description and their XTM payout address on its own line.\n"
   },
   {
+    "number": 745,
+    "title": "Contest winner: First to launch, 16/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/745",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T13:02:26Z",
+    "updated_at": "2026-12-02T13:15:32Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @Devendurance, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 742,
+    "title": "Contest winner: First to launch, 14/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/742",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T13:00:10Z",
+    "updated_at": "2026-12-02T13:34:24Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @emmaGH1, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 740,
+    "title": "Contest winner: First to launch, 13/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/740",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:58:28Z",
+    "updated_at": "2026-12-02T13:26:05Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @Kylne700, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 739,
+    "title": "Contest winner: First to launch, 12/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/739",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:57:27Z",
+    "updated_at": "2026-12-02T13:23:50Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @feitianbf751026-dotcom, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 738,
+    "title": "Contest winner: First to launch, 11/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/738",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:56:14Z",
+    "updated_at": "2026-12-02T13:09:26Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @AduAkorful, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 737,
+    "title": "Contest winner: First to launch, 10/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/737",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:54:17Z",
+    "updated_at": "2026-12-02T13:08:20Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @Seal-Clubber, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 736,
+    "title": "Contest winner: First to launch, 9/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/736",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:53:05Z",
+    "updated_at": "2026-12-02T13:07:13Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @GSXRspartan, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 735,
+    "title": "Contest winner: First to launch, 8/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/735",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:51:58Z",
+    "updated_at": "2026-12-02T14:23:56Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @c7b, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 733,
+    "title": "Contest winner: First to launch, 7/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/733",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:51:19Z",
+    "updated_at": "2026-12-02T14:16:11Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @yeziR4, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 731,
+    "title": "Contest winner: First to launch, 6/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/731",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:49:42Z",
+    "updated_at": "2026-12-02T14:15:05Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @xB0unty911, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 729,
+    "title": "Contest winner: First to launch, 4/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/729",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:48:00Z",
+    "updated_at": "2026-12-02T13:42:33Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @ManishModak, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 728,
+    "title": "Contest winner: First to launch, 3/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/728",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:46:52Z",
+    "updated_at": "2026-12-02T13:01:08Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @chironbuilds, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 727,
+    "title": "Contest winner: First to launch, 2/16",
+    "url": "https://github.com/tari-project/special_contributions/issues/727",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-02T12:46:02Z",
+    "updated_at": "2026-12-02T13:00:01Z",
+    "author": "Kelketek",
+    "body": "Launch within window for the launch contest.\n\nFor @grzdev, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
     "number": 1,
     "title": "Write up the Exchange update process in the Tari Wiki",
     "url": "https://github.com/tari-project/special_contributions/issues/1",
@@ -1036,24 +1257,6 @@
     "updated_at": "2026-07-23T01:46:31Z",
     "author": "metalaureate",
     "body": "When a release needs exchanges to act, we contact them. That process works, but it only exists in the heads of the people who do it. The community has asked us to write it down.\n\nThe deliverable is an article on wiki.tari.com covering how we run an exchange update:\n\n- Who we contact at each exchange, and through which channel.\n- What triggers an outreach, meaning which kinds of release we tell exchanges about and which we do not.\n- How much notice we give.\n- What the message says: version, what they need to do, and by when.\n- Who at Tari Labs sends it and tracks who has responded.\n\nKeep it to what we actually do today. If a step is currently improvised, write down what we have been doing rather than inventing a better version.\n\n## Acceptance\n\nThe article is live on wiki.tari.com, and someone new could follow it to run the next exchange update without asking anyone how it works.\n\nSubmit as a PR against the repo backing the wiki, linked back to this issue. Retro bounty on merge.\n"
-  },
-  {
-    "number": 2976,
-    "title": "demo mode [bounty: 666 XTR]",
-    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2976",
-    "state": "open",
-    "labels": [
-      "coding",
-      "marketing",
-      "bounty"
-    ],
-    "comment_count": 13,
-    "open_pr_count": 1,
-    "repository": "FreezingMoon/AncientBeast",
-    "created_at": "2026-04-04T03:50:28Z",
-    "updated_at": "2026-11-28T14:52:23Z",
-    "author": "DreadKnight",
-    "body": "The game needs self playable demos when idle (shrinking bar/fuse) and no players are connected, while in kiosk mode https://github.com/FreezingMoon/AncientBeast/issues/933.\n\nIt could cycle through a few demos:\n\n-     showcase a \"how to play\" tut that would be useful for potential new players 🐻\n-     random battles from certain starting scenarios (when we'll have state machine)\n-     replay specific parts of interesting moves from historic matches (state machine)\n\nInteracting with the game will allow canceling the demo and getting back to the main menu instantly."
   },
   {
     "number": 2711,
