@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 209,
+    "comment_count": 211,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-11-30T03:28:54Z",
+    "updated_at": "2026-12-03T18:10:57Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 99
+        "freshness": 100
       }
     }
   },
@@ -84,12 +84,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -182,7 +182,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 57,
-        "freshness": 90
+        "freshness": 89
       }
     }
   },
@@ -281,7 +281,7 @@
         "amount": 40,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -312,7 +312,7 @@
         "amount": 15,
         "feasibility": 60,
         "competition": 20,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -373,7 +373,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -826,7 +826,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -857,7 +857,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -919,37 +919,6 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 94
-      }
-    }
-  },
-  {
-    "number": 679,
-    "title": "Security report: tari-universe app config files were world-readable, exposing the MCP bearer token, airdrop tokens and wallet view key to other local users (GHSA-3rc7-6cr6-8mx8)",
-    "url": "https://github.com/tari-project/special_contributions/issues/679",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-S"
-    ],
-    "comment_count": 1,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-19T14:30:06Z",
-    "updated_at": "2026-11-19T14:32:18Z",
-    "author": "brianp",
-    "body": "Retro bounty for @Char0n1507 for reporting a security vulnerability in `tari-universe` through GitHub Security Advisories: [GHSA-3rc7-6cr6-8mx8](https://github.com/tari-project/universe/security/advisories/GHSA-3rc7-6cr6-8mx8).\n\nThe report showed that every app config file was written 0644 under a world-traversable directory, so on a shared machine another local user could read the MCP bearer token, airdrop tokens and the wallet view key, and reach the MCP control plane with them. The reporter did not touch any shared network.\n\nThe fix was implemented separately by the Tari team in tari-project/universe#3473, which creates config files owner-only and tightens existing installs on startup, and shipped in v1.6.21. **No code work is required here.**\n\n## Done when\n\n@Char0n1507 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #679` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #679`, naming this issue\n- [ ] It is opened by @Char0n1507, the credited reporter\n- [ ] It changes only `YYYY/MM/Char0n1507_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 49,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 83,
         "freshness": 93
       }
     }
@@ -1012,7 +981,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -1074,7 +1043,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -1105,7 +1074,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -1193,12 +1162,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1224,12 +1193,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1255,12 +1224,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1353,7 +1322,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 76
+        "freshness": 75
       }
     }
   },
@@ -1379,12 +1348,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1632,7 +1601,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },
@@ -1663,7 +1632,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -1792,37 +1761,6 @@
     }
   },
   {
-    "number": 680,
-    "title": "Security report: tari-universe Monero seed PIN encryption used a single unsalted SHA-256 KDF, allowing offline brute force of the PIN keyspace (GHSA-gr4c-r43w-8pp9)",
-    "url": "https://github.com/tari-project/special_contributions/issues/680",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 1,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-19T14:30:10Z",
-    "updated_at": "2026-11-19T14:32:19Z",
-    "author": "brianp",
-    "body": "Retro bounty for @kiyeps for reporting a security vulnerability in `tari-universe` through GitHub Security Advisories: [GHSA-gr4c-r43w-8pp9](https://github.com/tari-project/universe/security/advisories/GHSA-gr4c-r43w-8pp9).\n\nThe report showed that the AES key protecting the Monero seed was a bare SHA-256 of the 4-6 digit PIN, so anyone holding the encrypted blob could brute-force the full keyspace offline in seconds, while the Tari seed already used Argon2. The reporter did not touch any shared network.\n\nThe fix was implemented separately by the Tari team in tari-project/universe#3464, which derives the key with salted Argon2id and re-encrypts existing blobs on the next PIN entry, and shipped in v1.6.21. **No code work is required here.**\n\n## Done when\n\n@kiyeps opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #680` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #680`, naming this issue\n- [ ] It is opened by @kiyeps, the credited reporter\n- [ ] It changes only `YYYY/MM/kiyeps_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 49,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 83,
-        "freshness": 93
-      }
-    }
-  },
-  {
     "number": 65,
     "title": "Security report: tari-ootle liquidity pool: swap on a one-sided pool pays out the entire reserve for a 1-unit input (missing zero-reserve guard) (GHSA-8mmv-p9gv-57jf)",
     "url": "https://github.com/tari-project/special_contributions/issues/65",
@@ -1849,7 +1787,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -1885,37 +1823,6 @@
     }
   },
   {
-    "number": 745,
-    "title": "Contest winner: First to launch, 16/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/745",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T13:02:26Z",
-    "updated_at": "2026-12-02T13:15:32Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @Devendurance, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
     "number": 742,
     "title": "Contest winner: First to launch, 14/16",
     "url": "https://github.com/tari-project/special_contributions/issues/742",
@@ -1942,7 +1849,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -1973,7 +1880,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -2004,38 +1911,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 738,
-    "title": "Contest winner: First to launch, 11/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/738",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T12:56:14Z",
-    "updated_at": "2026-12-02T13:09:26Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @AduAkorful, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -2066,7 +1942,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -2097,38 +1973,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 735,
-    "title": "Contest winner: First to launch, 8/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/735",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T12:51:58Z",
-    "updated_at": "2026-12-02T14:23:56Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @c7b, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -2159,7 +2004,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -2190,38 +2035,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 729,
-    "title": "Contest winner: First to launch, 4/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/729",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T12:48:00Z",
-    "updated_at": "2026-12-02T13:42:33Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @ManishModak, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -2252,38 +2066,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 727,
-    "title": "Contest winner: First to launch, 2/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/727",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T12:46:02Z",
-    "updated_at": "2026-12-02T13:00:01Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @grzdev, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -2294,7 +2077,7 @@
     "state": "open",
     "labels": [],
     "comment_count": 0,
-    "open_pr_count": 5,
+    "open_pr_count": 6,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-07-23T01:23:06Z",
     "updated_at": "2026-07-23T01:46:31Z",
@@ -2306,12 +2089,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 26,
+      "bounty_score": 22,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 25,
-        "freshness": 34
+        "competition": 10,
+        "freshness": 33
       }
     }
   },
@@ -2343,7 +2126,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 43,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -2375,7 +2158,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 27,
-        "freshness": 91
+        "freshness": 90
       }
     }
   },
@@ -2406,7 +2189,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -2438,7 +2221,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 18,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -2472,7 +2255,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 56
+        "freshness": 55
       }
     }
   },
@@ -2506,7 +2289,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2605,7 +2388,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 37,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -2637,7 +2420,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -2670,7 +2453,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -2702,7 +2485,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 79,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -2794,7 +2577,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
