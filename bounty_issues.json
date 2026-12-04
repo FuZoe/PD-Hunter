@@ -144,13 +144,32 @@
       "bounty",
       "bounty_difficulty/medium"
     ],
-    "comment_count": 6,
+    "comment_count": 7,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-11-12T22:43:59Z",
-    "updated_at": "2026-12-01T21:19:24Z",
+    "updated_at": "2026-12-03T20:26:52Z",
     "author": "jberkowitzTT",
     "body": "# 📝 Background\n\nOpenVLA (openvla/openvla-7b) in models/experimental/openvla has reported runtime failures on a single Wormhole N150 and produces robot actions that do not align with the Hugging Face reference. The report attributes the output errors to three issues: missing SigLIP positional embeddings, missing Q/K weight permutation, and an off-by-one error when assembling the action-token sequence.\n\nThe submitted fixes were tested on N150. This bounty is for a working, tested OpenVLA path—not a performance optimization or a real-robot benchmark.\n\n# 🎯 What Success Looks Like\n\nSubmit one PR that satisfies all criteria below:\n- OpenVLA initializes and runs end-to-end inference on a single Wormhole N150 using the repository’s supported environment, without manual runtime patches.\n- SigLIP patch embeddings include the checkpoint’s positional embeddings, and a deterministic regression test compares the resulting features with the Hugging Face reference.\n- Q/K weights are mapped into the layout expected by the OpenVLA attention/RoPE path. A regression test compares intermediate language-model outputs with the Hugging Face reference.\n- predict_action returns the action tokens in the correct sequence, including the first action token produced during prefill; it does not shift action dimensions or use the EOS token as an action dimension.\n- Automated regression coverage checks SigLIP features, early-layer logits or hidden states, and decoded actions against a fixed reference checkpoint and fixed inputs. Document the reference environment and the numerical tolerances; agree those tolerances with the OpenVLA owner before final review. Include at least one stable case that checks token ordering explicitly.\n- The N150 end-to-end test and relevant existing OpenVLA tests pass. Provide the exact commands and test results in the PR.\n- No unrelated model behavior or test failures are introduced. Performance optimization, N300/T3K/Blackhole validation, and a LIBERO/Bridge or other robot benchmark are out of scope.\n\n# 💡 Problem to Solve\n\nThe report identifies three correctness defects:\n\n- The SigLIP path applies patch embeddings without adding the checkpoint’s pos_embed before the encoder.\n- OpenVLA’s Hugging Face-to-Meta key mapping renames weights but does not apply the Q/K permutation used by the TT-Transformers loader for the configured RoPE layout.\n- The action decoder keeps the prefill-produced first action token separately, then returns later decode tokens as the action sequence, shifting the action dimensions and allowing EOS to be interpreted as the gripper action.\n- It also reports seven N150 runtime blockers on the reported baseline (07fac6de536):\n- Transformers accesses language_model before initialization in _supports_sdpa.\n- post_init calls tie_weights with an unsupported argument.\n- generate passes a cache object that fails an assertion.\n- OpenVLA passes the string \"prefill\" where the TT-Transformers API expects Mode.PREFILL.\n- Prefill RoPE uses the row-major cosine matrix instead of the prefill-specific slice.\n- The timm version check rejects a version allowed by the declared dependency range.\n- The test requests FABRIC_1D on a one-chip mesh, which is rejected by current fabric initialization.\n- Before opening the bounty, confirm which reported runtime failures still reproduce on current main; remove any already-resolved items from the final scope. The reported pre-existing test_siglip_intermediate failure is not part of this bounty unless the owner confirms it is required to validate these fixes.\n\n\nOriginal model integration: [PR #34985](https://github.com/tenstorrent/tt-metal/pull/34985).\n\n\nThis bounty is subject to the [Tenstorrent Bounty Program Terms \u0026 Conditions](https://docs.tenstorrent.com/bounty_terms.html)."
+  },
+  {
+    "number": 64732,
+    "title": "[Bounty $100] Sharded `ttnn.transpose(x, -2, -1)` and `ttnn.bcast(..., BcastOpDim.H)` compute wrong cores/offsets on offset and non-full-width core grids",
+    "url": "https://github.com/tenstorrent/tt-metal/issues/64732",
+    "state": "open",
+    "labels": [
+      "op_cat: TM",
+      "community",
+      "bounty",
+      "bounty_difficulty/easy"
+    ],
+    "comment_count": 5,
+    "open_pr_count": 1,
+    "repository": "tenstorrent/tt-metal",
+    "created_at": "2026-11-07T01:47:04Z",
+    "updated_at": "2026-12-03T19:28:05Z",
+    "author": "hyc-alt",
+    "body": "### Summary\n\nTwo L1-sharded data-movement program factories make implicit origin `(0, 0)` or full-device-width core-grid assumptions (analogous to #64575 for sharded `softmax`):\n\n1. **`TransposeWHShardedProgramFactory::create_program_artifacts`** (`ttnn/cpp/ttnn/operations/data_movement/transpose/device/transpose_wh_sharded_program_factory.cpp:160-185`):\n   - Calls the 5-argument overload `grid_to_cores_with_noop(bbox.end_coord.x, bbox.end_coord.y, num_cores_x, num_cores_y, row_major)`, which always enumerates `(0, 0) .. (bbox.end_coord.x, bbox.end_coord.y)` starting at `(0, 0)`, and then marks `const bool active = i \u003c num_active;` (`num_active = all_cores.num_cores()`).\n   - Whenever `shard_spec.grid` does not start at `(0, 0)` (e.g. an offset grid such as `CoreRange({1, 1}, {2, 2})`) or is a non-rectangular multi-range `CoreRangeSet`, `num_blocks` is assigned to non-shard cores starting at `(0, 0)` while actual shard cores in `all_cores` receive `0` (`noop`), leaving the output shards untransposed/uninitialized without raising an error.\n\n2. **`BcastShardedHProgramFactory` \u0026 `BcastShardedHOptimisedProgramFactory`** (`ttnn/cpp/ttnn/operations/data_movement/bcast/device/bcast_sharded_h_program_factory.cpp:46, 70-85, 184-218` and `bcast_sharded_h_optimised_program_factory.cpp:51, 76-91, 190-237`):\n   - **`WIDTH_SHARDED`**: `ncores_x` is left as `device-\u003ecompute_with_storage_grid_size().x` instead of the shard grid width; `ncores_y = ncores / ncores_x` truncates to `0` whenever `ncores \u003c device_grid.x` (collapsing `COL_MAJOR` offsets `Wt * (ncores_y * core.x + core.y)` to `0`); and `core = {i % ncores_x, i / ncores_x}` walks cores in full device-grid order starting from `(0, 0)` instead of `all_cores` shard order (failing on multi-row sub-grids like `(0, 0)-(1, 1)` or offset grids like `(1, 1)-(2, 2)`).\n   - **`BLOCK_SHARDED`**: `ncores_x = all_cores.ranges().begin()-\u003eend_coord.y + 1` and `core = {i / ncores_x, i % ncores_x}` assume the shard grid starts at `(0, 0)`, miscomputing both `ncores_x`/`ncores_y` and `core` coordinates when `bbox.start_coord != {0, 0}`.\n\n### Proposed Fix\n- In `TransposeWHShardedProgramFactory`, use the `CoreRangeSet` overload `grid_to_cores_with_noop(all_cores, CoreRangeSet(total_cores), row_major)` and set `active = all_cores.contains(cores[i])` (matching `unary_program_factory.cpp`).\n- In `BcastShardedHProgramFactory` and `BcastShardedHOptimisedProgramFactory`:\n  - For `WIDTH_SHARDED`, resolve cores in shard-orientation order via `corerange_to_cores(all_cores, ncores, shard_spec.orientation == ShardOrientation::ROW_MAJOR)` (matching `BufferDistributionSpec::compute_core_list` and `bcast_multi_core_hw_program_factory.cpp`) and set `core = sharded_cores[i]`, `offset = Wt * i`.\n  - For `BLOCK_SHARDED`, derive `ncores_x = bbox.end_coord.y - bbox.start_coord.y + 1` from `all_cores.bounding_box()` and offset `core` by `bbox.start_coord`.\n"
   },
   {
     "number": 64647,
@@ -178,11 +197,11 @@
       "bounty",
       "bounty_difficulty/medium"
     ],
-    "comment_count": 10,
+    "comment_count": 11,
     "open_pr_count": 4,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-11-06T00:36:43Z",
-    "updated_at": "2026-11-16T19:49:26Z",
+    "updated_at": "2026-12-03T20:26:32Z",
     "author": "jberkowitzTT",
     "body": "## 📝 Background\n\nttnn.softmax_in_place and ttnn.scale_mask_softmax_in_place can silently return incorrect results for height-sharded inputs when used with SoftmaxShardedMultiCoreProgramConfig and the shard grid does not begin at core (0, 0). On affected offset grids, some shards are softmaxed while others are left unchanged with their input logits. The same failure pattern is reproducible on Wormhole and Blackhole in ttsim.\n\nThis is a correctness issue: the operation returns without an error, but the output can be substantially wrong. Sharded layer_norm and rms_norm on comparable offset grids are correct.\n## 🎯 What Success Looks Like\n\n    Fix both softmax_in_place and scale_mask_softmax_in_place for supported height-sharded inputs whose shard grid is offset from (0, 0).\n\n    Fix both softmax_in_place and scale_mask_softmax_in_place for supported height-sharded inputs whose shard grid is offset from (0, 0).\n    Add regression coverage for height-sharded inputs on grids at (0, 0), (1, 0), and (0, 1), covering both ROW_MAJOR and COL_MAJOR orientations, with and without a mask.\n\n    Add regression coverage for height-sharded inputs on grids at (0, 0), (1, 0), and (0, 1), covering both ROW_MAJOR and COL_MAJOR orientations, with and without a mask.\n    Compare the output shard by shard against the corresponding PyTorch softmax result (including the masked result for scale_mask_softmax_in_place) using the repository's established correctness tolerances. Verify that every shard is updated and correct, not merely that the operation returns successfully.\n\n    Compare the output shard by shard against the corresponding PyTorch softmax result (including the masked result for scale_mask_softmax_in_place) using the repository's established correctness tolerances. Verify that every shard is updated and correct, not merely that the operation returns successfully.\n    Preserve correct behavior for origin-based shard grids and the existing supported configurations.\n\n    Preserve correct behavior for origin-based shard grids and the existing supported configurations.\n    The focused regression tests pass on the applicable TT hardware/simulator test target, and the PR passes required CI. Document any unrelated known simulator failures separately rather than expanding this bounty to cover them.\n\n    The focused regression tests pass on the applicable TT hardware/simulator test target, and the PR passes required CI. Document any unrelated known simulator failures separately rather than expanding this bounty to cover them.\n    The change is reviewed and approved by the relevant engineering team before merge.\n\n    The change is reviewed and approved by the relevant engineering team before merge.\n\n## 💡 Problem to Solve\n\nThe shared validate_sharded_input validation accepts an offset shard grid after comparing its bounding-box dimensions against compute_with_storage_grid_size. The sharded softmax factory, however, currently constructs its work range from (0, 0) and enumerates per-core runtime arguments from the origin. This can launch work on cores outside the input shard grid while leaving actual shards on offset cores untouched.\n\nUpdate the host-side sharded softmax program setup so its work units and per-core runtime arguments correspond to the input tensor's shard grid and its orientation. Add focused tests that reproduce and prevent the incorrect results for both unmasked and masked softmax. No kernel changes are expected unless investigation shows they are necessary.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS \u0026 CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html)."
   },
@@ -829,7 +848,7 @@
       "bounty-M"
     ],
     "comment_count": 0,
-    "open_pr_count": 1,
+    "open_pr_count": 2,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-10-27T19:48:22Z",
     "updated_at": "2026-10-27T19:48:23Z",
@@ -845,11 +864,11 @@
       "retro-bounty",
       "bounty-M"
     ],
-    "comment_count": 0,
+    "comment_count": 1,
     "open_pr_count": 1,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-10-27T19:48:12Z",
-    "updated_at": "2026-10-27T19:48:13Z",
+    "updated_at": "2026-12-03T19:26:56Z",
     "author": "brianp",
     "body": "Retro bounty for @samrusani for reporting a security vulnerability in `tari-universe` through GitHub Security Advisories: [GHSA-2rj3-v56x-776x](https://github.com/tari-project/universe/security/advisories/GHSA-2rj3-v56x-776x).\n\nThe report showed that during one-sided transaction signing the wallet recovery mnemonic was passed to the bundled process wrapper in the `MINOTARI_WALLET_SEED_WORDS` environment variable, where any process running under the same macOS user account could read it from the launch environment. The reporter did not touch any shared network.\n\nThe fix was implemented separately by the Tari team in tari-project/universe#3112, which moved wallet signing in-process so no child process receives the mnemonic, and shipped in v1.6.18. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@samrusani opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #331` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #331`, naming this issue\n- [ ] It is opened by @samrusani, the credited reporter\n- [ ] It changes only `YYYY/MM/samrusani_\u003cMonth\u003e_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue"
   },
@@ -1002,7 +1021,7 @@
     "open_pr_count": 1,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-12-02T13:00:10Z",
-    "updated_at": "2026-12-02T13:34:24Z",
+    "updated_at": "2026-12-04T03:47:49Z",
     "author": "Kelketek",
     "body": "Launch within window for the launch contest.\n\nFor @emmaGH1, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
   },
@@ -1087,7 +1106,7 @@
     "open_pr_count": 1,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-12-02T12:51:19Z",
-    "updated_at": "2026-12-02T14:16:11Z",
+    "updated_at": "2026-12-04T03:47:40Z",
     "author": "Kelketek",
     "body": "Launch within window for the launch contest.\n\nFor @yeziR4, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
   },
@@ -1104,7 +1123,7 @@
     "open_pr_count": 1,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-12-02T12:49:42Z",
-    "updated_at": "2026-12-02T14:15:05Z",
+    "updated_at": "2026-12-04T03:47:52Z",
     "author": "Kelketek",
     "body": "Launch within window for the launch contest.\n\nFor @xB0unty911, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
   },
@@ -1121,7 +1140,7 @@
     "open_pr_count": 1,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-12-02T12:46:52Z",
-    "updated_at": "2026-12-02T13:01:08Z",
+    "updated_at": "2026-12-04T03:47:44Z",
     "author": "Kelketek",
     "body": "Launch within window for the launch contest.\n\nFor @chironbuilds, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
   },
