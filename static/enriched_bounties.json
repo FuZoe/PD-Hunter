@@ -89,7 +89,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -406,7 +406,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 91
+        "freshness": 90
       }
     }
   },
@@ -890,7 +890,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 97
+        "freshness": 96
       }
     }
   },
@@ -952,7 +952,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -1009,12 +1009,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1076,7 +1076,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -1102,12 +1102,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1200,7 +1200,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -1231,7 +1231,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -1262,7 +1262,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -1355,7 +1355,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -1386,7 +1386,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -1634,7 +1634,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 76
+        "freshness": 75
       }
     }
   },
@@ -1665,7 +1665,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 74
+        "freshness": 73
       }
     }
   },
@@ -1820,7 +1820,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 70
+        "freshness": 69
       }
     }
   },
@@ -1882,7 +1882,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1913,7 +1913,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1944,7 +1944,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1972,7 +1972,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 10,
-        "freshness": 33
+        "freshness": 32
       }
     }
   },
@@ -2067,7 +2067,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -2133,7 +2133,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 55
+        "freshness": 54
       }
     }
   },
@@ -2167,7 +2167,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2266,7 +2266,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 37,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -2331,7 +2331,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
