@@ -1009,9 +1009,145 @@
     "body": "Retro bounty for @Ahmadsm2005 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-wxp4-rq8h-jcvf](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-wxp4-rq8h-jcvf).\n\nThe report showed that an unauthenticated peer could knock a validator's HotStuff worker out of `Running` with one malformed consensus message, and that a restart timed at an epoch boundary could leave the validator stranded on a different epoch genesis. It included a root-cause analysis, reproductions against a LocalNet committee and suggested fixes. The reporter tested locally only and did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2738 and tari-project/tari-ootle#2746. **No code work is required here.**\n\n## Done when\n\n@Ahmadsm2005 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #43` in the description and their XTM payout address on its own line.\n"
   },
   {
-    "number": 739,
-    "title": "Contest winner: First to launch, 12/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/739",
+    "number": 795,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — mussadiq_0x",
+    "url": "https://github.com/tari-project/special_contributions/issues/795",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:50Z",
+    "updated_at": "2026-12-06T15:51:15Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (mussadiq_0x).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/22\n\nTari payment address: 12itiZrKoqbNXqyzn2jXUZ58dBNEZZjB4TKth7YdqLJfMjFF7uHCPPLhwywvnhCNdjpUahNeCWeq3wpjYb9uUfZ3As\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 794,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — shelley",
+    "url": "https://github.com/tari-project/special_contributions/issues/794",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:48Z",
+    "updated_at": "2026-12-06T15:51:13Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (shelley).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/26\n\nTari payment address: 12Lmhbh7EDw1TMjfyQoVWV9GNDbCFaoQ7vdEAdZNmdkoue5i9S3YZsxcMjgfXKN5xhLT4cG57BRWNXffK9NoiEiHxRi\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 793,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — rajeshmullippa",
+    "url": "https://github.com/tari-project/special_contributions/issues/793",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 2,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:45Z",
+    "updated_at": "2026-12-06T15:51:11Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (rajeshmullippa).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/17\n\nTari payment address: 12EwsXRpZU2brY6bghkrhK1umNg6x3dKszpDh9b964UgXSWnoLfxd5Nme524smsypDcBWwpDdY1XE5FLBupoQLad4uN\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 792,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — hycorange",
+    "url": "https://github.com/tari-project/special_contributions/issues/792",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:42Z",
+    "updated_at": "2026-12-06T15:51:09Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (hycorange).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/5\n\nTari payment address: 12AkA1PP1qJUYK48GnfnmjsRcMqkou8XTVjSxF3vjBtf8BbLmLQsAkKzYyCMMPEq4Hp4dQuEMHDTGGvwHMLE2L6QeWB\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 791,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — okz",
+    "url": "https://github.com/tari-project/special_contributions/issues/791",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:40Z",
+    "updated_at": "2026-12-06T15:51:07Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (okz).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/11\n\nTari payment address: 129Wf58tMXfYvqtQgQiuZbs8V75vGKKMPZGKSYVbQNvPDeHwaJ5VzjFXEhpsTEXs5NUbHm2JUVVum5Be1DKs1Zg9Sg7\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 790,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — terence",
+    "url": "https://github.com/tari-project/special_contributions/issues/790",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:37Z",
+    "updated_at": "2026-12-06T15:51:05Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (terence).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/18\n\nTari payment address: 12BeMCd4BftTNNorqVuUDHLXXbcWatXMuWzkZYkwtdtMiULgmi9gmWYhLBoa9iw8ctGsDbgV9fMxgLT8NTSdDugF5UT\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 789,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — hannahkrypt",
+    "url": "https://github.com/tari-project/special_contributions/issues/789",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:35Z",
+    "updated_at": "2026-12-06T15:51:03Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (hannahkrypt).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/43\n\nTari payment address: 12NBjLbQEECiNA4cvQybHyn34VDwBCdjTpaujNpQGS1dCxHgpNBvTqZnWWUCNNvwVSY8qDYCwpisz4XLnrXrTXzqc4Y\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 788,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — kinichi",
+    "url": "https://github.com/tari-project/special_contributions/issues/788",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:32Z",
+    "updated_at": "2026-12-06T15:51:01Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (kinichi).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/36\n\nTari payment address: 12Mu61iJLFNPB89bByDbmsrWxWRnHRhfnxJvNE9s6ZZsmLipwZe7KqjUL6rzASKsxDuzTEEq5GtoamVoGHKVfwoFup6\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 787,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — c7b",
+    "url": "https://github.com/tari-project/special_contributions/issues/787",
     "state": "open",
     "labels": [
       "retro-bounty",
@@ -1020,10 +1156,27 @@
     "comment_count": 0,
     "open_pr_count": 1,
     "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T12:57:27Z",
-    "updated_at": "2026-12-02T13:23:50Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @feitianbf751026-dotcom, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+    "created_at": "2026-12-06T14:53:30Z",
+    "updated_at": "2026-12-06T15:50:59Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (c7b).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/35\n\nTari payment address: 12AbfZWFKurmwPqGprzVPnrLSMDeTNxDF3yxJYa3CKhiUDjrVx41TXYGUffn63kh8sqiXfmFWnz1ziP8QDLcZSwJkkz\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 786,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — davidj_builds",
+    "url": "https://github.com/tari-project/special_contributions/issues/786",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:28Z",
+    "updated_at": "2026-12-06T15:50:57Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (davidj_builds).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/33\n\nTari payment address: 148bb8TJUyDzZrTnHfZTpRrvn2dRjh4q6WX41CvkXG7XALHjcS2tCo5jf6pYcU2uYrhK9WK8pB9XkuHPA1pamwuzoCF\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
   },
   {
     "number": 737,
