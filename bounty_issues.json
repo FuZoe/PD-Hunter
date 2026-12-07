@@ -61,11 +61,11 @@
       "car port",
       "bounty"
     ],
-    "comment_count": 11,
+    "comment_count": 12,
     "open_pr_count": 1,
     "repository": "commaai/opendbc",
     "created_at": "2026-05-31T22:10:24Z",
-    "updated_at": "2026-12-01T14:24:13Z",
+    "updated_at": "2026-12-07T05:21:49Z",
     "author": "adeebshihadeh",
     "body": "Let's get the new F-150s supported! Any [TRON platform](https://bluepilot.dev/2025/08/13/confirmed-tron-status-list/) car model is also eligible for this bounty.\n\nRequires a harness design (schematic), a high quality lateral port, and at least a proof-of-concept for longitudinal support.\n\nThe full $10k is for a normal openpilot experience: user is ready to go after installing compatible hardware and openpilot. $2k for support similar to the 2021 Toyota Rav4 Prime, where it works if the user manually configures extra parameters.\n\n\u003cimg width=\"1200\" height=\"800\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/51df485b-8762-4325-8bb8-8be3d4d56ff1\" /\u003e"
   },
@@ -1177,23 +1177,6 @@
     "updated_at": "2026-12-06T15:50:57Z",
     "author": "m4r1m0",
     "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (davidj_builds).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/33\n\nTari payment address: 148bb8TJUyDzZrTnHfZTpRrvn2dRjh4q6WX41CvkXG7XALHjcS2tCo5jf6pYcU2uYrhK9WK8pB9XkuHPA1pamwuzoCF\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
-  },
-  {
-    "number": 737,
-    "title": "Contest winner: First to launch, 10/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/737",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T12:54:17Z",
-    "updated_at": "2026-12-02T13:08:20Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @Seal-Clubber, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
   },
   {
     "number": 736,
