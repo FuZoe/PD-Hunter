@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -59,7 +59,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 80
+        "freshness": 79
       }
     }
   },
@@ -89,7 +89,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -121,7 +121,7 @@
         "amount": 100,
         "feasibility": 60,
         "competition": 59,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -281,7 +281,7 @@
         "amount": 40,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -314,7 +314,7 @@
         "amount": 2,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -340,42 +340,11 @@
       "bounty_tier": "A-Tier",
       "bounty_amount": 750,
       "is_hidden_gem": false,
-      "bounty_score": 39,
-      "score_breakdown": {
-        "amount": 15,
-        "feasibility": 60,
-        "competition": 16,
-        "freshness": 98
-      }
-    }
-  },
-  {
-    "number": 64575,
-    "title": "[Bounty $750] Fix sharded softmax on offset core grids",
-    "url": "https://github.com/tenstorrent/tt-metal/issues/64575",
-    "state": "open",
-    "labels": [
-      "bounty",
-      "bounty_difficulty/medium"
-    ],
-    "comment_count": 13,
-    "open_pr_count": 4,
-    "repository": "tenstorrent/tt-metal",
-    "created_at": "2026-11-06T00:36:43Z",
-    "updated_at": "2026-12-04T15:55:30Z",
-    "author": "jberkowitzTT",
-    "body": "## 📝 Background\n\nttnn.softmax_in_place and ttnn.scale_mask_softmax_in_place can silently return incorrect results for height-sharded inputs when used with SoftmaxShardedMultiCoreProgramConfig and the shard grid does not begin at core (0, 0). On affected offset grids, some shards are softmaxed while others are left unchanged with their input logits. The same failure pattern is reproducible on Wormhole and Blackhole in ttsim.\n\nThis is a correctness issue: the operation returns without an error, but the output can be substantially wrong. Sharded layer_norm and rms_norm on comparable offset grids are correct.\n## 🎯 What Success Looks Like\n\n    Fix both softmax_in_place and scale_mask_softmax_in_place for supported height-sharded inputs whose shard grid is offset from (0, 0).\n\n    Fix both softmax_in_place and scale_mask_softmax_in_place for supported height-sharded inputs whose shard grid is offset from (0, 0).\n    Add regression coverage for height-sharded inputs on grids at (0, 0), (1, 0), and (0, 1), covering both ROW_MAJOR and COL_MAJOR orientations, with and without a mask.\n\n    Add regression coverage for height-sharded inputs on grids at (0, 0), (1, 0), and (0, 1), covering both ROW_MAJOR and COL_MAJOR orientations, with and without a mask.\n    Compare the output shard by shard against the corresponding PyTorch softmax result (including the masked result for scale_mask_softmax_in_place) using the repository's established correctness tolerances. Verify that every shard is updated and correct, not merely that the operation returns successfully.\n\n    Compare the output shard by shard against the corresponding PyTorch softmax result (including the masked result for scale_mask_softmax_in_place) using the repository's established correctness tolerances. Verify that every shard is updated and correct, not merely that the operation returns successfully.\n    Preserve correct behavior for origin-based shard grids and the existing supported configurations.\n\n    Preserve correct behavior for origin-based shard grids and the existing supported configurations.\n    The focused regression tests pass on the applicable TT hardware/simulator test target, and the PR passes required CI. Document any unrelated known simulator failures separately rather than expanding this bounty to cover them.\n\n    The focused regression tests pass on the applicable TT hardware/simulator test target, and the PR passes required CI. Document any unrelated known simulator failures separately rather than expanding this bounty to cover them.\n    The change is reviewed and approved by the relevant engineering team before merge.\n\n    The change is reviewed and approved by the relevant engineering team before merge.\n\n## 💡 Problem to Solve\n\nThe shared validate_sharded_input validation accepts an offset shard grid after comparing its bounding-box dimensions against compute_with_storage_grid_size. The sharded softmax factory, however, currently constructs its work range from (0, 0) and enumerates per-core runtime arguments from the origin. This can launch work on cores outside the input shard grid while leaving actual shards on offset cores untouched.\n\nUpdate the host-side sharded softmax program setup so its work units and per-core runtime arguments correspond to the input tensor's shard grid and its orientation. Add focused tests that reproduce and prevent the incorrect results for both unmasked and masked softmax. No kernel changes are expected unless investigation shows they are necessary.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS & CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html).",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "A-Tier",
-      "bounty_amount": 750,
-      "is_hidden_gem": false,
       "bounty_score": 38,
       "score_breakdown": {
         "amount": 15,
         "feasibility": 60,
-        "competition": 14,
+        "competition": 16,
         "freshness": 98
       }
     }
@@ -854,12 +823,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 45,
+      "bounty_score": 44,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -983,7 +952,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 91
+        "freshness": 90
       }
     }
   },
@@ -1045,7 +1014,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 90
+        "freshness": 89
       }
     }
   },
@@ -1138,7 +1107,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -1572,7 +1541,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -1727,7 +1696,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2073,37 +2042,6 @@
     }
   },
   {
-    "number": 787,
-    "title": "Contest Winning: Ootle Launch Event Creator Contest — c7b",
-    "url": "https://github.com/tari-project/special_contributions/issues/787",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-06T14:53:30Z",
-    "updated_at": "2026-12-06T15:50:59Z",
-    "author": "m4r1m0",
-    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (c7b).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/35\n\nTari payment address: 12AbfZWFKurmwPqGprzVPnrLSMDeTNxDF3yxJYa3CKhiUDjrVx41TXYGUffn63kh8sqiXfmFWnz1ziP8QDLcZSwJkkz\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 99
-      }
-    }
-  },
-  {
     "number": 786,
     "title": "Contest Winning: Ootle Launch Event Creator Contest — davidj_builds",
     "url": "https://github.com/tari-project/special_contributions/issues/786",
@@ -2216,12 +2154,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 40,
+      "bounty_score": 39,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 43,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2248,7 +2186,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 35,
+      "bounty_score": 34,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -2316,7 +2254,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 18,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2417,7 +2355,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 61,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -2515,7 +2453,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2580,7 +2518,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 79,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -2740,7 +2678,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 53,
-        "freshness": 84
+        "freshness": 83
       }
     }
   }
