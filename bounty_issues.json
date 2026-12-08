@@ -47,7 +47,7 @@
     "open_pr_count": 1,
     "repository": "commaai/opendbc",
     "created_at": "2026-08-18T02:37:48Z",
-    "updated_at": "2026-10-07T03:21:06Z",
+    "updated_at": "2026-12-07T19:50:26Z",
     "author": "adeebshihadeh",
     "body": "Let's get a TSS3 car supported! Does not require any SecOC handling - just needs to work on the porter's car and fully work if the user happens to have the key.\n\nAny TSS3 is eligible. Must have full lateral control and at least a proof of concept for longitudinal control."
   },
@@ -820,23 +820,6 @@
     "updated_at": "2026-11-27T05:36:14Z",
     "author": "hootle-bot",
     "body": "Retro bounty for @ManishModak for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-h4vw-wrx8-929c](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-h4vw-wrx8-929c).\n\nThe report showed that unmetered component-state walks on every vault read inside a resource auth hook (check_component_scope). The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4064. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@ManishModak opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #709` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #709`, naming this issue\n- [ ] It is opened by @ManishModak, the credited reporter\n- [ ] It changes only `YYYY/MM/ManishModak_\u003cMonth\u003e_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n"
-  },
-  {
-    "number": 420,
-    "title": "mempool hardeing report",
-    "url": "https://github.com/tari-project/special_contributions/issues/420",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-M"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-03T10:07:38Z",
-    "updated_at": "2026-11-03T10:07:38Z",
-    "author": "SWvheerden",
-    "body": "CVE logged about mempool "
   },
   {
     "number": 334,

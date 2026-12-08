@@ -75,7 +75,7 @@
     "open_pr_count": 1,
     "repository": "commaai/opendbc",
     "created_at": "2026-08-18T02:37:48Z",
-    "updated_at": "2026-10-07T03:21:06Z",
+    "updated_at": "2026-12-07T19:50:26Z",
     "author": "adeebshihadeh",
     "body": "Let's get a TSS3 car supported! Does not require any SecOC handling - just needs to work on the porter's car and fully work if the user happens to have the key.\n\nAny TSS3 is eligible. Must have full lateral control and at least a proof of concept for longitudinal control.",
     "hunter_intelligence": {
@@ -84,12 +84,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 46,
+      "bounty_score": 51,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 69
+        "freshness": 100
       }
     }
   },
@@ -213,7 +213,7 @@
         "amount": 40,
         "feasibility": 30,
         "competition": 63,
-        "freshness": 39
+        "freshness": 38
       },
       "risk_level": "Critical",
       "risk_warning": "This bounty appears superseded by comma.ai's internal vamOS work. Treat it as low-EV unless maintainers reconfirm that outside PRs can still win the remaining mainline-kernel reward.",
@@ -921,7 +921,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1169,7 +1169,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -1293,7 +1293,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 80
+        "freshness": 79
       }
     }
   },
@@ -1324,7 +1324,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 79
+        "freshness": 78
       }
     }
   },
@@ -1417,7 +1417,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 67
+        "freshness": 66
       }
     }
   },
@@ -1448,7 +1448,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1479,7 +1479,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1510,38 +1510,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
-      }
-    }
-  },
-  {
-    "number": 420,
-    "title": "mempool hardeing report",
-    "url": "https://github.com/tari-project/special_contributions/issues/420",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-M"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-03T10:07:38Z",
-    "updated_at": "2026-11-03T10:07:38Z",
-    "author": "SWvheerden",
-    "body": "CVE logged about mempool ",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 48,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 83
+        "freshness": 94
       }
     }
   },
@@ -1572,7 +1541,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 80
+        "freshness": 79
       }
     }
   },
@@ -1691,12 +1660,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1727,7 +1696,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 69
+        "freshness": 68
       }
     }
   },
@@ -1789,7 +1758,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1851,7 +1820,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 55,
-        "freshness": 67
+        "freshness": 66
       }
     }
   },
@@ -2644,7 +2613,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 13
+        "freshness": 12
       }
     }
   },
@@ -2708,7 +2677,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2741,7 +2710,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 52,
-        "freshness": 13
+        "freshness": 12
       }
     }
   },
