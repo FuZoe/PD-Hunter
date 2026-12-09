@@ -375,7 +375,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -833,6 +833,37 @@
     }
   },
   {
+    "number": 811,
+    "title": "Security report: bulletproof plus: GHSA-ff77-75hv-4fq9 bounty-s retro-bounty",
+    "url": "https://github.com/tari-project/special_contributions/issues/811",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-09T06:23:03Z",
+    "updated_at": "2026-12-09T06:32:51Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @cocvn157  payout for https://github.com/tari-project/bulletproofs-plus/security/advisories/GHSA-ff77-75hv-4fq9",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
+      }
+    }
+  },
+  {
     "number": 720,
     "title": "Security report: tari-ootle multi-shard transactions locking a ValidatorFeePool substate fail at Command::LocalAccept (SubstateNotFound / DataInconsistency) after in-place leader fee updates (GHSA-vm2c-649x-xqj8)",
     "url": "https://github.com/tari-project/special_contributions/issues/720",
@@ -983,7 +1014,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 90
+        "freshness": 89
       }
     }
   },
@@ -1076,7 +1107,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -1200,7 +1231,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 82
+        "freshness": 81
       }
     }
   },
@@ -1231,7 +1262,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 82
+        "freshness": 81
       }
     }
   },
@@ -1355,7 +1386,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 69
+        "freshness": 68
       }
     }
   },
@@ -1598,12 +1629,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -2127,7 +2158,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 10,
-        "freshness": 31
+        "freshness": 30
       }
     }
   },
@@ -2322,7 +2353,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
