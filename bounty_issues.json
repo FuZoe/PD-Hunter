@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 211,
+    "comment_count": 213,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-03T18:10:57Z",
+    "updated_at": "2026-12-09T12:33:12Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. "
   },
@@ -136,6 +136,40 @@
     "body": "Shell files are hard to manage, test and maintain. Re-write the complete logic in JS."
   },
   {
+    "number": 69167,
+    "title": "[Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights",
+    "url": "https://github.com/tenstorrent/tt-metal/issues/69167",
+    "state": "open",
+    "labels": [
+      "bounty",
+      "bounty_difficulty/hard"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tenstorrent/tt-metal",
+    "created_at": "2026-12-09T21:10:17Z",
+    "updated_at": "2026-12-09T21:22:29Z",
+    "author": "jberkowitzTT",
+    "body": "\u003c!-- Title: [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights --\u003e\n\n## Background\n\nWith a `WIDTH_SHARDED` weight and a fused bias in the default DRAM interleaved placement (what `ttnn.from_torch(..., device=...)` produces), `ttnn.linear` silently adds the wrong bias tiles — most output tiles get another tile's bias, with no error. TT's matmul gtest already marks this layout \"known broken,\" and Qwen2.5 model code works around it with a separate bias add on every decode token (`models/ttt_compat`, `tt-transformers` `Attention1D`).\n\n\n## Acceptance criteria\n\n1. Fix both readers (DRAM-sharded and 2D): when the bias isn't sharded like the weight, read it by page id through its `TensorAccessor`, as merged #57169 did. No `TT_FATAL` path — the default interleaved `[1, N]` bias must keep working.\n2. Tests parametrized over the bias layout and the three configs above, with more than one weight tile per bank, that fail on main and pass with the fix. (TT's existing fp32 partials-reload test uses this layout but its bias is too small to catch the bug — the new tests need a larger, tile-differentiating bias.)\n3. Before/after results on ttsim for Wormhole and Blackhole.\n4. Qwen2.5-32B and Qwen2.5-VL keep passing when switched to the fused interleaved bias — a few decode steps on ttsim is fine.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS \u0026 CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html). This issue is assigned to @EazyHood."
+  },
+  {
+    "number": 69121,
+    "title": "[Bounty $5k] Multicore FP32 variance and standard deviation for wide tensors on Blackhole",
+    "url": "https://github.com/tenstorrent/tt-metal/issues/69121",
+    "state": "open",
+    "labels": [
+      "bounty",
+      "bounty_difficulty/hard"
+    ],
+    "comment_count": 4,
+    "open_pr_count": 1,
+    "repository": "tenstorrent/tt-metal",
+    "created_at": "2026-12-09T15:59:10Z",
+    "updated_at": "2026-12-09T17:35:06Z",
+    "author": "jberkowitzTT",
+    "body": "## Background\n\nFP32 variance and standard deviation over the last dimension of wide tensors\ncurrently runs as a single-core width reduction in TTNN. For a 32×8192 input,\nthis leaves most of the chip idle and dominates normalization latency for wide\nactivations.\n\nAn external prototype has demonstrated that splitting the width across several\ncores and combining partial statistics reduces Blackhole variance latency from\n152 µs to 36 µs (~4.2×), with a similar gain for standard deviation.\n\n## Scope\n\nDeliver a production-quality multicore implementation for Blackhole:\n\n- Multicore width reduction for FP32 variance and standard deviation over the\n  last dimension, with a correct partial-statistics combination step\n- Enable the multicore path for shapes where it improves performance while\n  preserving accuracy; retain the existing path where it does not\n- Accuracy tests covering the new path, including parity against the current\n  implementation and reference values\n- Fresh before/after benchmarks on Blackhole (ttsim and/or hardware) against\n  the agreed main revision, for variance and standard deviation\n\n**Optional / bonus (does not gate payment):** benchmark the multicore path on\nWormhole and enable it where it improves performance while preserving accuracy.\n\n## Acceptance criteria\n\n1. Multicore FP32 variance and standard deviation land on Blackhole, gated so\n   the new path is only selected for shapes where it is faster and accurate\n2. Accuracy parity with the current single-core implementation (and reference\n   values) across the tested shape sweep\n3. Before/after benchmark results published against the agreed main revision,\n   showing the measured improvement\n4. Existing TTNN tests for the affected operations continue to pass\n5. CI green on the PR, including codeowner review\n\n## Bounty terms\n\nThis bounty is subject to the Tenstorrent bounty terms:\nhttps://docs.tenstorrent.com/bounty_terms.\n"
+  },
+  {
     "number": 65437,
     "title": "[Bounty $2,000] Restore OpenVLA execution and action correctness",
     "url": "https://github.com/tenstorrent/tt-metal/issues/65437",
@@ -180,11 +214,11 @@
       "bounty",
       "bounty_difficulty/easy"
     ],
-    "comment_count": 12,
+    "comment_count": 16,
     "open_pr_count": 4,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-11-06T14:55:51Z",
-    "updated_at": "2026-12-04T15:55:20Z",
+    "updated_at": "2026-12-09T19:34:30Z",
     "author": "jberkowitzTT",
     "body": "\n📝 Background\n\nttnn.scale_mask_softmax_in_place with SoftmaxShardedMultiCoreProgramConfig can hang or read incorrect mask values when the input shard layout and mask shape/specification do not align. These cases can break correctness in sharded attention workloads and may hang the device instead of returning a clear validation error.\n\nAn open change already addresses the causal-mask case where a shard is shorter than or not divisible by the mask height, and the causal mask/input batch-size mismatch. This bounty is for the remaining issues below; coordinate with that change and do not duplicate its scope: [PR #63692](https://github.com/tenstorrent/tt-metal/pull/63692).\n\n🎯 What Success Looks Like\n\nA row-major mask combined with is_causal_mask=True is either handled correctly or rejected during validation with a clear error before device execution; it must not hang.\n\nCausal interleaved mask readers wrap rows using the mask’s height, not the input width. Non-square causal masks produce correct results without out-of-bounds reads.\n\nMask addressing remains correct when a shard crosses a batch boundary; the batch cursor must not advance early or read beyond the mask tensor.\n\nA sharded mask with an incompatible shard specification (including shard orientation) is rejected clearly or handled correctly; it must not silently read a different core’s shard.\n\nAdd regression tests for each addressed case, covering valid configurations and invalid configurations as appropriate. Compare supported outputs against a PyTorch reference.\n\nExisting relevant sharded and causal softmax tests continue to pass, and existing supported configurations retain their behavior.\n\n💡 Problem to Solve\n\nThe sharded softmax factory, mask readers, and validation do not consistently enforce or honor the assumptions used to walk masks:\n\nA row-major mask with is_causal_mask=True can select a reader that does not follow the causal compute’s per-row mask consumption, causing a hang.\n\nCausal interleaved readers can wrap mask rows using the input width rather than the mask height, leading to incorrect/out-of-bounds reads for non-square masks.\n\nWhen a shard spans a batch boundary, integer division in the per-batch core calculation can make mask addressing advance to the next batch too early.\n\nValidation checks mask layout and padded shape but does not ensure that a sharded mask’s shard specification matches the input’s expected distribution.\n\n\nThis bounty is subject to the [Tenstorrent Bounty Program Terms \u0026 Conditions](https://docs.tenstorrent.com/bounty_terms.html)."
   },
@@ -446,6 +480,23 @@
     "updated_at": "2026-11-27T21:06:46Z",
     "author": "brianp",
     "body": "## Bounty: Fix CPU mining 64-thread cap on Windows (64+ logical cores)\n\n**Tier:** M — 60,000 XTM\n\n### Description\n\nCPU mining tops out at 64 threads on Windows machines that have more than 64 logical cores. A user with 128 threads reported that only 64 were ever used, no matter what thread count they selected. The goal of this bounty is simple to state and hard to prove: **make Tari Universe actually use more than 64 threads on a Windows machine that has more than 64 logical cores.**\n\nWindows splits machines with more than 64 logical processors into \"processor groups\" of at most 64 each, and a process that isn't group-aware only gets scheduled onto one group. On top of that, Rust's `std::thread::available_parallelism()` (which we use to count cores) undercounts past 64 on Windows for the same reason. The correct fix must count cores across all processor groups **and** ensure the miner threads actually run across them — however that is best achieved.\n\n### Acceptance Criteria\n\n- [ ] On a Windows machine with **more than 64 logical cores**, CPU mining uses **more than 64 threads** — up to the count the user selects, bounded by the machine's real logical core count\n- [ ] Core count is determined accurately across all processor groups (not capped at 64 the way `available_parallelism()` is)\n- [ ] No regression on machines with ≤64 cores, and no regression on macOS or Linux\n- [ ] **The PR includes proof of a working result on real hardware:**\n  - [ ] A screenshot proving the test machine's spec (Task Manager → Performance, or CPU-Z) showing **more than 64 logical cores**\n  - [ ] Screenshots and/or xmrig log excerpts showing **more than 64 threads in active use** after the fix, on that machine\n\n### Development Requirements\n\nThis bounty **cannot be developed or verified blind.** You must have access to a Windows machine with more than 64 logical cores to work on it. A fix that \"looks correct\" but is not demonstrated to work on qualifying hardware will **not** be accepted — the hardware proof above is mandatory, not optional. A VM/emulated core count that does not reproduce real processor-group behavior does not qualify. If you do not have such a machine, this is not the right bounty for you.\n\n### Context\n\n- Relevant code:\n  - `src-tauri/src/mining/cpu/manager.rs` — `determine_number_of_cores_to_use()` uses `thread::available_parallelism()`, which undercounts past 64 on Windows\n  - `src-tauri/src/mining/cpu/miners/xmrig.rs` — passes the count through as `--threads={cpu_threads}`\n  - xmrig is pinned to `6.25.0` in `src-tauri/binaries-versions/binaries_versions_*.json`\n- **Open question (see the analysis in the comment below):** it is not yet confirmed whether xmrig 6.25.0 spreads threads across processor groups on its own. The comment below is a *lead/hypothesis*, not a confirmed ceiling — do not treat it as ruling out an app-side fix. The bounty is open to any approach that demonstrably works: an accurate all-groups core count, adjusting how xmrig is launched (e.g. affinity handling on Win11/Server 2022), or a launcher strategy. What matters is the proven result on real hardware, not the mechanism.\n- Reference on the 64-core threshold and Windows processor groups: https://bitsum.com/general/the-64-core-threshold-processor-groups-and-windows/\n\n### How It Works\n\n1. Comment on this issue to signal intent (courtesy, not a lock)\n2. Fork the repo and do the work\n3. Submit a PR that references the issue with a closing keyword (e.g. `Fixes #3299`) so GitHub links your PR to the bounty automatically\n4. Bounties are competitive. Multiple PRs may be submitted for the same bounty. Review comments are public, and contributors may borrow ideas from each other's work. The maintainer selects the PR that best solves the problem, considering code quality, completeness, and contributor behavior. In cases where multiple contributors made significant contributions, the maintainer may split the bounty. The maintainer's decision is final.\n5. Earn XTM (processing may take up to a week; reach out to @possum on Discord with your Tari address)\n\n### Notes\n\n- AI-assisted development is expected and encouraged\n- If you get stuck, ask in Discord\n"
+  },
+  {
+    "number": 813,
+    "title": "Retro bounty for GHSA-r7qj-2rhc-877v",
+    "url": "https://github.com/tari-project/special_contributions/issues/813",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-09T12:00:04Z",
+    "updated_at": "2026-12-09T12:27:11Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @LBCron payout for https://github.com/tari-project/bulletproofs-plus/security/advisories/GHSA-r7qj-2rhc-877v"
   },
   {
     "number": 811,
@@ -1143,23 +1194,6 @@
     "updated_at": "2026-12-06T15:50:57Z",
     "author": "m4r1m0",
     "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (davidj_builds).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/33\n\nTari payment address: 148bb8TJUyDzZrTnHfZTpRrvn2dRjh4q6WX41CvkXG7XALHjcS2tCo5jf6pYcU2uYrhK9WK8pB9XkuHPA1pamwuzoCF\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
-  },
-  {
-    "number": 736,
-    "title": "Contest winner: First to launch, 9/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/736",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T12:53:05Z",
-    "updated_at": "2026-12-02T13:07:13Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @GSXRspartan, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
   },
   {
     "number": 1,

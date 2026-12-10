@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 211,
+    "comment_count": 213,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-03T18:10:57Z",
+    "updated_at": "2026-12-09T12:33:12Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 97
+        "freshness": 100
       }
     }
   },
@@ -182,7 +182,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 57,
-        "freshness": 87
+        "freshness": 86
       }
     }
   },
@@ -213,7 +213,7 @@
         "amount": 40,
         "feasibility": 30,
         "competition": 63,
-        "freshness": 38
+        "freshness": 37
       },
       "risk_level": "Critical",
       "risk_warning": "This bounty appears superseded by comma.ai's internal vamOS work. Treat it as low-EV unless maintainers reconfirm that outside PRs can still win the remaining mainline-kernel reward.",
@@ -251,6 +251,68 @@
         "feasibility": 60,
         "competition": 59,
         "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 69167,
+    "title": "[Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights",
+    "url": "https://github.com/tenstorrent/tt-metal/issues/69167",
+    "state": "open",
+    "labels": [
+      "bounty",
+      "bounty_difficulty/hard"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tenstorrent/tt-metal",
+    "created_at": "2026-12-09T21:10:17Z",
+    "updated_at": "2026-12-09T21:22:29Z",
+    "author": "jberkowitzTT",
+    "body": "<!-- Title: [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights -->\n\n## Background\n\nWith a `WIDTH_SHARDED` weight and a fused bias in the default DRAM interleaved placement (what `ttnn.from_torch(..., device=...)` produces), `ttnn.linear` silently adds the wrong bias tiles — most output tiles get another tile's bias, with no error. TT's matmul gtest already marks this layout \"known broken,\" and Qwen2.5 model code works around it with a separate bias add on every decode token (`models/ttt_compat`, `tt-transformers` `Attention1D`).\n\n\n## Acceptance criteria\n\n1. Fix both readers (DRAM-sharded and 2D): when the bias isn't sharded like the weight, read it by page id through its `TensorAccessor`, as merged #57169 did. No `TT_FATAL` path — the default interleaved `[1, N]` bias must keep working.\n2. Tests parametrized over the bias layout and the three configs above, with more than one weight tile per bank, that fail on main and pass with the fix. (TT's existing fp32 partials-reload test uses this layout but its bias is too small to catch the bug — the new tests need a larger, tile-differentiating bias.)\n3. Before/after results on ttsim for Wormhole and Blackhole.\n4. Qwen2.5-32B and Qwen2.5-VL keep passing when switched to the fused interleaved bias — a few decode steps on ttsim is fine.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS & CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html). This issue is assigned to @EazyHood.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "S-Tier",
+      "bounty_amount": 3000,
+      "is_hidden_gem": true,
+      "bounty_score": 71,
+      "score_breakdown": {
+        "amount": 60,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 100
+      }
+    }
+  },
+  {
+    "number": 69121,
+    "title": "[Bounty $5k] Multicore FP32 variance and standard deviation for wide tensors on Blackhole",
+    "url": "https://github.com/tenstorrent/tt-metal/issues/69121",
+    "state": "open",
+    "labels": [
+      "bounty",
+      "bounty_difficulty/hard"
+    ],
+    "comment_count": 4,
+    "open_pr_count": 1,
+    "repository": "tenstorrent/tt-metal",
+    "created_at": "2026-12-09T15:59:10Z",
+    "updated_at": "2026-12-09T17:35:06Z",
+    "author": "jberkowitzTT",
+    "body": "## Background\n\nFP32 variance and standard deviation over the last dimension of wide tensors\ncurrently runs as a single-core width reduction in TTNN. For a 32×8192 input,\nthis leaves most of the chip idle and dominates normalization latency for wide\nactivations.\n\nAn external prototype has demonstrated that splitting the width across several\ncores and combining partial statistics reduces Blackhole variance latency from\n152 µs to 36 µs (~4.2×), with a similar gain for standard deviation.\n\n## Scope\n\nDeliver a production-quality multicore implementation for Blackhole:\n\n- Multicore width reduction for FP32 variance and standard deviation over the\n  last dimension, with a correct partial-statistics combination step\n- Enable the multicore path for shapes where it improves performance while\n  preserving accuracy; retain the existing path where it does not\n- Accuracy tests covering the new path, including parity against the current\n  implementation and reference values\n- Fresh before/after benchmarks on Blackhole (ttsim and/or hardware) against\n  the agreed main revision, for variance and standard deviation\n\n**Optional / bonus (does not gate payment):** benchmark the multicore path on\nWormhole and enable it where it improves performance while preserving accuracy.\n\n## Acceptance criteria\n\n1. Multicore FP32 variance and standard deviation land on Blackhole, gated so\n   the new path is only selected for shapes where it is faster and accurate\n2. Accuracy parity with the current single-core implementation (and reference\n   values) across the tested shape sweep\n3. Before/after benchmark results published against the agreed main revision,\n   showing the measured improvement\n4. Existing TTNN tests for the affected operations continue to pass\n5. CI green on the PR, including codeowner review\n\n## Bounty terms\n\nThis bounty is subject to the Tenstorrent bounty terms:\nhttps://docs.tenstorrent.com/bounty_terms.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "S-Tier",
+      "bounty_amount": 5000,
+      "is_hidden_gem": true,
+      "bounty_score": 84,
+      "score_breakdown": {
+        "amount": 100,
+        "feasibility": 60,
+        "competition": 77,
+        "freshness": 100
       }
     }
   },
@@ -327,11 +389,11 @@
       "bounty",
       "bounty_difficulty/easy"
     ],
-    "comment_count": 12,
+    "comment_count": 16,
     "open_pr_count": 4,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-11-06T14:55:51Z",
-    "updated_at": "2026-12-04T15:55:20Z",
+    "updated_at": "2026-12-09T19:34:30Z",
     "author": "jberkowitzTT",
     "body": "\n📝 Background\n\nttnn.scale_mask_softmax_in_place with SoftmaxShardedMultiCoreProgramConfig can hang or read incorrect mask values when the input shard layout and mask shape/specification do not align. These cases can break correctness in sharded attention workloads and may hang the device instead of returning a clear validation error.\n\nAn open change already addresses the causal-mask case where a shard is shorter than or not divisible by the mask height, and the causal mask/input batch-size mismatch. This bounty is for the remaining issues below; coordinate with that change and do not duplicate its scope: [PR #63692](https://github.com/tenstorrent/tt-metal/pull/63692).\n\n🎯 What Success Looks Like\n\nA row-major mask combined with is_causal_mask=True is either handled correctly or rejected during validation with a clear error before device execution; it must not hang.\n\nCausal interleaved mask readers wrap rows using the mask’s height, not the input width. Non-square causal masks produce correct results without out-of-bounds reads.\n\nMask addressing remains correct when a shard crosses a batch boundary; the batch cursor must not advance early or read beyond the mask tensor.\n\nA sharded mask with an incompatible shard specification (including shard orientation) is rejected clearly or handled correctly; it must not silently read a different core’s shard.\n\nAdd regression tests for each addressed case, covering valid configurations and invalid configurations as appropriate. Compare supported outputs against a PyTorch reference.\n\nExisting relevant sharded and causal softmax tests continue to pass, and existing supported configurations retain their behavior.\n\n💡 Problem to Solve\n\nThe sharded softmax factory, mask readers, and validation do not consistently enforce or honor the assumptions used to walk masks:\n\nA row-major mask with is_causal_mask=True can select a reader that does not follow the causal compute’s per-row mask consumption, causing a hang.\n\nCausal interleaved readers can wrap mask rows using the input width rather than the mask height, leading to incorrect/out-of-bounds reads for non-square masks.\n\nWhen a shard spans a batch boundary, integer division in the per-batch core calculation can make mask addressing advance to the next batch too early.\n\nValidation checks mask layout and padded shape but does not ensure that a sharded mask’s shard specification matches the input’s expected distribution.\n\n\nThis bounty is subject to the [Tenstorrent Bounty Program Terms & Conditions](https://docs.tenstorrent.com/bounty_terms.html).",
     "hunter_intelligence": {
@@ -340,12 +402,12 @@
       "bounty_tier": "A-Tier",
       "bounty_amount": 750,
       "is_hidden_gem": false,
-      "bounty_score": 38,
+      "bounty_score": 37,
       "score_breakdown": {
         "amount": 15,
         "feasibility": 60,
-        "competition": 16,
-        "freshness": 98
+        "competition": 8,
+        "freshness": 100
       }
     }
   },
@@ -833,6 +895,37 @@
     }
   },
   {
+    "number": 813,
+    "title": "Retro bounty for GHSA-r7qj-2rhc-877v",
+    "url": "https://github.com/tari-project/special_contributions/issues/813",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-09T12:00:04Z",
+    "updated_at": "2026-12-09T12:27:11Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @LBCron payout for https://github.com/tari-project/bulletproofs-plus/security/advisories/GHSA-r7qj-2rhc-877v",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
+      }
+    }
+  },
+  {
     "number": 811,
     "title": "Security report: bulletproof plus: GHSA-ff77-75hv-4fq9 bounty-s retro-bounty",
     "url": "https://github.com/tari-project/special_contributions/issues/811",
@@ -890,7 +983,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -952,7 +1045,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 91
+        "freshness": 90
       }
     }
   },
@@ -1076,7 +1169,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -1200,7 +1293,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 82
+        "freshness": 81
       }
     }
   },
@@ -1293,7 +1386,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 79
+        "freshness": 78
       }
     }
   },
@@ -1319,7 +1412,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 48,
+      "bounty_score": 47,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1355,7 +1448,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1541,7 +1634,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 79
+        "freshness": 78
       }
     }
   },
@@ -1603,7 +1696,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 74
+        "freshness": 73
       }
     }
   },
@@ -1789,7 +1882,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 68
+        "freshness": 67
       }
     }
   },
@@ -1851,7 +1944,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1882,7 +1975,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1913,7 +2006,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 81,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1944,7 +2037,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1975,7 +2068,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -2006,7 +2099,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -2037,7 +2130,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -2068,7 +2161,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -2099,38 +2192,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 99
-      }
-    }
-  },
-  {
-    "number": 736,
-    "title": "Contest winner: First to launch, 9/16",
-    "url": "https://github.com/tari-project/special_contributions/issues/736",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-02T12:53:05Z",
-    "updated_at": "2026-12-02T13:07:13Z",
-    "author": "Kelketek",
-    "body": "Launch within window for the launch contest.\n\nFor @GSXRspartan, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 50,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 97
+        "freshness": 98
       }
     }
   },
@@ -2222,7 +2284,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 27,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -2253,7 +2315,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -2319,7 +2381,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 53
+        "freshness": 52
       }
     }
   },
@@ -2452,7 +2514,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 37,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -2517,7 +2579,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -2582,7 +2644,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 12
+        "freshness": 11
       }
     }
   },
@@ -2646,7 +2708,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2679,7 +2741,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 52,
-        "freshness": 12
+        "freshness": 11
       }
     }
   },
