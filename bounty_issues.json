@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 213,
+    "comment_count": 215,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-09T12:33:12Z",
+    "updated_at": "2026-12-10T20:58:11Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. "
   },
@@ -144,11 +144,11 @@
       "bounty",
       "bounty_difficulty/hard"
     ],
-    "comment_count": 1,
+    "comment_count": 2,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-12-09T21:10:17Z",
-    "updated_at": "2026-12-09T21:22:29Z",
+    "updated_at": "2026-12-10T08:35:49Z",
     "author": "jberkowitzTT",
     "body": "\u003c!-- Title: [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights --\u003e\n\n## Background\n\nWith a `WIDTH_SHARDED` weight and a fused bias in the default DRAM interleaved placement (what `ttnn.from_torch(..., device=...)` produces), `ttnn.linear` silently adds the wrong bias tiles — most output tiles get another tile's bias, with no error. TT's matmul gtest already marks this layout \"known broken,\" and Qwen2.5 model code works around it with a separate bias add on every decode token (`models/ttt_compat`, `tt-transformers` `Attention1D`).\n\n\n## Acceptance criteria\n\n1. Fix both readers (DRAM-sharded and 2D): when the bias isn't sharded like the weight, read it by page id through its `TensorAccessor`, as merged #57169 did. No `TT_FATAL` path — the default interleaved `[1, N]` bias must keep working.\n2. Tests parametrized over the bias layout and the three configs above, with more than one weight tile per bank, that fail on main and pass with the fix. (TT's existing fp32 partials-reload test uses this layout but its bias is too small to catch the bug — the new tests need a larger, tile-differentiating bias.)\n3. Before/after results on ttsim for Wormhole and Blackhole.\n4. Qwen2.5-32B and Qwen2.5-VL keep passing when switched to the fused interleaved bias — a few decode steps on ttsim is fine.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS \u0026 CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html). This issue is assigned to @EazyHood."
   },
@@ -1194,6 +1194,20 @@
     "updated_at": "2026-12-06T15:50:57Z",
     "author": "m4r1m0",
     "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (davidj_builds).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/33\n\nTari payment address: 148bb8TJUyDzZrTnHfZTpRrvn2dRjh4q6WX41CvkXG7XALHjcS2tCo5jf6pYcU2uYrhK9WK8pB9XkuHPA1pamwuzoCF\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 816,
+    "title": "Security report  for GHSA-cpxx-3r59-4g42",
+    "url": "https://github.com/tari-project/special_contributions/issues/816",
+    "state": "open",
+    "labels": [],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-10T12:34:07Z",
+    "updated_at": "2026-12-10T12:47:53Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @lycanzoficial-dev payout for [GHSA-cpxx-3r59-4g42](https://github.com/tari-project/tari/security/advisories/GHSA-cpxx-3r59-4g42)"
   },
   {
     "number": 1,
