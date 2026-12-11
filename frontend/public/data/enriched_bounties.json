@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 215,
+    "comment_count": 216,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-10T20:58:11Z",
+    "updated_at": "2026-12-11T12:31:02Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -54,7 +54,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 45,
+      "bounty_score": 44,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -103,11 +103,11 @@
       "car port",
       "bounty"
     ],
-    "comment_count": 13,
+    "comment_count": 14,
     "open_pr_count": 1,
     "repository": "commaai/opendbc",
     "created_at": "2026-05-31T22:10:24Z",
-    "updated_at": "2026-12-07T17:50:23Z",
+    "updated_at": "2026-12-11T06:19:26Z",
     "author": "adeebshihadeh",
     "body": "Let's get the new F-150s supported! Any [TRON platform](https://bluepilot.dev/2025/08/13/confirmed-tron-status-list/) car model is also eligible for this bounty.\n\nRequires a harness design (schematic), a high quality lateral port, and at least a proof-of-concept for longitudinal support.\n\nThe full $10k is for a normal openpilot experience: user is ready to go after installing compatible hardware and openpilot. $2k for support similar to the 2021 Toyota Rav4 Prime, where it works if the user manually configures extra parameters.\n\n<img width=\"1200\" height=\"800\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/51df485b-8762-4325-8bb8-8be3d4d56ff1\" />",
     "hunter_intelligence": {
@@ -120,8 +120,8 @@
       "score_breakdown": {
         "amount": 100,
         "feasibility": 60,
-        "competition": 59,
-        "freshness": 98
+        "competition": 57,
+        "freshness": 100
       }
     }
   },
@@ -281,7 +281,7 @@
         "amount": 60,
         "feasibility": 60,
         "competition": 81,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -437,7 +437,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -926,37 +926,6 @@
     }
   },
   {
-    "number": 811,
-    "title": "Security report: bulletproof plus: GHSA-ff77-75hv-4fq9 bounty-s retro-bounty",
-    "url": "https://github.com/tari-project/special_contributions/issues/811",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-S"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-09T06:23:03Z",
-    "updated_at": "2026-12-09T06:32:51Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @cocvn157  payout for https://github.com/tari-project/bulletproofs-plus/security/advisories/GHSA-ff77-75hv-4fq9",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 99
-      }
-    }
-  },
-  {
     "number": 720,
     "title": "Security report: tari-ootle multi-shard transactions locking a ValidatorFeePool substate fail at Command::LocalAccept (SubstateNotFound / DataInconsistency) after in-place leader fee updates (GHSA-vm2c-649x-xqj8)",
     "url": "https://github.com/tari-project/special_contributions/issues/720",
@@ -1045,7 +1014,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 90
+        "freshness": 89
       }
     }
   },
@@ -1107,7 +1076,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -1164,12 +1133,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1200,7 +1169,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 82
+        "freshness": 81
       }
     }
   },
@@ -1293,7 +1262,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -1324,7 +1293,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -1355,7 +1324,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -1443,12 +1412,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1479,7 +1448,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 68
+        "freshness": 67
       }
     }
   },
@@ -1511,6 +1480,37 @@
         "feasibility": 60,
         "competition": 85,
         "freshness": 65
+      }
+    }
+  },
+  {
+    "number": 819,
+    "title": "bounty for GHSA-mj9q-3cxw-wj55",
+    "url": "https://github.com/tari-project/special_contributions/issues/819",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-11T10:54:42Z",
+    "updated_at": "2026-12-11T12:13:47Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @Seraphimchyk  payout for https://github.com/tari-project/minotari-cli/security/advisories/GHSA-mj9q-3cxw-wj55",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
       }
     }
   },
@@ -1696,7 +1696,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1727,7 +1727,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -1790,6 +1790,37 @@
         "feasibility": 60,
         "competition": 85,
         "freshness": 67
+      }
+    }
+  },
+  {
+    "number": 822,
+    "title": "security report for: GHSA-924g-f478-v5q5",
+    "url": "https://github.com/tari-project/special_contributions/issues/822",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-L"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-11T13:13:55Z",
+    "updated_at": "2026-12-11T13:14:06Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @lycanzoficial-dev payout for https://github.com/tari-project/tari/security/advisories/GHSA-924g-f478-v5q5",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
       }
     }
   },
@@ -1882,7 +1913,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 67
+        "freshness": 66
       }
     }
   },
@@ -2197,34 +2228,6 @@
     }
   },
   {
-    "number": 816,
-    "title": "Security report  for GHSA-cpxx-3r59-4g42",
-    "url": "https://github.com/tari-project/special_contributions/issues/816",
-    "state": "open",
-    "labels": [],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-10T12:34:07Z",
-    "updated_at": "2026-12-10T12:47:53Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @lycanzoficial-dev payout for [GHSA-cpxx-3r59-4g42](https://github.com/tari-project/tari/security/advisories/GHSA-cpxx-3r59-4g42)",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
     "number": 1,
     "title": "Write up the Exchange update process in the Tari Wiki",
     "url": "https://github.com/tari-project/special_contributions/issues/1",
@@ -2243,12 +2246,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 22,
+      "bounty_score": 21,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 10,
-        "freshness": 30
+        "freshness": 29
       }
     }
   },
@@ -2343,7 +2346,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -2404,12 +2407,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 40,
+      "bounty_score": 39,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 52
+        "freshness": 51
       }
     }
   },
@@ -2443,7 +2446,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2607,7 +2610,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 80
+        "freshness": 79
       }
     }
   },

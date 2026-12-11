@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 215,
+    "comment_count": 216,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-10T20:58:11Z",
+    "updated_at": "2026-12-11T12:31:02Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. "
   },
@@ -61,11 +61,11 @@
       "car port",
       "bounty"
     ],
-    "comment_count": 13,
+    "comment_count": 14,
     "open_pr_count": 1,
     "repository": "commaai/opendbc",
     "created_at": "2026-05-31T22:10:24Z",
-    "updated_at": "2026-12-07T17:50:23Z",
+    "updated_at": "2026-12-11T06:19:26Z",
     "author": "adeebshihadeh",
     "body": "Let's get the new F-150s supported! Any [TRON platform](https://bluepilot.dev/2025/08/13/confirmed-tron-status-list/) car model is also eligible for this bounty.\n\nRequires a harness design (schematic), a high quality lateral port, and at least a proof-of-concept for longitudinal support.\n\nThe full $10k is for a normal openpilot experience: user is ready to go after installing compatible hardware and openpilot. $2k for support similar to the 2021 Toyota Rav4 Prime, where it works if the user manually configures extra parameters.\n\n\u003cimg width=\"1200\" height=\"800\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/51df485b-8762-4325-8bb8-8be3d4d56ff1\" /\u003e"
   },
@@ -499,23 +499,6 @@
     "body": "Retro bounty for @LBCron payout for https://github.com/tari-project/bulletproofs-plus/security/advisories/GHSA-r7qj-2rhc-877v"
   },
   {
-    "number": 811,
-    "title": "Security report: bulletproof plus: GHSA-ff77-75hv-4fq9 bounty-s retro-bounty",
-    "url": "https://github.com/tari-project/special_contributions/issues/811",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-S"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-09T06:23:03Z",
-    "updated_at": "2026-12-09T06:32:51Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @cocvn157  payout for https://github.com/tari-project/bulletproofs-plus/security/advisories/GHSA-ff77-75hv-4fq9"
-  },
-  {
     "number": 720,
     "title": "Security report: tari-ootle multi-shard transactions locking a ValidatorFeePool substate fail at Command::LocalAccept (SubstateNotFound / DataInconsistency) after in-place leader fee updates (GHSA-vm2c-649x-xqj8)",
     "url": "https://github.com/tari-project/special_contributions/issues/720",
@@ -822,6 +805,23 @@
     "body": "Retro bounty for @JustAResearcher for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-m493-gggq-hvvw](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-m493-gggq-hvvw).\n\nThe report showed that a foreign proposal's commit proof was verified against the proposer's committee rather than the committee of the shard group the proposal names, so a quorum of one shard group could sign for another. It included a code-path analysis, a reproduction plan for an isolated network and a suggested fix. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2737. **No code work is required here.**\n\n## Done when\n\n@JustAResearcher opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #45` in the description and their XTM payout address on its own line.\n"
   },
   {
+    "number": 819,
+    "title": "bounty for GHSA-mj9q-3cxw-wj55",
+    "url": "https://github.com/tari-project/special_contributions/issues/819",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-11T10:54:42Z",
+    "updated_at": "2026-12-11T12:13:47Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @Seraphimchyk  payout for https://github.com/tari-project/minotari-cli/security/advisories/GHSA-mj9q-3cxw-wj55"
+  },
+  {
     "number": 712,
     "title": "Contribution: fix(consensus): bound timeout votes per sender so committees resume after long quorum loss (tari-project/tari-ootle#3758)",
     "url": "https://github.com/tari-project/special_contributions/issues/712",
@@ -973,6 +973,23 @@
     "updated_at": "2026-10-06T07:17:14Z",
     "author": "sdbondi",
     "body": "Retro bounty for @JamBeeOnGit for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-jhc4-392q-5jvw](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-jhc4-392q-5jvw).\r\n\r\nThe report showed that epoch-checkpoint total_exhaust_burn is unbounded and overflows the indexer Amount accumulator, aborting it. \r\n\r\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2789. **No code work is required here.** Details stay in the advisory until it is published.\r\n\r\n## Done when\r\n\r\n@JamBeeOnGit opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #72` in the description and their XTM payout address on its own line.\r\n\r\n## Claim PR checklist\r\n\r\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\r\n\r\n- [ ] The description says `Fixes #72`, naming this issue\r\n- [ ] It is opened by @JamBeeOnGit, the reporter credited on the advisory\r\n- [ ] It changes only `YYYY/MM/JamBeeOnGit_\u003cMonth\u003e_contributions.md`\r\n- [ ] The description has the XTM payout address on its own line\r\n- [ ] No other merged PR has already claimed this issue\r\n"
+  },
+  {
+    "number": 822,
+    "title": "security report for: GHSA-924g-f478-v5q5",
+    "url": "https://github.com/tari-project/special_contributions/issues/822",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-L"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-11T13:13:55Z",
+    "updated_at": "2026-12-11T13:14:06Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @lycanzoficial-dev payout for https://github.com/tari-project/tari/security/advisories/GHSA-924g-f478-v5q5"
   },
   {
     "number": 716,
@@ -1194,20 +1211,6 @@
     "updated_at": "2026-12-06T15:50:57Z",
     "author": "m4r1m0",
     "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (davidj_builds).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/33\n\nTari payment address: 148bb8TJUyDzZrTnHfZTpRrvn2dRjh4q6WX41CvkXG7XALHjcS2tCo5jf6pYcU2uYrhK9WK8pB9XkuHPA1pamwuzoCF\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
-  },
-  {
-    "number": 816,
-    "title": "Security report  for GHSA-cpxx-3r59-4g42",
-    "url": "https://github.com/tari-project/special_contributions/issues/816",
-    "state": "open",
-    "labels": [],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-10T12:34:07Z",
-    "updated_at": "2026-12-10T12:47:53Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @lycanzoficial-dev payout for [GHSA-cpxx-3r59-4g42](https://github.com/tari-project/tari/security/advisories/GHSA-cpxx-3r59-4g42)"
   },
   {
     "number": 1,
