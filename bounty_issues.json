@@ -61,11 +61,11 @@
       "car port",
       "bounty"
     ],
-    "comment_count": 14,
+    "comment_count": 15,
     "open_pr_count": 1,
     "repository": "commaai/opendbc",
     "created_at": "2026-05-31T22:10:24Z",
-    "updated_at": "2026-12-11T06:19:26Z",
+    "updated_at": "2026-12-11T20:43:18Z",
     "author": "adeebshihadeh",
     "body": "Let's get the new F-150s supported! Any [TRON platform](https://bluepilot.dev/2025/08/13/confirmed-tron-status-list/) car model is also eligible for this bounty.\n\nRequires a harness design (schematic), a high quality lateral port, and at least a proof-of-concept for longitudinal support.\n\nThe full $10k is for a normal openpilot experience: user is ready to go after installing compatible hardware and openpilot. $2k for support similar to the 2021 Toyota Rav4 Prime, where it works if the user manually configures extra parameters.\n\n\u003cimg width=\"1200\" height=\"800\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/51df485b-8762-4325-8bb8-8be3d4d56ff1\" /\u003e"
   },
@@ -144,11 +144,11 @@
       "bounty",
       "bounty_difficulty/hard"
     ],
-    "comment_count": 2,
+    "comment_count": 3,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-12-09T21:10:17Z",
-    "updated_at": "2026-12-10T08:35:49Z",
+    "updated_at": "2026-12-11T15:17:17Z",
     "author": "jberkowitzTT",
     "body": "\u003c!-- Title: [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights --\u003e\n\n## Background\n\nWith a `WIDTH_SHARDED` weight and a fused bias in the default DRAM interleaved placement (what `ttnn.from_torch(..., device=...)` produces), `ttnn.linear` silently adds the wrong bias tiles — most output tiles get another tile's bias, with no error. TT's matmul gtest already marks this layout \"known broken,\" and Qwen2.5 model code works around it with a separate bias add on every decode token (`models/ttt_compat`, `tt-transformers` `Attention1D`).\n\n\n## Acceptance criteria\n\n1. Fix both readers (DRAM-sharded and 2D): when the bias isn't sharded like the weight, read it by page id through its `TensorAccessor`, as merged #57169 did. No `TT_FATAL` path — the default interleaved `[1, N]` bias must keep working.\n2. Tests parametrized over the bias layout and the three configs above, with more than one weight tile per bank, that fail on main and pass with the fix. (TT's existing fp32 partials-reload test uses this layout but its bias is too small to catch the bug — the new tests need a larger, tile-differentiating bias.)\n3. Before/after results on ttsim for Wormhole and Blackhole.\n4. Qwen2.5-32B and Qwen2.5-VL keep passing when switched to the fused interleaved bias — a few decode steps on ttsim is fine.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS \u0026 CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html). This issue is assigned to @EazyHood."
   },
@@ -987,7 +987,7 @@
     "open_pr_count": 1,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-12-11T13:13:55Z",
-    "updated_at": "2026-12-11T13:14:06Z",
+    "updated_at": "2026-12-11T13:19:12Z",
     "author": "SWvheerden",
     "body": "Retro bounty for @lycanzoficial-dev payout for https://github.com/tari-project/tari/security/advisories/GHSA-924g-f478-v5q5"
   },
