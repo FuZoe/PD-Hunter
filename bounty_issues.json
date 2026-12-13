@@ -144,11 +144,11 @@
       "bounty",
       "bounty_difficulty/hard"
     ],
-    "comment_count": 3,
+    "comment_count": 4,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-12-09T21:10:17Z",
-    "updated_at": "2026-12-11T15:17:17Z",
+    "updated_at": "2026-12-13T03:45:42Z",
     "author": "jberkowitzTT",
     "body": "\u003c!-- Title: [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights --\u003e\n\n## Background\n\nWith a `WIDTH_SHARDED` weight and a fused bias in the default DRAM interleaved placement (what `ttnn.from_torch(..., device=...)` produces), `ttnn.linear` silently adds the wrong bias tiles — most output tiles get another tile's bias, with no error. TT's matmul gtest already marks this layout \"known broken,\" and Qwen2.5 model code works around it with a separate bias add on every decode token (`models/ttt_compat`, `tt-transformers` `Attention1D`).\n\n\n## Acceptance criteria\n\n1. Fix both readers (DRAM-sharded and 2D): when the bias isn't sharded like the weight, read it by page id through its `TensorAccessor`, as merged #57169 did. No `TT_FATAL` path — the default interleaved `[1, N]` bias must keep working.\n2. Tests parametrized over the bias layout and the three configs above, with more than one weight tile per bank, that fail on main and pass with the fix. (TT's existing fp32 partials-reload test uses this layout but its bias is too small to catch the bug — the new tests need a larger, tile-differentiating bias.)\n3. Before/after results on ttsim for Wormhole and Blackhole.\n4. Qwen2.5-32B and Qwen2.5-VL keep passing when switched to the fused interleaved bias — a few decode steps on ttsim is fine.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS \u0026 CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html). This issue is assigned to @EazyHood."
   },
@@ -161,11 +161,11 @@
       "bounty",
       "bounty_difficulty/hard"
     ],
-    "comment_count": 4,
+    "comment_count": 5,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-12-09T15:59:10Z",
-    "updated_at": "2026-12-09T17:35:06Z",
+    "updated_at": "2026-12-13T03:45:21Z",
     "author": "jberkowitzTT",
     "body": "## Background\n\nFP32 variance and standard deviation over the last dimension of wide tensors\ncurrently runs as a single-core width reduction in TTNN. For a 32×8192 input,\nthis leaves most of the chip idle and dominates normalization latency for wide\nactivations.\n\nAn external prototype has demonstrated that splitting the width across several\ncores and combining partial statistics reduces Blackhole variance latency from\n152 µs to 36 µs (~4.2×), with a similar gain for standard deviation.\n\n## Scope\n\nDeliver a production-quality multicore implementation for Blackhole:\n\n- Multicore width reduction for FP32 variance and standard deviation over the\n  last dimension, with a correct partial-statistics combination step\n- Enable the multicore path for shapes where it improves performance while\n  preserving accuracy; retain the existing path where it does not\n- Accuracy tests covering the new path, including parity against the current\n  implementation and reference values\n- Fresh before/after benchmarks on Blackhole (ttsim and/or hardware) against\n  the agreed main revision, for variance and standard deviation\n\n**Optional / bonus (does not gate payment):** benchmark the multicore path on\nWormhole and enable it where it improves performance while preserving accuracy.\n\n## Acceptance criteria\n\n1. Multicore FP32 variance and standard deviation land on Blackhole, gated so\n   the new path is only selected for shapes where it is faster and accurate\n2. Accuracy parity with the current single-core implementation (and reference\n   values) across the tested shape sweep\n3. Before/after benchmark results published against the agreed main revision,\n   showing the measured improvement\n4. Existing TTNN tests for the affected operations continue to pass\n5. CI green on the PR, including codeowner review\n\n## Bounty terms\n\nThis bounty is subject to the Tenstorrent bounty terms:\nhttps://docs.tenstorrent.com/bounty_terms.\n"
   },
@@ -1258,7 +1258,7 @@
     "open_pr_count": 1,
     "repository": "FreezingMoon/AncientBeast",
     "created_at": "2025-04-24T03:51:34Z",
-    "updated_at": "2026-11-14T15:42:28Z",
+    "updated_at": "2026-12-13T12:21:22Z",
     "author": "DreadKnight",
     "body": "As of #2701 brainstorm, there should be a feature to undo the very last action, called \"Undo Move\", which will replace the \"Delay Turn\" icon as soon as something happens if available, as they're mutually exclusive. This is usable only once per match round, at any point given, basically turning back time until before last action that was made. Ctrl+Z hotkeys to be used for it.\n\nIcon for the action:\nhttps://game-icons.net/1x1/delapouite/backward-time.html\nStandard icon style: no background, white foreground, 4px black stroke."
   },
