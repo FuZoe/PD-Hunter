@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 216,
+    "comment_count": 217,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-11T12:31:02Z",
+    "updated_at": "2026-12-14T08:57:57Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. "
   },
@@ -805,23 +805,6 @@
     "body": "Retro bounty for @JustAResearcher for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-m493-gggq-hvvw](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-m493-gggq-hvvw).\n\nThe report showed that a foreign proposal's commit proof was verified against the proposer's committee rather than the committee of the shard group the proposal names, so a quorum of one shard group could sign for another. It included a code-path analysis, a reproduction plan for an isolated network and a suggested fix. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2737. **No code work is required here.**\n\n## Done when\n\n@JustAResearcher opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #45` in the description and their XTM payout address on its own line.\n"
   },
   {
-    "number": 819,
-    "title": "bounty for GHSA-mj9q-3cxw-wj55",
-    "url": "https://github.com/tari-project/special_contributions/issues/819",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-M"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-11T10:54:42Z",
-    "updated_at": "2026-12-11T12:13:47Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @Seraphimchyk  payout for https://github.com/tari-project/minotari-cli/security/advisories/GHSA-mj9q-3cxw-wj55"
-  },
-  {
     "number": 712,
     "title": "Contribution: fix(consensus): bound timeout votes per sender so committees resume after long quorum loss (tari-project/tari-ootle#3758)",
     "url": "https://github.com/tari-project/special_contributions/issues/712",
@@ -973,23 +956,6 @@
     "updated_at": "2026-10-06T07:17:14Z",
     "author": "sdbondi",
     "body": "Retro bounty for @JamBeeOnGit for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-jhc4-392q-5jvw](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-jhc4-392q-5jvw).\r\n\r\nThe report showed that epoch-checkpoint total_exhaust_burn is unbounded and overflows the indexer Amount accumulator, aborting it. \r\n\r\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2789. **No code work is required here.** Details stay in the advisory until it is published.\r\n\r\n## Done when\r\n\r\n@JamBeeOnGit opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #72` in the description and their XTM payout address on its own line.\r\n\r\n## Claim PR checklist\r\n\r\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\r\n\r\n- [ ] The description says `Fixes #72`, naming this issue\r\n- [ ] It is opened by @JamBeeOnGit, the reporter credited on the advisory\r\n- [ ] It changes only `YYYY/MM/JamBeeOnGit_\u003cMonth\u003e_contributions.md`\r\n- [ ] The description has the XTM payout address on its own line\r\n- [ ] No other merged PR has already claimed this issue\r\n"
-  },
-  {
-    "number": 822,
-    "title": "security report for: GHSA-924g-f478-v5q5",
-    "url": "https://github.com/tari-project/special_contributions/issues/822",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-11T13:13:55Z",
-    "updated_at": "2026-12-11T13:19:12Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @lycanzoficial-dev payout for https://github.com/tari-project/tari/security/advisories/GHSA-924g-f478-v5q5"
   },
   {
     "number": 716,

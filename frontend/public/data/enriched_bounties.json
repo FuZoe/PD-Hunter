@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 216,
+    "comment_count": 217,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-11T12:31:02Z",
+    "updated_at": "2026-12-14T08:57:57Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 99
+        "freshness": 100
       }
     }
   },
@@ -59,7 +59,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },
@@ -281,7 +281,7 @@
         "amount": 60,
         "feasibility": 60,
         "competition": 77,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -312,7 +312,7 @@
         "amount": 100,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -407,7 +407,7 @@
         "amount": 15,
         "feasibility": 60,
         "competition": 6,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -978,12 +978,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1107,7 +1107,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 87
+        "freshness": 86
       }
     }
   },
@@ -1231,7 +1231,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 80
+        "freshness": 79
       }
     }
   },
@@ -1386,7 +1386,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 76
+        "freshness": 75
       }
     }
   },
@@ -1479,38 +1479,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 64
-      }
-    }
-  },
-  {
-    "number": 819,
-    "title": "bounty for GHSA-mj9q-3cxw-wj55",
-    "url": "https://github.com/tari-project/special_contributions/issues/819",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-M"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-11T10:54:42Z",
-    "updated_at": "2026-12-11T12:13:47Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @Seraphimchyk  payout for https://github.com/tari-project/minotari-cli/security/advisories/GHSA-mj9q-3cxw-wj55",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 99
+        "freshness": 63
       }
     }
   },
@@ -1536,12 +1505,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1567,12 +1536,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1598,12 +1567,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1758,7 +1727,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 69
+        "freshness": 68
       }
     }
   },
@@ -1789,38 +1758,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 66
-      }
-    }
-  },
-  {
-    "number": 822,
-    "title": "security report for: GHSA-924g-f478-v5q5",
-    "url": "https://github.com/tari-project/special_contributions/issues/822",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-11T13:13:55Z",
-    "updated_at": "2026-12-11T13:19:12Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @lycanzoficial-dev payout for https://github.com/tari-project/tari/security/advisories/GHSA-924g-f478-v5q5",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 99
+        "freshness": 65
       }
     }
   },
@@ -1846,12 +1784,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1877,12 +1815,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1944,7 +1882,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 55,
-        "freshness": 64
+        "freshness": 63
       }
     }
   },
@@ -2479,7 +2417,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 61,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -2675,7 +2613,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 10
+        "freshness": 9
       }
     }
   },
@@ -2739,7 +2677,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2772,7 +2710,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 52,
-        "freshness": 10
+        "freshness": 9
       }
     }
   },
@@ -2802,7 +2740,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 53,
-        "freshness": 81
+        "freshness": 80
       }
     }
   }
