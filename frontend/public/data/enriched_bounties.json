@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 217,
+    "comment_count": 218,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-14T08:57:57Z",
+    "updated_at": "2026-12-15T21:39:25Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 99
+        "freshness": 100
       }
     }
   },
@@ -41,11 +41,11 @@
       "bounty",
       "tools"
     ],
-    "comment_count": 6,
+    "comment_count": 7,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2026-09-02T15:18:12Z",
-    "updated_at": "2026-10-28T10:58:06Z",
+    "updated_at": "2026-12-15T22:10:16Z",
     "author": "adeebshihadeh",
     "body": "Needs to be good enough that no one complains they miss PlotJuggler!\n\nBounty paid out once it’s deleted and no issues for a week. ",
     "hunter_intelligence": {
@@ -54,12 +54,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 44,
+      "bounty_score": 47,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 73,
-        "freshness": 76
+        "competition": 71,
+        "freshness": 100
       }
     }
   },
@@ -182,7 +182,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 57,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -195,11 +195,11 @@
       "bounty",
       "comma three"
     ],
-    "comment_count": 11,
+    "comment_count": 12,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2024-05-09T20:24:11Z",
-    "updated_at": "2026-08-06T19:49:38Z",
+    "updated_at": "2026-12-16T05:17:51Z",
     "author": "adeebshihadeh",
     "body": "Now that the initial 24.04 work is done, two hard parts remain: mainlining the kernel and doing the validation to get both shipped to master.\r\n\r\n`test_onroad` is a good litmus test for functionality while developing. Once it's in a state where the test passes reliably on a single device, I can deploy it to to several devices in our internal testing closet. \r\n\r\nLocked to @andiradulescu, who did the initial 24.04 work.\r\n\r\nBounty is split into two parts:\r\n- [x] Get 24.04 shipped to master ($1k)\r\n- [ ] Get mainline kernel shipped to master ($2k)",
     "hunter_intelligence": {
@@ -212,8 +212,8 @@
       "score_breakdown": {
         "amount": 40,
         "feasibility": 30,
-        "competition": 63,
-        "freshness": 35
+        "competition": 61,
+        "freshness": 100
       },
       "risk_level": "Critical",
       "risk_warning": "This bounty appears superseded by comma.ai's internal vamOS work. Treat it as low-EV unless maintainers reconfirm that outside PRs can still win the remaining mainline-kernel reward.",
@@ -255,37 +255,6 @@
     }
   },
   {
-    "number": 69167,
-    "title": "[Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights",
-    "url": "https://github.com/tenstorrent/tt-metal/issues/69167",
-    "state": "open",
-    "labels": [
-      "bounty",
-      "bounty_difficulty/hard"
-    ],
-    "comment_count": 4,
-    "open_pr_count": 1,
-    "repository": "tenstorrent/tt-metal",
-    "created_at": "2026-12-09T21:10:17Z",
-    "updated_at": "2026-12-13T03:45:42Z",
-    "author": "jberkowitzTT",
-    "body": "<!-- Title: [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights -->\n\n## Background\n\nWith a `WIDTH_SHARDED` weight and a fused bias in the default DRAM interleaved placement (what `ttnn.from_torch(..., device=...)` produces), `ttnn.linear` silently adds the wrong bias tiles — most output tiles get another tile's bias, with no error. TT's matmul gtest already marks this layout \"known broken,\" and Qwen2.5 model code works around it with a separate bias add on every decode token (`models/ttt_compat`, `tt-transformers` `Attention1D`).\n\n\n## Acceptance criteria\n\n1. Fix both readers (DRAM-sharded and 2D): when the bias isn't sharded like the weight, read it by page id through its `TensorAccessor`, as merged #57169 did. No `TT_FATAL` path — the default interleaved `[1, N]` bias must keep working.\n2. Tests parametrized over the bias layout and the three configs above, with more than one weight tile per bank, that fail on main and pass with the fix. (TT's existing fp32 partials-reload test uses this layout but its bias is too small to catch the bug — the new tests need a larger, tile-differentiating bias.)\n3. Before/after results on ttsim for Wormhole and Blackhole.\n4. Qwen2.5-32B and Qwen2.5-VL keep passing when switched to the fused interleaved bias — a few decode steps on ttsim is fine.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS & CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html). This issue is assigned to @EazyHood.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "S-Tier",
-      "bounty_amount": 3000,
-      "is_hidden_gem": true,
-      "bounty_score": 70,
-      "score_breakdown": {
-        "amount": 60,
-        "feasibility": 60,
-        "competition": 77,
-        "freshness": 99
-      }
-    }
-  },
-  {
     "number": 69121,
     "title": "[Bounty $5k] Multicore FP32 variance and standard deviation for wide tensors on Blackhole",
     "url": "https://github.com/tenstorrent/tt-metal/issues/69121",
@@ -312,7 +281,7 @@
         "amount": 100,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -376,7 +345,7 @@
         "amount": 2,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -407,7 +376,7 @@
         "amount": 15,
         "feasibility": 60,
         "competition": 6,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -947,12 +916,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -983,7 +952,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 91
+        "freshness": 90
       }
     }
   },
@@ -1014,7 +983,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -1138,7 +1107,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -1262,7 +1231,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 79
+        "freshness": 78
       }
     }
   },
@@ -1355,7 +1324,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 76
+        "freshness": 75
       }
     }
   },
@@ -1417,7 +1386,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 70
+        "freshness": 69
       }
     }
   },
@@ -1603,7 +1572,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 76
+        "freshness": 75
       }
     }
   },
@@ -1665,7 +1634,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -1846,12 +1815,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 46,
+      "bounty_score": 45,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 65
+        "freshness": 64
       }
     }
   },
@@ -1913,7 +1882,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -1944,7 +1913,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -1975,7 +1944,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 81,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2006,7 +1975,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2037,7 +2006,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2068,7 +2037,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2099,7 +2068,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2130,7 +2099,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2161,7 +2130,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2284,7 +2253,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -2350,7 +2319,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 50
+        "freshness": 49
       }
     }
   },
@@ -2483,7 +2452,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 37,
-        "freshness": 78
+        "freshness": 77
       }
     }
   },
@@ -2548,7 +2517,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 78
+        "freshness": 77
       }
     }
   },
@@ -2613,7 +2582,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 9
+        "freshness": 8
       }
     }
   },
@@ -2672,12 +2641,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2710,7 +2679,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 52,
-        "freshness": 9
+        "freshness": 8
       }
     }
   },

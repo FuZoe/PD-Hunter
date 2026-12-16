@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 217,
+    "comment_count": 218,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-14T08:57:57Z",
+    "updated_at": "2026-12-15T21:39:25Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. "
   },
@@ -27,11 +27,11 @@
       "bounty",
       "tools"
     ],
-    "comment_count": 6,
+    "comment_count": 7,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2026-09-02T15:18:12Z",
-    "updated_at": "2026-10-28T10:58:06Z",
+    "updated_at": "2026-12-15T22:10:16Z",
     "author": "adeebshihadeh",
     "body": "Needs to be good enough that no one complains they miss PlotJuggler!\n\nBounty paid out once it’s deleted and no issues for a week. "
   },
@@ -111,11 +111,11 @@
       "bounty",
       "comma three"
     ],
-    "comment_count": 11,
+    "comment_count": 12,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2024-05-09T20:24:11Z",
-    "updated_at": "2026-08-06T19:49:38Z",
+    "updated_at": "2026-12-16T05:17:51Z",
     "author": "adeebshihadeh",
     "body": "Now that the initial 24.04 work is done, two hard parts remain: mainlining the kernel and doing the validation to get both shipped to master.\r\n\r\n`test_onroad` is a good litmus test for functionality while developing. Once it's in a state where the test passes reliably on a single device, I can deploy it to to several devices in our internal testing closet. \r\n\r\nLocked to @andiradulescu, who did the initial 24.04 work.\r\n\r\nBounty is split into two parts:\r\n- [x] Get 24.04 shipped to master ($1k)\r\n- [ ] Get mainline kernel shipped to master ($2k)"
   },
@@ -134,23 +134,6 @@
     "updated_at": "2024-08-11T13:43:48Z",
     "author": "tusharmath",
     "body": "Shell files are hard to manage, test and maintain. Re-write the complete logic in JS."
-  },
-  {
-    "number": 69167,
-    "title": "[Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights",
-    "url": "https://github.com/tenstorrent/tt-metal/issues/69167",
-    "state": "open",
-    "labels": [
-      "bounty",
-      "bounty_difficulty/hard"
-    ],
-    "comment_count": 4,
-    "open_pr_count": 1,
-    "repository": "tenstorrent/tt-metal",
-    "created_at": "2026-12-09T21:10:17Z",
-    "updated_at": "2026-12-13T03:45:42Z",
-    "author": "jberkowitzTT",
-    "body": "\u003c!-- Title: [Bounty $3000] Fix ttnn.linear fused-bias reads for DRAM width-sharded weights --\u003e\n\n## Background\n\nWith a `WIDTH_SHARDED` weight and a fused bias in the default DRAM interleaved placement (what `ttnn.from_torch(..., device=...)` produces), `ttnn.linear` silently adds the wrong bias tiles — most output tiles get another tile's bias, with no error. TT's matmul gtest already marks this layout \"known broken,\" and Qwen2.5 model code works around it with a separate bias add on every decode token (`models/ttt_compat`, `tt-transformers` `Attention1D`).\n\n\n## Acceptance criteria\n\n1. Fix both readers (DRAM-sharded and 2D): when the bias isn't sharded like the weight, read it by page id through its `TensorAccessor`, as merged #57169 did. No `TT_FATAL` path — the default interleaved `[1, N]` bias must keep working.\n2. Tests parametrized over the bias layout and the three configs above, with more than one weight tile per bank, that fail on main and pass with the fix. (TT's existing fp32 partials-reload test uses this layout but its bias is too small to catch the bug — the new tests need a larger, tile-differentiating bias.)\n3. Before/after results on ttsim for Wormhole and Blackhole.\n4. Qwen2.5-32B and Qwen2.5-VL keep passing when switched to the fused interleaved bias — a few decode steps on ttsim is fine.\n\n\nNOTE THAT THIS BOUNTY IS SUBJECT TO THE [TENSTORRENT BOUNTY PROGRAM TERMS \u0026 CONDITIONS](https://docs.tenstorrent.com/bounty_terms.html). This issue is assigned to @EazyHood."
   },
   {
     "number": 69121,
