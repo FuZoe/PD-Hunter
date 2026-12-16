@@ -180,30 +180,13 @@
       "bounty",
       "bounty_difficulty/easy"
     ],
-    "comment_count": 6,
+    "comment_count": 8,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-11-07T01:47:04Z",
-    "updated_at": "2026-12-12T13:00:35Z",
+    "updated_at": "2026-12-16T21:43:19Z",
     "author": "hyc-alt",
     "body": "### Summary\n\nTwo L1-sharded data-movement program factories make implicit origin `(0, 0)` or full-device-width core-grid assumptions (analogous to #64575 for sharded `softmax`):\n\n1. **`TransposeWHShardedProgramFactory::create_program_artifacts`** (`ttnn/cpp/ttnn/operations/data_movement/transpose/device/transpose_wh_sharded_program_factory.cpp:160-185`):\n   - Calls the 5-argument overload `grid_to_cores_with_noop(bbox.end_coord.x, bbox.end_coord.y, num_cores_x, num_cores_y, row_major)`, which always enumerates `(0, 0) .. (bbox.end_coord.x, bbox.end_coord.y)` starting at `(0, 0)`, and then marks `const bool active = i \u003c num_active;` (`num_active = all_cores.num_cores()`).\n   - Whenever `shard_spec.grid` does not start at `(0, 0)` (e.g. an offset grid such as `CoreRange({1, 1}, {2, 2})`) or is a non-rectangular multi-range `CoreRangeSet`, `num_blocks` is assigned to non-shard cores starting at `(0, 0)` while actual shard cores in `all_cores` receive `0` (`noop`), leaving the output shards untransposed/uninitialized without raising an error.\n\n2. **`BcastShardedHProgramFactory` \u0026 `BcastShardedHOptimisedProgramFactory`** (`ttnn/cpp/ttnn/operations/data_movement/bcast/device/bcast_sharded_h_program_factory.cpp:46, 70-85, 184-218` and `bcast_sharded_h_optimised_program_factory.cpp:51, 76-91, 190-237`):\n   - **`WIDTH_SHARDED`**: `ncores_x` is left as `device-\u003ecompute_with_storage_grid_size().x` instead of the shard grid width; `ncores_y = ncores / ncores_x` truncates to `0` whenever `ncores \u003c device_grid.x` (collapsing `COL_MAJOR` offsets `Wt * (ncores_y * core.x + core.y)` to `0`); and `core = {i % ncores_x, i / ncores_x}` walks cores in full device-grid order starting from `(0, 0)` instead of `all_cores` shard order (failing on multi-row sub-grids like `(0, 0)-(1, 1)` or offset grids like `(1, 1)-(2, 2)`).\n   - **`BLOCK_SHARDED`**: `ncores_x = all_cores.ranges().begin()-\u003eend_coord.y + 1` and `core = {i / ncores_x, i % ncores_x}` assume the shard grid starts at `(0, 0)`, miscomputing both `ncores_x`/`ncores_y` and `core` coordinates when `bbox.start_coord != {0, 0}`.\n\n### Proposed Fix\n- In `TransposeWHShardedProgramFactory`, use the `CoreRangeSet` overload `grid_to_cores_with_noop(all_cores, CoreRangeSet(total_cores), row_major)` and set `active = all_cores.contains(cores[i])` (matching `unary_program_factory.cpp`).\n- In `BcastShardedHProgramFactory` and `BcastShardedHOptimisedProgramFactory`:\n  - For `WIDTH_SHARDED`, resolve cores in shard-orientation order via `corerange_to_cores(all_cores, ncores, shard_spec.orientation == ShardOrientation::ROW_MAJOR)` (matching `BufferDistributionSpec::compute_core_list` and `bcast_multi_core_hw_program_factory.cpp`) and set `core = sharded_cores[i]`, `offset = Wt * i`.\n  - For `BLOCK_SHARDED`, derive `ncores_x = bbox.end_coord.y - bbox.start_coord.y + 1` from `all_cores.bounding_box()` and offset `core` by `bbox.start_coord`.\n"
-  },
-  {
-    "number": 64647,
-    "title": "[Bounty $750] Fix remaining sharded scale_mask_softmax mask handling issues",
-    "url": "https://github.com/tenstorrent/tt-metal/issues/64647",
-    "state": "open",
-    "labels": [
-      "bounty",
-      "bounty_difficulty/easy"
-    ],
-    "comment_count": 17,
-    "open_pr_count": 4,
-    "repository": "tenstorrent/tt-metal",
-    "created_at": "2026-11-06T14:55:51Z",
-    "updated_at": "2026-12-13T03:44:03Z",
-    "author": "jberkowitzTT",
-    "body": "\n📝 Background\n\nttnn.scale_mask_softmax_in_place with SoftmaxShardedMultiCoreProgramConfig can hang or read incorrect mask values when the input shard layout and mask shape/specification do not align. These cases can break correctness in sharded attention workloads and may hang the device instead of returning a clear validation error.\n\nAn open change already addresses the causal-mask case where a shard is shorter than or not divisible by the mask height, and the causal mask/input batch-size mismatch. This bounty is for the remaining issues below; coordinate with that change and do not duplicate its scope: [PR #63692](https://github.com/tenstorrent/tt-metal/pull/63692).\n\n🎯 What Success Looks Like\n\nA row-major mask combined with is_causal_mask=True is either handled correctly or rejected during validation with a clear error before device execution; it must not hang.\n\nCausal interleaved mask readers wrap rows using the mask’s height, not the input width. Non-square causal masks produce correct results without out-of-bounds reads.\n\nMask addressing remains correct when a shard crosses a batch boundary; the batch cursor must not advance early or read beyond the mask tensor.\n\nA sharded mask with an incompatible shard specification (including shard orientation) is rejected clearly or handled correctly; it must not silently read a different core’s shard.\n\nAdd regression tests for each addressed case, covering valid configurations and invalid configurations as appropriate. Compare supported outputs against a PyTorch reference.\n\nExisting relevant sharded and causal softmax tests continue to pass, and existing supported configurations retain their behavior.\n\n💡 Problem to Solve\n\nThe sharded softmax factory, mask readers, and validation do not consistently enforce or honor the assumptions used to walk masks:\n\nA row-major mask with is_causal_mask=True can select a reader that does not follow the causal compute’s per-row mask consumption, causing a hang.\n\nCausal interleaved readers can wrap mask rows using the input width rather than the mask height, leading to incorrect/out-of-bounds reads for non-square masks.\n\nWhen a shard spans a batch boundary, integer division in the per-batch core calculation can make mask addressing advance to the next batch too early.\n\nValidation checks mask layout and padded shape but does not ensure that a sharded mask’s shard specification matches the input’s expected distribution.\n\n\nThis bounty is subject to the [Tenstorrent Bounty Program Terms \u0026 Conditions](https://docs.tenstorrent.com/bounty_terms.html)."
   },
   {
     "number": 163,
