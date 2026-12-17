@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 219,
+    "comment_count": 221,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-17T10:19:48Z",
+    "updated_at": "2026-12-17T14:04:44Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -182,7 +182,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 57,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -345,7 +345,7 @@
         "amount": 2,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -890,7 +890,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 91
+        "freshness": 90
       }
     }
   },
@@ -952,7 +952,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 87
+        "freshness": 86
       }
     }
   },
@@ -1133,7 +1133,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 48,
+      "bounty_score": 47,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1200,7 +1200,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 78
+        "freshness": 77
       }
     }
   },
@@ -1293,7 +1293,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -1541,7 +1541,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -1603,7 +1603,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 70
+        "freshness": 69
       }
     }
   },
@@ -1789,7 +1789,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 64
+        "freshness": 63
       }
     }
   },
@@ -1825,6 +1825,68 @@
     }
   },
   {
+    "number": 832,
+    "title": "Contest Winner: November Build 3rd Place",
+    "url": "https://github.com/tari-project/special_contributions/issues/832",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-250000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T18:03:47Z",
+    "updated_at": "2026-12-17T18:31:34Z",
+    "author": "Kelketek",
+    "body": "Win 3rd place in the November MVP Contest.\n\nFor @canyahale, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
+      }
+    }
+  },
+  {
+    "number": 831,
+    "title": "Contest Winner: November Build 2nd Place",
+    "url": "https://github.com/tari-project/special_contributions/issues/831",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-500000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T18:01:47Z",
+    "updated_at": "2026-12-17T18:14:35Z",
+    "author": "Kelketek",
+    "body": "Win 2nd place in the November MVP Contest.\n\nFor @rajeshmullippa-collab, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
+      }
+    }
+  },
+  {
     "number": 795,
     "title": "Contest Winning: Ootle Launch Event Creator Contest — mussadiq_0x",
     "url": "https://github.com/tari-project/special_contributions/issues/795",
@@ -1846,12 +1908,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1877,12 +1939,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1913,7 +1975,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 81,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1939,12 +2001,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1970,12 +2032,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2001,12 +2063,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2032,12 +2094,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2063,12 +2125,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2099,7 +2161,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2449,7 +2511,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 37,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },

@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 219,
+    "comment_count": 221,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-17T10:19:48Z",
+    "updated_at": "2026-12-17T14:04:44Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. "
   },
@@ -990,6 +990,40 @@
     "updated_at": "2026-10-02T06:11:25Z",
     "author": "sdbondi",
     "body": "Retro bounty for @Ahmadsm2005 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-wxp4-rq8h-jcvf](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-wxp4-rq8h-jcvf).\n\nThe report showed that an unauthenticated peer could knock a validator's HotStuff worker out of `Running` with one malformed consensus message, and that a restart timed at an epoch boundary could leave the validator stranded on a different epoch genesis. It included a root-cause analysis, reproductions against a LocalNet committee and suggested fixes. The reporter tested locally only and did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2738 and tari-project/tari-ootle#2746. **No code work is required here.**\n\n## Done when\n\n@Ahmadsm2005 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #43` in the description and their XTM payout address on its own line.\n"
+  },
+  {
+    "number": 832,
+    "title": "Contest Winner: November Build 3rd Place",
+    "url": "https://github.com/tari-project/special_contributions/issues/832",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-250000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T18:03:47Z",
+    "updated_at": "2026-12-17T18:31:34Z",
+    "author": "Kelketek",
+    "body": "Win 3rd place in the November MVP Contest.\n\nFor @canyahale, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
+  },
+  {
+    "number": 831,
+    "title": "Contest Winner: November Build 2nd Place",
+    "url": "https://github.com/tari-project/special_contributions/issues/831",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-500000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T18:01:47Z",
+    "updated_at": "2026-12-17T18:14:35Z",
+    "author": "Kelketek",
+    "body": "Win 2nd place in the November MVP Contest.\n\nFor @rajeshmullippa-collab, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR."
   },
   {
     "number": 795,
