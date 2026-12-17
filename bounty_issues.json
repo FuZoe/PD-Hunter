@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 218,
+    "comment_count": 219,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-15T21:39:25Z",
+    "updated_at": "2026-12-17T10:19:48Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. "
   },
@@ -27,11 +27,11 @@
       "bounty",
       "tools"
     ],
-    "comment_count": 8,
+    "comment_count": 9,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2026-09-02T15:18:12Z",
-    "updated_at": "2026-12-16T10:20:00Z",
+    "updated_at": "2026-12-17T06:13:45Z",
     "author": "adeebshihadeh",
     "body": "Needs to be good enough that no one complains they miss PlotJuggler!\n\nBounty paid out once it’s deleted and no issues for a week. "
   },
@@ -1143,6 +1143,20 @@
     "updated_at": "2026-12-06T15:50:57Z",
     "author": "m4r1m0",
     "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (davidj_builds).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/33\n\nTari payment address: 148bb8TJUyDzZrTnHfZTpRrvn2dRjh4q6WX41CvkXG7XALHjcS2tCo5jf6pYcU2uYrhK9WK8pB9XkuHPA1pamwuzoCF\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
+  },
+  {
+    "number": 828,
+    "title": "security report for: GHSA-3r37-qq63-pqf9",
+    "url": "https://github.com/tari-project/special_contributions/issues/828",
+    "state": "open",
+    "labels": [],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T07:32:25Z",
+    "updated_at": "2026-12-17T07:47:22Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @iZex0 payout for https://github.com/tari-project/tari/security/advisories/GHSA-3r37-qq63-pqf9"
   },
   {
     "number": 1,

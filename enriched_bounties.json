@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 218,
+    "comment_count": 219,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-15T21:39:25Z",
+    "updated_at": "2026-12-17T10:19:48Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 99
+        "freshness": 100
       }
     }
   },
@@ -41,11 +41,11 @@
       "bounty",
       "tools"
     ],
-    "comment_count": 8,
+    "comment_count": 9,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2026-09-02T15:18:12Z",
-    "updated_at": "2026-12-16T10:20:00Z",
+    "updated_at": "2026-12-17T06:13:45Z",
     "author": "adeebshihadeh",
     "body": "Needs to be good enough that no one complains they miss PlotJuggler!\n\nBounty paid out once it’s deleted and no issues for a week. ",
     "hunter_intelligence": {
@@ -54,11 +54,11 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 69,
+        "competition": 67,
         "freshness": 100
       }
     }
@@ -213,7 +213,7 @@
         "amount": 40,
         "feasibility": 30,
         "competition": 61,
-        "freshness": 100
+        "freshness": 99
       },
       "risk_level": "Critical",
       "risk_warning": "This bounty appears superseded by comma.ai's internal vamOS work. Treat it as low-EV unless maintainers reconfirm that outside PRs can still win the remaining mainline-kernel reward.",
@@ -375,7 +375,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1014,7 +1014,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -1076,7 +1076,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 82
+        "freshness": 81
       }
     }
   },
@@ -1107,7 +1107,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 79
+        "freshness": 78
       }
     }
   },
@@ -1164,7 +1164,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 48,
+      "bounty_score": 47,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1231,7 +1231,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 78
+        "freshness": 77
       }
     }
   },
@@ -1262,7 +1262,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 78
+        "freshness": 77
       }
     }
   },
@@ -1355,7 +1355,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 69
+        "freshness": 68
       }
     }
   },
@@ -1381,12 +1381,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 46,
+      "bounty_score": 45,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 65
+        "freshness": 64
       }
     }
   },
@@ -1634,7 +1634,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 68
+        "freshness": 67
       }
     }
   },
@@ -2104,6 +2104,34 @@
     }
   },
   {
+    "number": 828,
+    "title": "security report for: GHSA-3r37-qq63-pqf9",
+    "url": "https://github.com/tari-project/special_contributions/issues/828",
+    "state": "open",
+    "labels": [],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T07:32:25Z",
+    "updated_at": "2026-12-17T07:47:22Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @iZex0 payout for https://github.com/tari-project/tari/security/advisories/GHSA-3r37-qq63-pqf9",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
+      }
+    }
+  },
+  {
     "number": 1,
     "title": "Write up the Exchange update process in the Tari Wiki",
     "url": "https://github.com/tari-project/special_contributions/issues/1",
@@ -2217,12 +2245,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 46,
+      "bounty_score": 45,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 82
+        "freshness": 81
       }
     }
   },
@@ -2288,7 +2316,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 49
+        "freshness": 48
       }
     }
   },
@@ -2486,7 +2514,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },
