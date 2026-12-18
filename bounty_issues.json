@@ -1051,11 +1051,11 @@
       "retro-bounty",
       "bounty-XTM-100000"
     ],
-    "comment_count": 1,
+    "comment_count": 0,
     "open_pr_count": 1,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-12-06T14:53:48Z",
-    "updated_at": "2026-12-06T15:51:13Z",
+    "updated_at": "2026-12-18T02:35:11Z",
     "author": "m4r1m0",
     "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (shelley).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/26\n\nTari payment address: 12Lmhbh7EDw1TMjfyQoVWV9GNDbCFaoQ7vdEAdZNmdkoue5i9S3YZsxcMjgfXKN5xhLT4cG57BRWNXffK9NoiEiHxRi\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n"
   },
