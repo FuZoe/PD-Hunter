@@ -136,23 +136,6 @@
     "body": "Shell files are hard to manage, test and maintain. Re-write the complete logic in JS."
   },
   {
-    "number": 69121,
-    "title": "[Bounty $5k] Multicore FP32 variance and standard deviation for wide tensors on Blackhole",
-    "url": "https://github.com/tenstorrent/tt-metal/issues/69121",
-    "state": "open",
-    "labels": [
-      "bounty",
-      "bounty_difficulty/hard"
-    ],
-    "comment_count": 5,
-    "open_pr_count": 1,
-    "repository": "tenstorrent/tt-metal",
-    "created_at": "2026-12-09T15:59:10Z",
-    "updated_at": "2026-12-13T03:45:21Z",
-    "author": "jberkowitzTT",
-    "body": "## Background\n\nFP32 variance and standard deviation over the last dimension of wide tensors\ncurrently runs as a single-core width reduction in TTNN. For a 32×8192 input,\nthis leaves most of the chip idle and dominates normalization latency for wide\nactivations.\n\nAn external prototype has demonstrated that splitting the width across several\ncores and combining partial statistics reduces Blackhole variance latency from\n152 µs to 36 µs (~4.2×), with a similar gain for standard deviation.\n\n## Scope\n\nDeliver a production-quality multicore implementation for Blackhole:\n\n- Multicore width reduction for FP32 variance and standard deviation over the\n  last dimension, with a correct partial-statistics combination step\n- Enable the multicore path for shapes where it improves performance while\n  preserving accuracy; retain the existing path where it does not\n- Accuracy tests covering the new path, including parity against the current\n  implementation and reference values\n- Fresh before/after benchmarks on Blackhole (ttsim and/or hardware) against\n  the agreed main revision, for variance and standard deviation\n\n**Optional / bonus (does not gate payment):** benchmark the multicore path on\nWormhole and enable it where it improves performance while preserving accuracy.\n\n## Acceptance criteria\n\n1. Multicore FP32 variance and standard deviation land on Blackhole, gated so\n   the new path is only selected for shapes where it is faster and accurate\n2. Accuracy parity with the current single-core implementation (and reference\n   values) across the tested shape sweep\n3. Before/after benchmark results published against the agreed main revision,\n   showing the measured improvement\n4. Existing TTNN tests for the affected operations continue to pass\n5. CI green on the PR, including codeowner review\n\n## Bounty terms\n\nThis bounty is subject to the Tenstorrent bounty terms:\nhttps://docs.tenstorrent.com/bounty_terms.\n"
-  },
-  {
     "number": 65437,
     "title": "[Bounty $2,000] Restore OpenVLA execution and action correctness",
     "url": "https://github.com/tenstorrent/tt-metal/issues/65437",
@@ -180,11 +163,11 @@
       "bounty",
       "bounty_difficulty/easy"
     ],
-    "comment_count": 8,
+    "comment_count": 10,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-11-07T01:47:04Z",
-    "updated_at": "2026-12-16T21:43:19Z",
+    "updated_at": "2026-12-18T22:16:44Z",
     "author": "hyc-alt",
     "body": "### Summary\n\nTwo L1-sharded data-movement program factories make implicit origin `(0, 0)` or full-device-width core-grid assumptions (analogous to #64575 for sharded `softmax`):\n\n1. **`TransposeWHShardedProgramFactory::create_program_artifacts`** (`ttnn/cpp/ttnn/operations/data_movement/transpose/device/transpose_wh_sharded_program_factory.cpp:160-185`):\n   - Calls the 5-argument overload `grid_to_cores_with_noop(bbox.end_coord.x, bbox.end_coord.y, num_cores_x, num_cores_y, row_major)`, which always enumerates `(0, 0) .. (bbox.end_coord.x, bbox.end_coord.y)` starting at `(0, 0)`, and then marks `const bool active = i \u003c num_active;` (`num_active = all_cores.num_cores()`).\n   - Whenever `shard_spec.grid` does not start at `(0, 0)` (e.g. an offset grid such as `CoreRange({1, 1}, {2, 2})`) or is a non-rectangular multi-range `CoreRangeSet`, `num_blocks` is assigned to non-shard cores starting at `(0, 0)` while actual shard cores in `all_cores` receive `0` (`noop`), leaving the output shards untransposed/uninitialized without raising an error.\n\n2. **`BcastShardedHProgramFactory` \u0026 `BcastShardedHOptimisedProgramFactory`** (`ttnn/cpp/ttnn/operations/data_movement/bcast/device/bcast_sharded_h_program_factory.cpp:46, 70-85, 184-218` and `bcast_sharded_h_optimised_program_factory.cpp:51, 76-91, 190-237`):\n   - **`WIDTH_SHARDED`**: `ncores_x` is left as `device-\u003ecompute_with_storage_grid_size().x` instead of the shard grid width; `ncores_y = ncores / ncores_x` truncates to `0` whenever `ncores \u003c device_grid.x` (collapsing `COL_MAJOR` offsets `Wt * (ncores_y * core.x + core.y)` to `0`); and `core = {i % ncores_x, i / ncores_x}` walks cores in full device-grid order starting from `(0, 0)` instead of `all_cores` shard order (failing on multi-row sub-grids like `(0, 0)-(1, 1)` or offset grids like `(1, 1)-(2, 2)`).\n   - **`BLOCK_SHARDED`**: `ncores_x = all_cores.ranges().begin()-\u003eend_coord.y + 1` and `core = {i / ncores_x, i % ncores_x}` assume the shard grid starts at `(0, 0)`, miscomputing both `ncores_x`/`ncores_y` and `core` coordinates when `bbox.start_coord != {0, 0}`.\n\n### Proposed Fix\n- In `TransposeWHShardedProgramFactory`, use the `CoreRangeSet` overload `grid_to_cores_with_noop(all_cores, CoreRangeSet(total_cores), row_major)` and set `active = all_cores.contains(cores[i])` (matching `unary_program_factory.cpp`).\n- In `BcastShardedHProgramFactory` and `BcastShardedHOptimisedProgramFactory`:\n  - For `WIDTH_SHARDED`, resolve cores in shard-orientation order via `corerange_to_cores(all_cores, ncores, shard_spec.orientation == ShardOrientation::ROW_MAJOR)` (matching `BufferDistributionSpec::compute_core_list` and `bcast_multi_core_hw_program_factory.cpp`) and set `core = sharded_cores[i]`, `offset = Wt * i`.\n  - For `BLOCK_SHARDED`, derive `ncores_x = bbox.end_coord.y - bbox.start_coord.y + 1` from `all_cores.bounding_box()` and offset `core` by `bbox.start_coord`.\n"
   },
