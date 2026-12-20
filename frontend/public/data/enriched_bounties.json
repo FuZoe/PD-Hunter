@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 224,
+    "comment_count": 225,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-19T23:22:57Z",
+    "updated_at": "2026-12-20T15:42:43Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -281,7 +281,7 @@
         "amount": 40,
         "feasibility": 60,
         "competition": 67,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -314,7 +314,7 @@
         "amount": 2,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -828,7 +828,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -947,12 +947,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1107,7 +1107,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },
@@ -2250,7 +2250,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 27,
-        "freshness": 97
+        "freshness": 96
       }
     }
   },
