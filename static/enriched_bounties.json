@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -182,7 +182,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 57,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -792,7 +792,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 44,
+      "bounty_score": 43,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1262,7 +1262,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1510,7 +1510,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1815,7 +1815,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1846,7 +1846,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1882,7 +1882,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -1944,7 +1944,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 81,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -1975,7 +1975,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2006,7 +2006,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2037,7 +2037,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2068,7 +2068,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2099,7 +2099,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2130,7 +2130,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2213,7 +2213,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 39,
+      "bounty_score": 38,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -2480,7 +2480,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 37,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -2610,7 +2610,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 6
+        "freshness": 5
       }
     }
   },
@@ -2707,7 +2707,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 52,
-        "freshness": 6
+        "freshness": 5
       }
     }
   },
