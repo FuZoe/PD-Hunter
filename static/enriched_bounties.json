@@ -133,11 +133,11 @@
     "labels": [
       "bounty"
     ],
-    "comment_count": 10,
+    "comment_count": 11,
     "open_pr_count": 1,
     "repository": "commaai/flash",
     "created_at": "2025-04-03T18:35:54Z",
-    "updated_at": "2026-05-12T02:16:11Z",
+    "updated_at": "2026-12-23T02:16:50Z",
     "author": "adeebshihadeh",
     "body": "Make a video walkthrough of flash.comma.ai, then make a PR to embed it onto the site.\n\nGood example videos:\n* https://www.youtube.com/watch?v=NAz5NGnaDKs&list=PLawfivpGQ-voT2siiz61hgVhdhtfy2y0P\n* https://www.youtube.com/watch?v=gNnRmEyVSVQ&t=89s\n\nMust be high quality!",
     "hunter_intelligence": {
@@ -145,13 +145,13 @@
       "technical_hint": "Review the issue details and related code.",
       "bounty_tier": "B-Tier",
       "bounty_amount": 100,
-      "is_hidden_gem": true,
-      "bounty_score": 31,
+      "is_hidden_gem": false,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 2,
         "feasibility": 60,
-        "competition": 65,
-        "freshness": 0
+        "competition": 63,
+        "freshness": 100
       }
     }
   },
@@ -1913,7 +1913,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -2186,7 +2186,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 10,
-        "freshness": 24
+        "freshness": 23
       }
     }
   },
@@ -2381,7 +2381,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
