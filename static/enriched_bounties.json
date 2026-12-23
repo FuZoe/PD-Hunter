@@ -13,7 +13,7 @@
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-20T18:13:15Z",
+    "updated_at": "2026-12-23T14:24:47Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 99
+        "freshness": 100
       }
     }
   },
@@ -59,7 +59,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 65,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -164,11 +164,11 @@
       "enhancement",
       "bounty"
     ],
-    "comment_count": 14,
+    "comment_count": 16,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2024-05-14T03:49:08Z",
-    "updated_at": "2026-11-12T17:46:37Z",
+    "updated_at": "2026-12-23T20:32:37Z",
     "author": "sshane",
     "body": "Currently we compare the car states from panda and openpilot to ensure that both parse CAN messages with the same 1) validity checks and 2) correctness/no bugs. That let us fix quite a few mismatches in behavior between the two: https://github.com/commaai/openpilot/pull/30443\r\n\r\nNow we want to fuzz the tx messages as well, to discover bugs related to controlsAllowed in panda, and general tx safety. Here is one such mismatch that we should aim to catch: https://github.com/commaai/panda/pull/1948\r\n\r\nSee the first PR linked above for rx to know where to start. Bounty is for a merged PR that adds fuzz testing for sent openpilot messages that\r\n1) detects mismatches in tx (sent messages) logic between openpilot and panda,\r\n1) extensible (generic, and easy to expand with more state),\r\n2) as performant as our current fuzzy testing, and\r\n3) covers as many cases as possible (catches a few bugs along the way, if there are any).",
     "hunter_intelligence": {
@@ -177,12 +177,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 41,
+      "bounty_score": 43,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 57,
-        "freshness": 80
+        "competition": 53,
+        "freshness": 100
       }
     }
   },
@@ -281,7 +281,7 @@
         "amount": 40,
         "feasibility": 60,
         "competition": 65,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -314,7 +314,7 @@
         "amount": 2,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -859,7 +859,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -1257,12 +1257,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1510,7 +1510,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1882,7 +1882,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1939,12 +1939,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 81,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -1975,7 +1975,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2006,7 +2006,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2037,7 +2037,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2068,7 +2068,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2099,7 +2099,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2125,12 +2125,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2480,7 +2480,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 37,
-        "freshness": 74
+        "freshness": 73
       }
     }
   },
@@ -2610,7 +2610,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 5
+        "freshness": 4
       }
     }
   },
@@ -2707,7 +2707,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 52,
-        "freshness": 5
+        "freshness": 4
       }
     }
   },
