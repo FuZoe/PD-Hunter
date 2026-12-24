@@ -89,7 +89,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -797,7 +797,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -828,7 +828,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -890,38 +890,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 87
-      }
-    }
-  },
-  {
-    "number": 689,
-    "title": "Contribution: fix(template_macros): validate non-wasm templates, allow impl-before-struct, and improve AST diagnostics (tari-project/tari-ootle#3468)",
-    "url": "https://github.com/tari-project/special_contributions/issues/689",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-S"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-20T12:52:33Z",
-    "updated_at": "2026-11-20T12:52:34Z",
-    "author": "sdbondi",
-    "body": "Bounty for @e5ash for contributing [tari-project/tari-ootle#3468](https://github.com/tari-project/tari-ootle/pull/3468): fix(template_macros): validate non-wasm templates, allow impl-before-struct, and improve AST diagnostics.\n\n**No further code work is required here.**\n\n## Done when\n\n@e5ash opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #689` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #689`, naming this issue\n- [ ] It is opened by @e5ash, the author of tari-project/tari-ootle#3468\n- [ ] It changes only `YYYY/MM/e5ash_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 48,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 83
+        "freshness": 86
       }
     }
   },
@@ -952,7 +921,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -972,37 +941,6 @@
     "updated_at": "2026-11-18T06:39:14Z",
     "author": "sdbondi",
     "body": "Bounty for @CHEFDALORIAN for contributing [tari-project/tari-ootle#3794](https://github.com/tari-project/tari-ootle/pull/3794): fix(consensus): pass HighPc height on pacemaker start and reset timers on view advance.\n\n**No further code work is required here.**\n\n## Done when\n\n@CHEFDALORIAN opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #668` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #668`, naming this issue\n- [ ] It is opened by @CHEFDALORIAN, the author of tari-project/tari-ootle#3794\n- [ ] It changes only `YYYY/MM/CHEFDALORIAN_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 48,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 82
-      }
-    }
-  },
-  {
-    "number": 659,
-    "title": "Report: tari-ootle min_epoch validation ordering and missing consensus window check allow gossipsub sender-fault bypass, premature execution before min_epoch, and parked-proposal stalls (GHSA-2cvw-5986-qgcc)",
-    "url": "https://github.com/tari-project/special_contributions/issues/659",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-S"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-17T09:57:41Z",
-    "updated_at": "2026-11-17T09:57:42Z",
-    "author": "sdbondi",
-    "body": "Retro bounty for @e5ash for reporting an issue in `tari-ootle` through GitHub Security Advisories: [GHSA-2cvw-5986-qgcc](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-2cvw-5986-qgcc).\n\nThe report showed that min_epoch validation ordering and missing consensus window check allow gossipsub sender-fault bypass, premature execution before min_epoch, and parked-proposal stalls. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @e5ash in tari-project/tari-ootle#3667. **No code work is required here.**\n\n## Done when\n\n@e5ash opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #659` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #659`, naming this issue\n- [ ] It is opened by @e5ash, the credited reporter\n- [ ] It changes only `YYYY/MM/e5ash_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
     "hunter_intelligence": {
       "friction_level": "Medium",
       "technical_hint": "Review the issue details and related code.",
@@ -1040,7 +978,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 48,
+      "bounty_score": 47,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1107,7 +1045,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -1138,7 +1076,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -1293,7 +1231,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -1386,7 +1324,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 59
+        "freshness": 58
       }
     }
   },
@@ -1417,69 +1355,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 87
-      }
-    }
-  },
-  {
-    "number": 710,
-    "title": "Security report: tari-ootle consensus: unvalidated CatchUpPageMessage.next_height allows a single Byzantine committee peer to permanently suppress victim block proposals for the entire epoch and trigger tight sync loops (GHSA-49mw-pgvh-wp3c)",
-    "url": "https://github.com/tari-project/special_contributions/issues/710",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-M"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-27T05:38:04Z",
-    "updated_at": "2026-11-27T05:49:27Z",
-    "author": "hootle-bot",
-    "body": "Retro bounty for @cocvn157 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-49mw-pgvh-wp3c](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-49mw-pgvh-wp3c).\n\nThe report showed that consensus: unvalidated CatchUpPageMessage.next_height allows a single Byzantine committee peer to permanently suppress victim block proposals for the entire epoch and trigger tight sync loops. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4066. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@cocvn157 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #710` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #710`, naming this issue\n- [ ] It is opened by @cocvn157, the credited reporter\n- [ ] It changes only `YYYY/MM/cocvn157_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 49,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 87
-      }
-    }
-  },
-  {
-    "number": 709,
-    "title": "Security report: tari-ootle unmetered component-state walks on every vault read inside a resource auth hook (check_component_scope) (GHSA-h4vw-wrx8-929c)",
-    "url": "https://github.com/tari-project/special_contributions/issues/709",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-M"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-11-27T05:36:12Z",
-    "updated_at": "2026-11-27T05:36:14Z",
-    "author": "hootle-bot",
-    "body": "Retro bounty for @ManishModak for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-h4vw-wrx8-929c](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-h4vw-wrx8-929c).\n\nThe report showed that unmetered component-state walks on every vault read inside a resource auth hook (check_component_scope). The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4064. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@ManishModak opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #709` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #709`, naming this issue\n- [ ] It is opened by @ManishModak, the credited reporter\n- [ ] It changes only `YYYY/MM/ManishModak_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 49,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 87
+        "freshness": 86
       }
     }
   },
@@ -1634,7 +1510,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 64
+        "freshness": 63
       }
     }
   },
@@ -1665,7 +1541,38 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 61
+        "freshness": 60
+      }
+    }
+  },
+  {
+    "number": 840,
+    "title": "Security report: tari-ootle tari-project/tari-ootle (development adf4e51d): Critical fixed LIVENESS_ANCHOR_LAG = NodeHeight(3) violates HotStuff 3-chain commit semantics across dummy blocks, causing permanent canonical-chain validation causal deadlock and shard-group halt under standard f < N/3 (GHSA-hxmc-x8pg-x5v3)",
+    "url": "https://github.com/tari-project/special_contributions/issues/840",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-L"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-24T09:28:57Z",
+    "updated_at": "2026-12-24T10:31:33Z",
+    "author": "hootle-bot",
+    "body": "Retro bounty for @DianaFoxington for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-hxmc-x8pg-x5v3](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-hxmc-x8pg-x5v3).\n\nThe report showed that tari-project/tari-ootle (development adf4e51d): Critical fixed LIVENESS_ANCHOR_LAG = NodeHeight(3) violates HotStuff 3-chain commit semantics across dummy blocks, causing permanent canonical-chain validation causal deadlock and shard-group halt under standard f < N/3. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4418. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@DianaFoxington opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #840` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #840`, naming this issue\n- [ ] It is opened by @DianaFoxington, the credited reporter\n- [ ] It changes only `YYYY/MM/DianaFoxington_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
       }
     }
   },
@@ -1696,7 +1603,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 87
+        "freshness": 86
       }
     }
   },
@@ -1727,7 +1634,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 87
+        "freshness": 86
       }
     }
   },
@@ -1789,7 +1696,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 55,
-        "freshness": 59
+        "freshness": 58
       }
     }
   },
@@ -2158,7 +2065,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 97
+        "freshness": 96
       }
     }
   },
@@ -2245,12 +2152,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 36,
+      "bounty_score": 35,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 27,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2414,7 +2321,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 61,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -2737,7 +2644,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 53,
-        "freshness": 76
+        "freshness": 75
       }
     }
   }
