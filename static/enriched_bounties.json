@@ -151,7 +151,7 @@
         "amount": 2,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -2181,7 +2181,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 21,
+      "bounty_score": 20,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -2674,7 +2674,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
