@@ -27,7 +27,7 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -121,7 +121,7 @@
         "amount": 100,
         "feasibility": 60,
         "competition": 55,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -182,7 +182,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 53,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -823,12 +823,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 50,
+      "bounty_score": 49,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -921,7 +921,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 82
+        "freshness": 81
       }
     }
   },
@@ -1045,7 +1045,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 74
+        "freshness": 73
       }
     }
   },
@@ -1417,7 +1417,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -1727,7 +1727,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -1758,7 +1758,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2125,7 +2125,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 43,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -2157,7 +2157,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 27,
-        "freshness": 94
+        "freshness": 93
       }
     }
   },
@@ -2220,7 +2220,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 18,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -2419,7 +2419,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -2484,7 +2484,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 79,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
