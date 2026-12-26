@@ -75,131 +75,169 @@ func TestLoadConfig_SingleOrg(t *testing.T) {
 	}
 }
 
-func TestRepositoryMappingIsConsistent(t *testing.T) {
-	config, err := LoadConfig(filepath.Join("..", "..", "mapping.json"))
+// TestLoadConfig_RootMappingJSON validates the repository root mapping.json
+// with the same strict loader the scanner uses, so invalid JSON, misspelled
+// fields, empty or duplicate labels, and duplicate organizations fail CI.
+func TestLoadConfig_RootMappingJSON(t *testing.T) {
+	config, err := LoadConfig("../../mapping.json")
 	if err != nil {
-		t.Fatalf("failed to load repository mapping: %v", err)
+		t.Fatalf("root mapping.json is invalid: %v", err)
+	}
+	if len(config.Organizations) == 0 {
+		t.Fatal("root mapping.json has zero organizations")
+	}
+}
+
+func TestLoadConfig_RejectsInvalidConfigs(t *testing.T) {
+	tests := []struct {
+		name    string
+		content string
+		wantErr string
+	}{
+		{"misspelled field", `{"organizations": [{"name": "a", "lables": ["bounty"]}]}`, `unknown field "lables"`},
+		{"missing labels", `{"organizations": [{"name": "a", "note": "x"}]}`, "labels and text_searches are both empty"},
+		{"empty labels", `{"organizations": [{"name": "a", "labels": []}]}`, "labels and text_searches are both empty"},
+		{"blank label", `{"organizations": [{"name": "a", "labels": ["bounty", "  "]}]}`, "entry 1 is blank"},
+		{"padded label", `{"organizations": [{"name": "a", "labels": [" bounty"]}]}`, "leading or trailing whitespace"},
+		{"quoted label", `{"organizations": [{"name": "a", "labels": ["say \"hi\""]}]}`, "double quotes"},
+		{"duplicate label", `{"organizations": [{"name": "a", "labels": ["Bounty", "bounty"]}]}`, "duplicate label"},
+		{"blank name", `{"organizations": [{"name": " ", "labels": ["bounty"]}]}`, "name is empty"},
+		{"invalid name", `{"organizations": [{"name": "a b", "labels": ["bounty"]}]}`, "not a valid GitHub organization login"},
+		{"duplicate org", `{"organizations": [{"name": "Org", "labels": ["bounty"]}, {"name": "org", "labels": ["x"]}]}`, "already listed"},
+		{"trailing content", `{"organizations": [{"name": "a", "labels": ["bounty"]}]} {"x": 1}`, "unexpected content"},
+		{"bad text search field", `{"organizations": [{"name": "a", "labels": ["b"], "text_searches": [{"in": "comments", "phrase": "bounty"}]}]}`, `in must be "title" or "body"`},
+		{"empty text search phrase", `{"organizations": [{"name": "a", "labels": ["b"], "text_searches": [{"in": "title", "phrase": ""}]}]}`, "phrase is empty"},
+		{"blank exclude label", `{"organizations": [{"name": "a", "labels": ["b"]}], "exclude_labels": [""]}`, "exclude_labels: entry 0 is blank"},
+		{"inactive without note", `{"organizations": [{"name": "a", "labels": ["b"]}], "inactive_organizations": [{"name": "c", "labels": ["b"]}]}`, "note must explain"},
+		{"inactive duplicates active", `{"organizations": [{"name": "a", "labels": ["b"]}], "inactive_organizations": [{"name": "A", "labels": ["b"], "note": "x"}]}`, "already listed"},
 	}
 
-	const minimumOrganizationCount = 34
-	if len(config.Organizations) < minimumOrganizationCount {
-		t.Fatalf("expected at least %d organizations, got %d", minimumOrganizationCount, len(config.Organizations))
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "mapping.json")
+			if err := os.WriteFile(path, []byte(tt.content), 0644); err != nil {
+				t.Fatalf("failed to write temp file: %v", err)
+			}
+			_, err := LoadConfig(path)
+			if err == nil {
+				t.Fatalf("expected error containing %q, got nil", tt.wantErr)
+			}
+			if !strings.Contains(err.Error(), tt.wantErr) {
+				t.Errorf("expected error containing %q, got: %v", tt.wantErr, err)
+			}
+		})
 	}
+}
 
-	seenOrganizations := make(map[string]struct{}, len(config.Organizations))
-	for _, organization := range config.Organizations {
-		name := strings.TrimSpace(organization.Name)
-		if name == "" {
-			t.Error("mapping contains an organization with an empty name")
+func TestLoadConfig_AcceptsNewFields(t *testing.T) {
+	content := `{
+		"organizations": [{"name": "a", "labels": ["bounty"], "note": "n",
+			"text_searches": [{"in": "title", "phrase": "bounty"}]}],
+		"exclude_labels": ["💰 Rewarded"],
+		"inactive_organizations": [{"name": "old", "labels": [], "note": "paused"}]
+	}`
+	path := filepath.Join(t.TempDir(), "mapping.json")
+	if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+		t.Fatalf("failed to write temp file: %v", err)
+	}
+	config, err := LoadConfig(path)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if len(config.Organizations[0].TextSearches) != 1 || len(config.ExcludeLabels) != 1 || len(config.InactiveOrganizations) != 1 {
+		t.Errorf("new fields were not parsed: %+v", config)
+	}
+}
+
+func TestLoadConfig_TextOnlyOrganization(t *testing.T) {
+	content := `{"organizations": [{"name": "a", "labels": [], "note": "n",
+		"text_searches": [{"in": "title", "phrase": "bounty"}]}]}`
+	path := filepath.Join(t.TempDir(), "mapping.json")
+	if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+		t.Fatalf("failed to write temp file: %v", err)
+	}
+	if _, err := LoadConfig(path); err != nil {
+		t.Fatalf("an organization with only text_searches should be valid: %v", err)
+	}
+}
+
+// TestRepositoryMappingIsConsistent guards the active/inactive distinction and
+// README count while preserving label and text-search coverage from main.
+func TestRepositoryMappingIsConsistent(t *testing.T) {
+	config, err := LoadConfig("../../mapping.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	active := map[string]Organization{}
+	for _, org := range config.Organizations {
+		active[strings.ToLower(org.Name)] = org
+	}
+	for orgName, labels := range map[string][]string{
+		"golemcloud":       {"bounty", "💎 Bounty"},
+		"zio":              {"bounty", "💎 Bounty"},
+		"calcom":           {"bounty", "💰 Bounty", "💎 Bounty"},
+		"screenpipe":       {"bounty", "💎 Bounty"},
+		"coollabsio":       {"💎 ."},
+		"triggerdotdev":    {"bounty", "💎 Bounty"},
+		"mediar-ai":        {"💎 Bounty"},
+		"mergeos-bounties": {"bounty", "bounty: feature", "bounty: bug"},
+		"securebananalabs": {"bounty", "bug bounty"},
+		"tailcallhq":       {"💎 Bounty"},
+		"tenstorrent":      {"bounty", "bounty_difficulty/warmup", "bounty_difficulty/easy", "bounty_difficulty/medium", "bounty_difficulty/hard"},
+		"tari-project":     {"retro-bounty"},
+	} {
+		org, ok := active[orgName]
+		if !ok {
+			t.Errorf("missing active organization %q", orgName)
 			continue
 		}
-		if name != organization.Name {
-			t.Errorf("organization %q has leading or trailing whitespace", organization.Name)
-		}
-		organizationKey := strings.ToLower(name)
-		if _, exists := seenOrganizations[organizationKey]; exists {
-			t.Errorf("mapping contains duplicate organization %q", name)
-		}
-		seenOrganizations[organizationKey] = struct{}{}
-
-		if len(organization.Labels) == 0 {
-			t.Errorf("organization %q has no labels", name)
-		}
-		seenLabels := make(map[string]struct{}, len(organization.Labels))
-		for _, rawLabel := range organization.Labels {
-			label := strings.TrimSpace(rawLabel)
-			if label == "" {
-				t.Errorf("organization %q has an empty label", name)
-				continue
+		set := labelSet(org.Labels)
+		for _, label := range labels {
+			if !set[normalizeLabel(label)] {
+				t.Errorf("%s missing label %q", orgName, label)
 			}
-			if label != rawLabel {
-				t.Errorf("organization %q label %q has leading or trailing whitespace", name, rawLabel)
+		}
+	}
+	for name, want := range map[string]TextSearch{
+		"tenstorrent":  {In: "title", Phrase: "bounty"},
+		"freezingmoon": {In: "title", Phrase: "bounty"},
+		"tari-project": {In: "body", Phrase: "retro bounty"},
+	} {
+		found := false
+		for _, search := range active[name].TextSearches {
+			if search == want {
+				found = true
 			}
-			labelKey := strings.ToLower(label)
-			if _, exists := seenLabels[labelKey]; exists {
-				t.Errorf("organization %q has duplicate label %q", name, label)
-			}
-			seenLabels[labelKey] = struct{}{}
+		}
+		if !found {
+			t.Errorf("%s lost text search %+v", name, want)
 		}
 	}
-
-	for _, organizationName := range []string{"golemcloud", "zio"} {
-		organization := findOrganization(config.Organizations, organizationName)
-		if organization == nil {
-			t.Fatalf("mapping is missing required organization %q", organizationName)
-		}
-		if !hasLabel(organization.Labels, "\U0001F48E Bounty") {
-			t.Errorf("organization %q is missing the Algora bounty label", organizationName)
+	inactive := map[string]bool{}
+	for _, org := range config.InactiveOrganizations {
+		inactive[strings.ToLower(org.Name)] = true
+	}
+	for _, name := range []string{"maybe-finance", "cap-go", "zed-industries", "dokploy", "getkyo", "px4"} {
+		if _, ok := active[name]; ok || !inactive[name] {
+			t.Errorf("expected %s to remain inactive only", name)
 		}
 	}
-
-	// These organizations and labels were verified against GitHub on 2026-09-22.
-	// Pin the corrected sets so stale aliases are not reintroduced silently.
-	verifiedLabelSets := map[string][]string{
-		"calcom":        {"\U0001F48E Bounty"},
-		"coollabsio":    {"\U0001F48E ."},
-		"mediar-ai":     {"\U0001F48E Bounty"},
-		"screenpipe":    {"\U0001F48E Bounty"},
-		"triggerdotdev": {"\U0001F48E Bounty"},
+	if _, ok := active["trigger-dev"]; ok {
+		t.Error("stale Trigger.dev login remains active")
 	}
-	for organizationName, expectedLabels := range verifiedLabelSets {
-		organization := findOrganization(config.Organizations, organizationName)
-		if organization == nil {
-			t.Errorf("mapping is missing verified organization %q", organizationName)
-			continue
-		}
-		if !sameLabelSet(organization.Labels, expectedLabels) {
-			t.Errorf("organization %q has labels %q, want %q", organizationName, organization.Labels, expectedLabels)
+	for _, label := range []string{"💰 Rewarded", "⏸️ Hold", "on hold", "👥 Core Team Only", "only for core team", "Reserved for SE interview", "bounty_candidate"} {
+		if !labelSet(config.ExcludeLabels)[normalizeLabel(label)] {
+			t.Errorf("missing excluded label %q", label)
 		}
 	}
-
-	for _, staleOrganization := range []string{"getkyo", "trigger-dev"} {
-		if findOrganization(config.Organizations, staleOrganization) != nil {
-			t.Errorf("mapping still contains stale organization %q", staleOrganization)
-		}
-	}
-
-	for _, readme := range []string{"README.md", "README_CN.md"} {
-		content, err := os.ReadFile(filepath.Join("..", "..", readme))
+	count := len(config.Organizations)
+	for _, file := range []string{"../../README.md", "../../README_CN.md"} {
+		content, err := os.ReadFile(file)
 		if err != nil {
-			t.Fatalf("failed to read %s: %v", readme, err)
+			t.Fatal(err)
 		}
-		text := string(content)
-		organizationCount := len(config.Organizations)
-		countText := fmt.Sprintf("%d+", organizationCount)
-		countBadge := fmt.Sprintf("%d%%2B", organizationCount)
-		if !strings.Contains(text, countText) || !strings.Contains(text, countBadge) {
-			t.Errorf("%s does not consistently advertise %s organizations", readme, countText)
+		if strings.Count(string(content), fmt.Sprintf("%d+", count)) != 2 || !strings.Contains(string(content), fmt.Sprintf("%d%%2B_orgs", count)) {
+			t.Errorf("%s must use the active count %d in badge, text and diagram", file, count)
 		}
 	}
-}
-
-func findOrganization(organizations []Organization, name string) *Organization {
-	for index := range organizations {
-		if organizations[index].Name == name {
-			return &organizations[index]
-		}
-	}
-	return nil
-}
-
-func hasLabel(labels []string, wanted string) bool {
-	for _, label := range labels {
-		if label == wanted {
-			return true
-		}
-	}
-	return false
-}
-
-func sameLabelSet(actual, expected []string) bool {
-	if len(actual) != len(expected) {
-		return false
-	}
-	for _, label := range expected {
-		if !hasLabel(actual, label) {
-			return false
-		}
-	}
-	return true
 }

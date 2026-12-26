@@ -5,14 +5,15 @@
     "url": "https://github.com/onyx-dot-app/onyx/issues/2281",
     "state": "open",
     "labels": [
+      "enhancement",
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 114,
+    "comment_count": 225,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-06-04T07:05:48Z",
+    "updated_at": "2026-12-23T14:24:47Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -26,7 +27,69 @@
         "amount": 0,
         "feasibility": 30,
         "competition": 0,
-        "freshness": 100
+        "freshness": 99
+      }
+    }
+  },
+  {
+    "number": 38752,
+    "title": "Merge PlotJuggler functionality into cabana",
+    "url": "https://github.com/commaai/openpilot/issues/38752",
+    "state": "open",
+    "labels": [
+      "enhancement",
+      "bounty",
+      "tools"
+    ],
+    "comment_count": 10,
+    "open_pr_count": 1,
+    "repository": "commaai/openpilot",
+    "created_at": "2026-09-02T15:18:12Z",
+    "updated_at": "2026-12-18T13:30:51Z",
+    "author": "adeebshihadeh",
+    "body": "Needs to be good enough that no one complains they miss PlotJuggler!\n\nBounty paid out once it’s deleted and no issues for a week. ",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 65,
+        "freshness": 96
+      }
+    }
+  },
+  {
+    "number": 3695,
+    "title": "Toyota TSS3 car port",
+    "url": "https://github.com/commaai/opendbc/issues/3695",
+    "state": "open",
+    "labels": [
+      "bounty"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "commaai/opendbc",
+    "created_at": "2026-08-18T02:37:48Z",
+    "updated_at": "2026-12-23T09:03:43Z",
+    "author": "adeebshihadeh",
+    "body": "Let's get a TSS3 car supported! Does not require any SecOC handling - just needs to work on the porter's car and fully work if the user happens to have the key.\n\nAny TSS3 is eligible. Must have full lateral control and at least a proof of concept for longitudinal control.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 50,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 99
       }
     }
   },
@@ -40,11 +103,11 @@
       "car port",
       "bounty"
     ],
-    "comment_count": 1,
+    "comment_count": 15,
     "open_pr_count": 1,
     "repository": "commaai/opendbc",
     "created_at": "2026-05-31T22:10:24Z",
-    "updated_at": "2026-06-02T18:27:44Z",
+    "updated_at": "2026-12-11T20:43:18Z",
     "author": "adeebshihadeh",
     "body": "Let's get the new F-150s supported! Any [TRON platform](https://bluepilot.dev/2025/08/13/confirmed-tron-status-list/) car model is also eligible for this bounty.\n\nRequires a harness design (schematic), a high quality lateral port, and at least a proof-of-concept for longitudinal support.\n\nThe full $10k is for a normal openpilot experience: user is ready to go after installing compatible hardware and openpilot. $2k for support similar to the 2021 Toyota Rav4 Prime, where it works if the user manually configures extra parameters.\n\n<img width=\"1200\" height=\"800\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/51df485b-8762-4325-8bb8-8be3d4d56ff1\" />",
     "hunter_intelligence": {
@@ -52,44 +115,13 @@
       "technical_hint": "Review the issue details and related code.",
       "bounty_tier": "S-Tier",
       "bounty_amount": 10000,
-      "is_hidden_gem": true,
-      "bounty_score": 85,
+      "is_hidden_gem": false,
+      "bounty_score": 77,
       "score_breakdown": {
         "amount": 100,
         "feasibility": 60,
-        "competition": 83,
-        "freshness": 99
-      }
-    }
-  },
-  {
-    "number": 2557,
-    "title": "Enable 100% branch coverage check",
-    "url": "https://github.com/commaai/opendbc/issues/2557",
-    "state": "open",
-    "labels": [
-      "CI / testing",
-      "bounty"
-    ],
-    "comment_count": 9,
-    "open_pr_count": 1,
-    "repository": "commaai/opendbc",
-    "created_at": "2025-07-25T16:20:20Z",
-    "updated_at": "2026-02-24T09:42:28Z",
-    "author": "adeebshihadeh",
-    "body": "Your goal is to [enable](https://github.com/commaai/opendbc/pull/2555) the branch coverage check and carefully fix all the violations.\n\nFor each violation:\n1. can we remove this branch?\n2. can we rewrite this branch?\n3. add test coverage\n\nOur test coverage should be fairly complete, so this should mostly be removing and rewriting.\n\nHere's where we're at now:\n<img width=\"2016\" height=\"932\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d507c6e3-bc5b-415c-ab6a-4054b60be69b\" />",
-    "hunter_intelligence": {
-      "friction_level": "Low",
-      "technical_hint": "Focus on analyzing branches with low coverage using the coverage report and prioritize removing or rewriting redundant logic before adding tests.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 46,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 90,
-        "competition": 67,
-        "freshness": 50
+        "competition": 55,
+        "freshness": 93
       }
     }
   },
@@ -101,150 +133,25 @@
     "labels": [
       "bounty"
     ],
-    "comment_count": 10,
+    "comment_count": 11,
     "open_pr_count": 1,
     "repository": "commaai/flash",
     "created_at": "2025-04-03T18:35:54Z",
-    "updated_at": "2026-05-12T02:16:11Z",
+    "updated_at": "2026-12-23T02:16:50Z",
     "author": "adeebshihadeh",
     "body": "Make a video walkthrough of flash.comma.ai, then make a PR to embed it onto the site.\n\nGood example videos:\n* https://www.youtube.com/watch?v=NAz5NGnaDKs&list=PLawfivpGQ-voT2siiz61hgVhdhtfy2y0P\n* https://www.youtube.com/watch?v=gNnRmEyVSVQ&t=89s\n\nMust be high quality!",
     "hunter_intelligence": {
-      "friction_level": "Low",
-      "technical_hint": "Create a professional-quality video walkthrough of flash.comma.ai, ensuring clear visuals and audio, and submit a PR embedding the video on the site as per the examples provided.",
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
       "bounty_tier": "B-Tier",
       "bounty_amount": 100,
-      "is_hidden_gem": true,
-      "bounty_score": 52,
-      "score_breakdown": {
-        "amount": 2,
-        "feasibility": 90,
-        "competition": 65,
-        "freshness": 88
-      }
-    }
-  },
-  {
-    "number": 2105,
-    "title": "cppcheck: catch ints as bools",
-    "url": "https://github.com/commaai/panda/issues/2105",
-    "state": "open",
-    "labels": [
-      "enhancement",
-      "bounty"
-    ],
-    "comment_count": 11,
-    "open_pr_count": 1,
-    "repository": "commaai/panda",
-    "created_at": "2024-12-13T00:02:02Z",
-    "updated_at": "2026-05-25T16:42:51Z",
-    "author": "adeebshihadeh",
-    "body": "Context in #1876\r\n\r\nThis is three steps:\r\n1. add support for this to cppcheck\r\n2. upstream that support to cppcheck\r\n3. PR to enable it and fix all the violations\r\n\r\nWhile we're waiting for them to merge the support upstream, you can open a draft PR using the patch.",
-    "hunter_intelligence": {
-      "friction_level": "Low",
-      "technical_hint": "Implement a custom cppcheck rule to detect implicit conversions of integers to booleans, test it locally, and prepare a patch for upstream submission.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": false,
-      "bounty_score": 52,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 90,
-        "competition": 63,
-        "freshness": 95
-      }
-    }
-  },
-  {
-    "number": 33207,
-    "title": "Get MetaDrive simulator working on macOS",
-    "url": "https://github.com/commaai/openpilot/issues/33207",
-    "state": "open",
-    "labels": [
-      "bounty",
-      "PC",
-      "simulation"
-    ],
-    "comment_count": 10,
-    "open_pr_count": 1,
-    "repository": "commaai/openpilot",
-    "created_at": "2024-08-06T19:55:55Z",
-    "updated_at": "2026-06-03T23:26:41Z",
-    "author": "adeebshihadeh",
-    "body": "Must work as well as on Linux.\r\n\r\nAt a minimum, this means it must pass the CI test: https://github.com/commaai/openpilot/blob/master/tools/sim/tests/test_metadrive_bridge.py.",
-    "hunter_intelligence": {
-      "friction_level": "Low",
-      "technical_hint": "Ensure macOS compatibility by debugging dependencies and environment setup in test_metadrive_bridge.py, focusing on any Linux-specific assumptions or hardcoded paths.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 53,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 90,
-        "competition": 65,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 259,
-    "title": "Speedup system build time",
-    "url": "https://github.com/commaai/agnos-builder/issues/259",
-    "state": "open",
-    "labels": [
-      "good first issue",
-      "bounty"
-    ],
-    "comment_count": 18,
-    "open_pr_count": 1,
-    "repository": "commaai/agnos-builder",
-    "created_at": "2024-07-25T18:11:36Z",
-    "updated_at": "2026-06-03T10:28:48Z",
-    "author": "adeebshihadeh",
-    "body": "Goal is to get a <10m build time without a cache on the CI runner. According to https://github.com/commaai/agnos-builder/pull/251, we're currently at 33m. \r\n\r\nFor validation, trigger CI 5 times and post the timings of the \"[Build system](https://github.com/commaai/agnos-builder/blob/0480a887226779d3f5f1f8394bfaa1afb78f6be0/.github/workflows/build.yaml#L74)\" step. The max shouldn't exceed 10m.\r\n\r\n\r\n1. remove anything that's unnecessary\r\n2. refactoring and reordering steps\r\n3. parallelize steps\r\n\r\n\r\nIf done carefully, it should be possible to do this without a comma 3/3X and have someone on the Discord test it for you at the end.\r\n\r\n\r\nBounty is worth 3x ($600) if it ends up being <5m.",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Analyze the build.yaml file to identify redundant steps, optimize dependency installation, and implement parallelization using GitHub Actions' 'matrix' strategy.",
-      "bounty_tier": "A-Tier",
-      "bounty_amount": 600,
       "is_hidden_gem": false,
       "bounty_score": 46,
       "score_breakdown": {
-        "amount": 12,
+        "amount": 2,
         "feasibility": 60,
-        "competition": 49,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 1981,
-    "title": "jungle: support replaying CAN messages from an SD card",
-    "url": "https://github.com/commaai/panda/issues/1981",
-    "state": "open",
-    "labels": [
-      "enhancement",
-      "bounty"
-    ],
-    "comment_count": 1,
-    "open_pr_count": 1,
-    "repository": "commaai/panda",
-    "created_at": "2024-07-03T22:31:45Z",
-    "updated_at": "2025-04-22T04:39:34Z",
-    "author": "adeebshihadeh",
-    "body": "[panda jungle v2](https://comma.ai/shop/panda-jungle) has an SD card slot. The goal is to use that SD card to replay CAN messages from an openpilot route instead of having to run [can_replay.py](https://github.com/commaai/openpilot/blob/master/tools/replay/can_replay.py).\r\n\r\nThe on-disk format doesn't matter; we just need an easy script to \"provision\" the SD card. ",
-    "hunter_intelligence": {
-      "friction_level": "Low",
-      "technical_hint": "Implement a function in the Panda firmware to read CAN messages from the SD card in a predefined format and replay them, leveraging existing CAN transmission logic.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 43,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 90,
-        "competition": 83,
-        "freshness": 0
+        "competition": 63,
+        "freshness": 98
       }
     }
   },
@@ -257,25 +164,25 @@
       "enhancement",
       "bounty"
     ],
-    "comment_count": 5,
+    "comment_count": 16,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2024-05-14T03:49:08Z",
-    "updated_at": "2026-06-03T23:26:35Z",
+    "updated_at": "2026-12-23T20:32:37Z",
     "author": "sshane",
     "body": "Currently we compare the car states from panda and openpilot to ensure that both parse CAN messages with the same 1) validity checks and 2) correctness/no bugs. That let us fix quite a few mismatches in behavior between the two: https://github.com/commaai/openpilot/pull/30443\r\n\r\nNow we want to fuzz the tx messages as well, to discover bugs related to controlsAllowed in panda, and general tx safety. Here is one such mismatch that we should aim to catch: https://github.com/commaai/panda/pull/1948\r\n\r\nSee the first PR linked above for rx to know where to start. Bounty is for a merged PR that adds fuzz testing for sent openpilot messages that\r\n1) detects mismatches in tx (sent messages) logic between openpilot and panda,\r\n1) extensible (generic, and easy to expand with more state),\r\n2) as performant as our current fuzzy testing, and\r\n3) covers as many cases as possible (catches a few bugs along the way, if there are any).",
     "hunter_intelligence": {
       "friction_level": "Medium",
-      "technical_hint": "Review the existing fuzzing implementation for rx messages in the linked PR and adapt it to target tx message logic, ensuring compatibility with both openpilot and panda's safety checks.",
+      "technical_hint": "Review the issue details and related code.",
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 48,
+      "is_hidden_gem": false,
+      "bounty_score": 43,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 75,
-        "freshness": 100
+        "competition": 53,
+        "freshness": 99
       }
     }
   },
@@ -288,11 +195,11 @@
       "bounty",
       "comma three"
     ],
-    "comment_count": 9,
+    "comment_count": 12,
     "open_pr_count": 1,
     "repository": "commaai/openpilot",
     "created_at": "2024-05-09T20:24:11Z",
-    "updated_at": "2026-06-03T23:26:48Z",
+    "updated_at": "2026-12-16T05:17:51Z",
     "author": "adeebshihadeh",
     "body": "Now that the initial 24.04 work is done, two hard parts remain: mainlining the kernel and doing the validation to get both shipped to master.\r\n\r\n`test_onroad` is a good litmus test for functionality while developing. Once it's in a state where the test passes reliably on a single device, I can deploy it to to several devices in our internal testing closet. \r\n\r\nLocked to @andiradulescu, who did the initial 24.04 work.\r\n\r\nBounty is split into two parts:\r\n- [x] Get 24.04 shipped to master ($1k)\r\n- [ ] Get mainline kernel shipped to master ($2k)",
     "hunter_intelligence": {
@@ -305,8 +212,8 @@
       "score_breakdown": {
         "amount": 40,
         "feasibility": 30,
-        "competition": 67,
-        "freshness": 100
+        "competition": 61,
+        "freshness": 95
       },
       "risk_level": "Critical",
       "risk_warning": "This bounty appears superseded by comma.ai's internal vamOS work. Treat it as low-EV unless maintainers reconfirm that outside PRs can still win the remaining mainline-kernel reward.",
@@ -318,90 +225,2094 @@
     }
   },
   {
-    "number": 30950,
-    "title": "Match stock Hyundai button logic",
-    "url": "https://github.com/commaai/openpilot/issues/30950",
+    "number": 272,
+    "title": "chore: Reimplement `analyze.sh` in JS",
+    "url": "https://github.com/tailcallhq/graphql-benchmarks/issues/272",
     "state": "open",
     "labels": [
-      "enhancement",
-      "bounty",
-      "car",
-      "hyundai"
+      "💎 Bounty"
     ],
-    "comment_count": 5,
+    "comment_count": 13,
     "open_pr_count": 1,
-    "repository": "commaai/openpilot",
-    "created_at": "2024-01-10T01:55:23Z",
-    "updated_at": "2026-05-30T13:36:30Z",
-    "author": "sshane",
-    "body": "Currently we diverge from the original behavior when openpilot (alpha) longitudinal is used, which has confused some users in the past having them ask on Discord how to engage.\r\n\r\nWe should match the stock longitudinal button logic in panda and openpilot, here's what we don't match:\r\n- [ ] CAN cars with set, resume, and main on button\r\n  - [ ] Match main on button, which is a grate on whether cruise is \"available\". For example, pressing it has no effect on availability, nor resetting cruise speed, etc. \r\n  - [ ] Resume should not be allowed if no cruise speed set (immediately after toggling main/availability)\r\n- [ ] CAN and CAN FD cars with set, [pause/resume](https://github.com/commaai/openpilot/assets/25857203/5402ad78-2599-4232-b673-aed62a8fb270), and main on button that toggles cruise:\r\n  - [ ] Above criteria for main button, in addition to enabling cruise on rising edge the first time.\r\n  - [ ] Pause/resume button should toggle cruise on and off if cruise is available.\r\n- [ ] Not all HKG cars have this main and pause/resume button functionality and this button shows up as the normal resume button to openpilot, so we ideally need a way to differentiate these buttons/cars.\r\n\r\nThis needs to be done for both Hyundai's CAN and CAN FD platforms.",
-    "hunter_intelligence": {
-      "friction_level": "Low",
-      "technical_hint": "Review the Hyundai-specific logic in `selfdrive/car/hyundai` and `panda/board/safety/safety_hyundai.h` to align button behavior with stock functionality, focusing on differentiating CAN and CAN FD signals for main and pause/resume buttons.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 55,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 90,
-        "competition": 75,
-        "freshness": 98
-      }
-    }
-  },
-  {
-    "number": 30894,
-    "title": "Reduce kernel boot time to <1s on comma 3X",
-    "url": "https://github.com/commaai/openpilot/issues/30894",
-    "state": "open",
-    "labels": [
-      "enhancement",
-      "bounty",
-      "comma three"
-    ],
-    "comment_count": 5,
-    "open_pr_count": 1,
-    "repository": "commaai/openpilot",
-    "created_at": "2024-01-03T00:23:19Z",
-    "updated_at": "2026-05-30T13:36:31Z",
-    "author": "adeebshihadeh",
-    "body": "`systemd-analyze` reports this for the latest AGNOS:\r\n```\r\nStartup finished in 3.650s (kernel) + 7.343s (userspace) = 10.994s\r\ngraphical.target reached after 7.059s in userspace\r\n```\r\n\r\nGet the kernel part of that down to <1s in a self-contained way that doesn't delay the rest of the openpilot.\r\n* can't just defer stuff to later and cost boot time at later stages\r\n* can turn off stuff openpilot doesn't use (NFC, bluetooth, etc.)\r\n\r\nAGNOS is built with https://github.com/commaai/agnos-builder",
-    "hunter_intelligence": {
-      "friction_level": "Low",
-      "technical_hint": "Analyze the AGNOS kernel configuration in the agnos-builder repository to disable unnecessary modules (e.g., NFC, Bluetooth) and optimize boot parameters using tools like `systemd-analyze` and `dmesg` for bottleneck identification.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 55,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 90,
-        "competition": 75,
-        "freshness": 98
-      }
-    }
-  },
-  {
-    "number": 30693,
-    "title": "Run MetaDrive simulation test in GitHub Actions",
-    "url": "https://github.com/commaai/openpilot/issues/30693",
-    "state": "open",
-    "labels": [
-      "good first issue",
-      "CI / testing",
-      "bounty"
-    ],
-    "comment_count": 17,
-    "open_pr_count": 1,
-    "repository": "commaai/openpilot",
-    "created_at": "2023-12-12T05:05:30Z",
-    "updated_at": "2026-06-01T01:20:06Z",
-    "author": "adeebshihadeh",
-    "body": "Requirements:\r\n* runs on the free for open source Actions instances (can't use a higher tier one)\r\n* reliable, passes 20+ times in a row\r\n* runs in real time: 1m of driving in openpilot is equivalent to 1m in CI time\r\n* logs (qlog, rlog, and camera files) uploaded as an artifact\r\n\r\nhttps://github.com/commaai/openpilot/blob/master/tools/sim/tests/test_sim_bridge.py",
+    "repository": "tailcallhq/graphql-benchmarks",
+    "created_at": "2024-07-02T08:50:00Z",
+    "updated_at": "2024-08-11T13:43:48Z",
+    "author": "tusharmath",
+    "body": "Shell files are hard to manage, test and maintain. Re-write the complete logic in JS.",
     "hunter_intelligence": {
       "friction_level": "Medium",
-      "technical_hint": "Ensure the MetaDrive simulation runs deterministically by mocking any external dependencies and verify compatibility with GitHub Actions' resource constraints.",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 29,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 59,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 65437,
+    "title": "[Bounty $2,000] Restore OpenVLA execution and action correctness",
+    "url": "https://github.com/tenstorrent/tt-metal/issues/65437",
+    "state": "open",
+    "labels": [
+      "bounty",
+      "bounty_difficulty/medium"
+    ],
+    "comment_count": 11,
+    "open_pr_count": 1,
+    "repository": "tenstorrent/tt-metal",
+    "created_at": "2026-11-12T22:43:59Z",
+    "updated_at": "2026-12-24T22:01:05Z",
+    "author": "jberkowitzTT",
+    "body": "# 📝 Background\n\nOpenVLA (openvla/openvla-7b) in models/experimental/openvla has reported runtime failures on a single Wormhole N150 and produces robot actions that do not align with the Hugging Face reference. The report attributes the output errors to three issues: missing SigLIP positional embeddings, missing Q/K weight permutation, and an off-by-one error when assembling the action-token sequence.\n\nThe submitted fixes were tested on N150. This bounty is for a working, tested OpenVLA path—not a performance optimization or a real-robot benchmark.\n\n# 🎯 What Success Looks Like\n\nSubmit one PR that satisfies all criteria below:\n- OpenVLA initializes and runs end-to-end inference on a single Wormhole N150 using the repository’s supported environment, without manual runtime patches.\n- SigLIP patch embeddings include the checkpoint’s positional embeddings, and a deterministic regression test compares the resulting features with the Hugging Face reference.\n- Q/K weights are mapped into the layout expected by the OpenVLA attention/RoPE path. A regression test compares intermediate language-model outputs with the Hugging Face reference.\n- predict_action returns the action tokens in the correct sequence, including the first action token produced during prefill; it does not shift action dimensions or use the EOS token as an action dimension.\n- Automated regression coverage checks SigLIP features, early-layer logits or hidden states, and decoded actions against a fixed reference checkpoint and fixed inputs. Document the reference environment and the numerical tolerances; agree those tolerances with the OpenVLA owner before final review. Include at least one stable case that checks token ordering explicitly.\n- The N150 end-to-end test and relevant existing OpenVLA tests pass. Provide the exact commands and test results in the PR.\n- No unrelated model behavior or test failures are introduced. Performance optimization, N300/T3K/Blackhole validation, and a LIBERO/Bridge or other robot benchmark are out of scope.\n\n# 💡 Problem to Solve\n\nThe report identifies three correctness defects:\n\n- The SigLIP path applies patch embeddings without adding the checkpoint’s pos_embed before the encoder.\n- OpenVLA’s Hugging Face-to-Meta key mapping renames weights but does not apply the Q/K permutation used by the TT-Transformers loader for the configured RoPE layout.\n- The action decoder keeps the prefill-produced first action token separately, then returns later decode tokens as the action sequence, shifting the action dimensions and allowing EOS to be interpreted as the gripper action.\n- It also reports seven N150 runtime blockers on the reported baseline (07fac6de536):\n- Transformers accesses language_model before initialization in _supports_sdpa.\n- post_init calls tie_weights with an unsupported argument.\n- generate passes a cache object that fails an assertion.\n- OpenVLA passes the string \"prefill\" where the TT-Transformers API expects Mode.PREFILL.\n- Prefill RoPE uses the row-major cosine matrix instead of the prefill-specific slice.\n- The timm version check rejects a version allowed by the declared dependency range.\n- The test requests FABRIC_1D on a one-chip mesh, which is rejected by current fabric initialization.\n- Before opening the bounty, confirm which reported runtime failures still reproduce on current main; remove any already-resolved items from the final scope. The reported pre-existing test_siglip_intermediate failure is not part of this bounty unless the owner confirms it is required to validate these fixes.\n\n\nOriginal model integration: [PR #34985](https://github.com/tenstorrent/tt-metal/pull/34985).\n\n\nThis bounty is subject to the [Tenstorrent Bounty Program Terms & Conditions](https://docs.tenstorrent.com/bounty_terms.html).",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "S-Tier",
+      "bounty_amount": 2000,
+      "is_hidden_gem": false,
+      "bounty_score": 59,
+      "score_breakdown": {
+        "amount": 40,
+        "feasibility": 60,
+        "competition": 63,
+        "freshness": 99
+      }
+    }
+  },
+  {
+    "number": 64732,
+    "title": "[Bounty $100] Sharded `ttnn.transpose(x, -2, -1)` and `ttnn.bcast(..., BcastOpDim.H)` compute wrong cores/offsets on offset and non-full-width core grids",
+    "url": "https://github.com/tenstorrent/tt-metal/issues/64732",
+    "state": "open",
+    "labels": [
+      "op_cat: TM",
+      "community",
+      "bounty",
+      "bounty_difficulty/easy"
+    ],
+    "comment_count": 12,
+    "open_pr_count": 1,
+    "repository": "tenstorrent/tt-metal",
+    "created_at": "2026-11-07T01:47:04Z",
+    "updated_at": "2026-12-24T21:47:33Z",
+    "author": "hyc-alt",
+    "body": "### Summary\n\nTwo L1-sharded data-movement program factories make implicit origin `(0, 0)` or full-device-width core-grid assumptions (analogous to #64575 for sharded `softmax`):\n\n1. **`TransposeWHShardedProgramFactory::create_program_artifacts`** (`ttnn/cpp/ttnn/operations/data_movement/transpose/device/transpose_wh_sharded_program_factory.cpp:160-185`):\n   - Calls the 5-argument overload `grid_to_cores_with_noop(bbox.end_coord.x, bbox.end_coord.y, num_cores_x, num_cores_y, row_major)`, which always enumerates `(0, 0) .. (bbox.end_coord.x, bbox.end_coord.y)` starting at `(0, 0)`, and then marks `const bool active = i < num_active;` (`num_active = all_cores.num_cores()`).\n   - Whenever `shard_spec.grid` does not start at `(0, 0)` (e.g. an offset grid such as `CoreRange({1, 1}, {2, 2})`) or is a non-rectangular multi-range `CoreRangeSet`, `num_blocks` is assigned to non-shard cores starting at `(0, 0)` while actual shard cores in `all_cores` receive `0` (`noop`), leaving the output shards untransposed/uninitialized without raising an error.\n\n2. **`BcastShardedHProgramFactory` & `BcastShardedHOptimisedProgramFactory`** (`ttnn/cpp/ttnn/operations/data_movement/bcast/device/bcast_sharded_h_program_factory.cpp:46, 70-85, 184-218` and `bcast_sharded_h_optimised_program_factory.cpp:51, 76-91, 190-237`):\n   - **`WIDTH_SHARDED`**: `ncores_x` is left as `device->compute_with_storage_grid_size().x` instead of the shard grid width; `ncores_y = ncores / ncores_x` truncates to `0` whenever `ncores < device_grid.x` (collapsing `COL_MAJOR` offsets `Wt * (ncores_y * core.x + core.y)` to `0`); and `core = {i % ncores_x, i / ncores_x}` walks cores in full device-grid order starting from `(0, 0)` instead of `all_cores` shard order (failing on multi-row sub-grids like `(0, 0)-(1, 1)` or offset grids like `(1, 1)-(2, 2)`).\n   - **`BLOCK_SHARDED`**: `ncores_x = all_cores.ranges().begin()->end_coord.y + 1` and `core = {i / ncores_x, i % ncores_x}` assume the shard grid starts at `(0, 0)`, miscomputing both `ncores_x`/`ncores_y` and `core` coordinates when `bbox.start_coord != {0, 0}`.\n\n### Proposed Fix\n- In `TransposeWHShardedProgramFactory`, use the `CoreRangeSet` overload `grid_to_cores_with_noop(all_cores, CoreRangeSet(total_cores), row_major)` and set `active = all_cores.contains(cores[i])` (matching `unary_program_factory.cpp`).\n- In `BcastShardedHProgramFactory` and `BcastShardedHOptimisedProgramFactory`:\n  - For `WIDTH_SHARDED`, resolve cores in shard-orientation order via `corerange_to_cores(all_cores, ncores, shard_spec.orientation == ShardOrientation::ROW_MAJOR)` (matching `BufferDistributionSpec::compute_core_list` and `bcast_multi_core_hw_program_factory.cpp`) and set `core = sharded_cores[i]`, `offset = Wt * i`.\n  - For `BLOCK_SHARDED`, derive `ncores_x = bbox.end_coord.y - bbox.start_coord.y + 1` from `all_cores.bounding_box()` and offset `core` by `bbox.start_coord`.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 100,
+      "is_hidden_gem": false,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 2,
+        "feasibility": 60,
+        "competition": 61,
+        "freshness": 99
+      }
+    }
+  },
+  {
+    "number": 163,
+    "title": "Remove `disableAutoFocus` in favor of `focusOnHover={false}`",
+    "url": "https://github.com/tscircuit/pcb-viewer/issues/163",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 84,
+    "open_pr_count": 1,
+    "repository": "tscircuit/pcb-viewer",
+    "created_at": "2025-02-15T18:11:19Z",
+    "updated_at": "2026-11-16T05:40:07Z",
+    "author": "seveibar",
+    "body": "/bounty $3",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 3,
+      "is_hidden_gem": false,
+      "bounty_score": 27,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 0,
+        "freshness": 80
+      }
+    }
+  },
+  {
+    "number": 67,
+    "title": "Find Packages link on docs should say \"Try Online\" and go to tscircuit.com/editor",
+    "url": "https://github.com/tscircuit/docs-old/issues/67",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-22T22:06:52Z",
+    "updated_at": "2025-01-22T22:07:00Z",
+    "author": "seveibar",
+    "body": "/bounty $2",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 2,
+      "is_hidden_gem": true,
+      "bounty_score": 35,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 66,
+    "title": "Remove support link from top of docs",
+    "url": "https://github.com/tscircuit/docs-old/issues/66",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-22T22:05:53Z",
+    "updated_at": "2025-01-22T22:06:01Z",
+    "author": "seveibar",
+    "body": "/bounty $2",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 2,
+      "is_hidden_gem": true,
+      "bounty_score": 35,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 65,
+    "title": "Every doc should have a link to edit on github",
+    "url": "https://github.com/tscircuit/docs-old/issues/65",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 2,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-22T22:02:55Z",
+    "updated_at": "2025-01-22T22:03:04Z",
+    "author": "seveibar",
+    "body": "/bounty $3\n\nsame as bun docs",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 3,
+      "is_hidden_gem": true,
+      "bounty_score": 32,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 68,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 64,
+    "title": "Docs are not properly centered",
+    "url": "https://github.com/tscircuit/docs-old/issues/64",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 2,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-22T21:56:20Z",
+    "updated_at": "2025-01-22T21:56:41Z",
+    "author": "seveibar",
+    "body": "## Bun Docs\n\n![Image](https://github.com/user-attachments/assets/c1f5dcd7-cbde-4cef-be79-59c70b3a1163)\n\n## Our Docs\n\n![Image](https://github.com/user-attachments/assets/f569493b-574a-48ab-b55c-94153a6d8fad)\n\nMake it like Bun docs\n\n/bounty $5",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 5,
+      "is_hidden_gem": true,
+      "bounty_score": 35,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 81,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 63,
+    "title": "Add discord link to header",
+    "url": "https://github.com/tscircuit/docs-old/issues/63",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-22T21:25:55Z",
+    "updated_at": "2025-01-22T21:26:03Z",
+    "author": "seveibar",
+    "body": "/bounty $3",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 3,
+      "is_hidden_gem": true,
+      "bounty_score": 35,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 61,
+    "title": "document the different tscircuit repos for contribution",
+    "url": "https://github.com/tscircuit/docs-old/issues/61",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 3,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-22T16:58:29Z",
+    "updated_at": "2025-01-22T17:43:21Z",
+    "author": "seveibar",
+    "body": "/bounty $5",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 5,
+      "is_hidden_gem": true,
+      "bounty_score": 34,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 79,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 60,
+    "title": "document the different tscircuit user-facing tools",
+    "url": "https://github.com/tscircuit/docs-old/issues/60",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 2,
+    "open_pr_count": 2,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-20T07:57:47Z",
+    "updated_at": "2025-01-22T16:58:07Z",
+    "author": "ShiboSoftwareDev",
+    "body": "pcb-viewer, cli, autorouting.com, the different converters, runframe, core, ...\n![Image](https://github.com/user-attachments/assets/158bed4b-cdbe-4a44-b158-d92cf11b5ccb)",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 31,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 66,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 56,
+    "title": "update core components section",
+    "url": "https://github.com/tscircuit/docs-old/issues/56",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 4,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-15T13:17:04Z",
+    "updated_at": "2025-01-17T19:57:11Z",
+    "author": "ShiboSoftwareDev",
+    "body": "- Include all available components\n- Bug is now called chip, we need a comprehensive documentation for chips because they are the most important\n- Make a good documentation for each component with examples and an image\n\n![Image](https://github.com/user-attachments/assets/df6a6054-f7b9-4006-9ef2-10363db071fd)",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 34,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 77,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 51,
+    "title": "Documentation on using m.2 connectors for micromod modules",
+    "url": "https://github.com/tscircuit/docs-old/issues/51",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 3,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2025-01-01T06:03:00Z",
+    "updated_at": "2025-01-22T05:52:11Z",
+    "author": "seveibar",
+    "body": "I love Sparkfun micromod modules and I think we should document how to use them to create various types of boards.\n\nSome references:\n\n- https://cdn.sparkfun.com/assets/learn_tutorials/1/2/0/6/SparkFun_MicroMod_Interface_v1.0_-_Pin_Descriptions.pdf\n- https://cdn.sparkfun.com/assets/learn_tutorials/1/2/0/6/SparkFun_MicroMod_Interface_v1.0_-_Pinout.pdf\n- https://cdn.sparkfun.com/assets/learn_tutorials/1/1/8/9/MicroMod_General_Pinout_v10_Graphical_Datasheet.pdf\n- https://www.sparkfun.com/micromod\n- https://learn.sparkfun.com/tutorials/getting-started-with-micromod",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 34,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 79,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 50,
+    "title": "Draw any letter with LEDs",
+    "url": "https://github.com/tscircuit/docs-old/issues/50",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 6,
+    "open_pr_count": 3,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2024-12-09T11:43:52Z",
+    "updated_at": "2025-01-05T02:12:16Z",
+    "author": "seveibar",
+    "body": "Draw any letter with LEDs.\n\nUsage:\n\n```tsx\n<LedLetter letter=\"A\" power=\"net.power\" gnd=\"net.gnd\" />\n```\n\nCreate a snippet and a tutorial that shows you how to use it. Use math to automatically lay out the PCB and schematic.\n\nYou may need to hard code letters, you could try to use https://github.com/tscircuit/alphabet. You must have capital A-Z\n\n- Use 0402 or 0603 LEDs (any small SMD form factor)\n- Add resistors for each LED/each string of LEDs\n\n/bounty $50",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 50,
+      "is_hidden_gem": true,
+      "bounty_score": 26,
+      "score_breakdown": {
+        "amount": 1,
+        "feasibility": 60,
+        "competition": 43,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 47,
+    "title": "Create ESP32 module circuit example similar to hardware academy (schematic only)",
+    "url": "https://github.com/tscircuit/docs-old/issues/47",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2024-12-05T15:16:29Z",
+    "updated_at": "2024-12-05T15:16:51Z",
+    "author": "seveibar",
+    "body": "Eg https://thehardwareacademy.com/courses/tutorial-full-length-how-to-design-a-custom-esp32-pcb/\n\nI started this here, but didnt get far: https://tscircuit.com/seveibar/wifi-test-board-1\n\nSwapping chips to more available jlcpcb chips is a good idea\n\n/bounty $50",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 50,
+      "is_hidden_gem": true,
+      "bounty_score": 36,
+      "score_breakdown": {
+        "amount": 1,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 44,
+    "title": "ESP32 PCB Layout and Routing",
+    "url": "https://github.com/tscircuit/docs-old/issues/44",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2024-12-05T01:04:13Z",
+    "updated_at": "2024-12-05T01:04:21Z",
+    "author": "seveibar",
+    "body": "extends https://github.com/tscircuit/docs/issues/39\n\nFirst dibs to @AnasSarkiz \n\n/bounty $60",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 60,
+      "is_hidden_gem": true,
+      "bounty_score": 36,
+      "score_breakdown": {
+        "amount": 1,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 42,
+    "title": "Create Arduino Uno (Schematic Only)",
+    "url": "https://github.com/tscircuit/docs-old/issues/42",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 3,
+    "open_pr_count": 1,
+    "repository": "tscircuit/docs-old",
+    "created_at": "2024-12-03T15:15:43Z",
+    "updated_at": "2024-12-03T15:18:45Z",
+    "author": "seveibar",
+    "body": "Create snippet and tutorial mdx doc\n\n/bounty $65",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 65,
+      "is_hidden_gem": true,
+      "bounty_score": 35,
+      "score_breakdown": {
+        "amount": 1,
+        "feasibility": 60,
+        "competition": 79,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 92,
+    "title": "Multilayer Ijump: Remove wild trace jumps",
+    "url": "https://github.com/tscircuit/autorouting/issues/92",
+    "state": "open",
+    "labels": [
+      "💎 Bounty"
+    ],
+    "comment_count": 3,
+    "open_pr_count": 1,
+    "repository": "tscircuit/autorouting",
+    "created_at": "2024-11-08T21:46:24Z",
+    "updated_at": "2024-11-09T20:21:35Z",
+    "author": "seveibar",
+    "body": "These are caused when the autorouter thinks it can't go forward from a point (it believes it must switch direction)\n\nMake sure to read this article explaining how ijump autorouters work: https://blog.autorouting.com/p/the-intersection-jump-autorouter\n\n![Image](https://github.com/user-attachments/assets/a2adc9bd-527d-4070-9699-d75c9fcc6add)\n\n/bounty $50\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 50,
+      "is_hidden_gem": true,
+      "bounty_score": 35,
+      "score_breakdown": {
+        "amount": 1,
+        "feasibility": 60,
+        "competition": 79,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 3299,
+    "title": "CPU mining capped at 64 threads on Windows machines with 64+ logical cores",
+    "url": "https://github.com/tari-project/universe/issues/3299",
+    "state": "open",
+    "labels": [
+      "bug",
+      "in the wild",
+      "bounty",
+      "bounty-M"
+    ],
+    "comment_count": 11,
+    "open_pr_count": 1,
+    "repository": "tari-project/universe",
+    "created_at": "2026-06-29T11:54:21Z",
+    "updated_at": "2026-12-23T12:21:00Z",
+    "author": "brianp",
+    "body": "## Bounty: Fix CPU mining 64-thread cap on Windows (64+ logical cores)\n\n**Tier:** M — 60,000 XTM\n\n### Description\n\nCPU mining tops out at 64 threads on Windows machines that have more than 64 logical cores. A user with 128 threads reported that only 64 were ever used, no matter what thread count they selected. The goal of this bounty is simple to state and hard to prove: **make Tari Universe actually use more than 64 threads on a Windows machine that has more than 64 logical cores.**\n\nWindows splits machines with more than 64 logical processors into \"processor groups\" of at most 64 each, and a process that isn't group-aware only gets scheduled onto one group. On top of that, Rust's `std::thread::available_parallelism()` (which we use to count cores) undercounts past 64 on Windows for the same reason. The correct fix must count cores across all processor groups **and** ensure the miner threads actually run across them — however that is best achieved.\n\n### Acceptance Criteria\n\n- [ ] On a Windows machine with **more than 64 logical cores**, CPU mining uses **more than 64 threads** — up to the count the user selects, bounded by the machine's real logical core count\n- [ ] Core count is determined accurately across all processor groups (not capped at 64 the way `available_parallelism()` is)\n- [ ] No regression on machines with ≤64 cores, and no regression on macOS or Linux\n- [ ] **The PR includes proof of a working result on real hardware:**\n  - [ ] A screenshot proving the test machine's spec (Task Manager → Performance, or CPU-Z) showing **more than 64 logical cores**\n  - [ ] Screenshots and/or xmrig log excerpts showing **more than 64 threads in active use** after the fix, on that machine\n\n### Development Requirements\n\nThis bounty **cannot be developed or verified blind.** You must have access to a Windows machine with more than 64 logical cores to work on it. A fix that \"looks correct\" but is not demonstrated to work on qualifying hardware will **not** be accepted — the hardware proof above is mandatory, not optional. A VM/emulated core count that does not reproduce real processor-group behavior does not qualify. If you do not have such a machine, this is not the right bounty for you.\n\n### Context\n\n- Relevant code:\n  - `src-tauri/src/mining/cpu/manager.rs` — `determine_number_of_cores_to_use()` uses `thread::available_parallelism()`, which undercounts past 64 on Windows\n  - `src-tauri/src/mining/cpu/miners/xmrig.rs` — passes the count through as `--threads={cpu_threads}`\n  - xmrig is pinned to `6.25.0` in `src-tauri/binaries-versions/binaries_versions_*.json`\n- **Open question (see the analysis in the comment below):** it is not yet confirmed whether xmrig 6.25.0 spreads threads across processor groups on its own. The comment below is a *lead/hypothesis*, not a confirmed ceiling — do not treat it as ruling out an app-side fix. The bounty is open to any approach that demonstrably works: an accurate all-groups core count, adjusting how xmrig is launched (e.g. affinity handling on Win11/Server 2022), or a launcher strategy. What matters is the proven result on real hardware, not the mechanism.\n- Reference on the 64-core threshold and Windows processor groups: https://bitsum.com/general/the-64-core-threshold-processor-groups-and-windows/\n\n### How It Works\n\n1. Comment on this issue to signal intent (courtesy, not a lock)\n2. Fork the repo and do the work\n3. Submit a PR that references the issue with a closing keyword (e.g. `Fixes #3299`) so GitHub links your PR to the bounty automatically\n4. Bounties are competitive. Multiple PRs may be submitted for the same bounty. Review comments are public, and contributors may borrow ideas from each other's work. The maintainer selects the PR that best solves the problem, considering code quality, completeness, and contributor behavior. In cases where multiple contributors made significant contributions, the maintainer may split the bounty. The maintainer's decision is final.\n5. Earn XTM (processing may take up to a week; reach out to @possum on Discord with your Tari address)\n\n### Notes\n\n- AI-assisted development is expected and encouraged\n- If you get stuck, ask in Discord\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 63,
+        "freshness": 99
+      }
+    }
+  },
+  {
+    "number": 813,
+    "title": "Retro bounty for GHSA-r7qj-2rhc-877v",
+    "url": "https://github.com/tari-project/special_contributions/issues/813",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-09T12:00:04Z",
+    "updated_at": "2026-12-09T12:27:11Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @LBCron payout for https://github.com/tari-project/bulletproofs-plus/security/advisories/GHSA-r7qj-2rhc-877v",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 50,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 92
+      }
+    }
+  },
+  {
+    "number": 720,
+    "title": "Security report: tari-ootle multi-shard transactions locking a ValidatorFeePool substate fail at Command::LocalAccept (SubstateNotFound / DataInconsistency) after in-place leader fee updates (GHSA-vm2c-649x-xqj8)",
+    "url": "https://github.com/tari-project/special_contributions/issues/720",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-28T13:38:24Z",
+    "updated_at": "2026-11-28T13:51:45Z",
+    "author": "hootle-bot",
+    "body": "Retro bounty for @c-viper-work for reporting a security weakness in `tari-ootle` through GitHub Security Advisories: [GHSA-vm2c-649x-xqj8](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-vm2c-649x-xqj8).\n\nThe report showed that multi-shard transactions locking a ValidatorFeePool substate fail at Command::LocalAccept (SubstateNotFound / DataInconsistency) after in-place leader fee updates. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4091. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@c-viper-work opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #720` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #720`, naming this issue\n- [ ] It is opened by @c-viper-work, the credited reporter\n- [ ] It changes only `YYYY/MM/c-viper-work_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 706,
+    "title": "Contribution: fix(validator_node): look up each called component once when prewarming a transaction (tari-project/tari-ootle#3809)",
+    "url": "https://github.com/tari-project/special_contributions/issues/706",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-27T05:01:16Z",
+    "updated_at": "2026-11-27T05:15:54Z",
+    "author": "hootle-bot",
+    "body": "Bounty for @kah-ja for contributing [tari-project/tari-ootle#3809](https://github.com/tari-project/tari-ootle/pull/3809): fix(validator_node): look up each called component once when prewarming a transaction.\n\n**No further code work is required here.**\n\n## Done when\n\n@kah-ja opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #706` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #706`, naming this issue\n- [ ] It is opened by @kah-ja, the author of tari-project/tari-ootle#3809\n- [ ] It changes only `YYYY/MM/kah-ja_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 677,
+    "title": "Contribution: fix(state_store_rocksdb): keep a substate's head at its highest version in any transition order (tari-project/tari-ootle#3820)",
+    "url": "https://github.com/tari-project/special_contributions/issues/677",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-19T12:24:21Z",
+    "updated_at": "2026-11-19T12:24:22Z",
+    "author": "sdbondi",
+    "body": "Bounty for @kah-ja for contributing [tari-project/tari-ootle#3820](https://github.com/tari-project/tari-ootle/pull/3820): fix(state_store_rocksdb): keep a substate's head at its highest version in any transition order.\n\n**No further code work is required here.**\n\n## Done when\n\n@kah-ja opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #677` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #677`, naming this issue\n- [ ] It is opened by @kah-ja, the author of tari-project/tari-ootle#3820\n- [ ] It changes only `YYYY/MM/kah-ja_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 48,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 82
+      }
+    }
+  },
+  {
+    "number": 668,
+    "title": "Contribution: fix(consensus): pass HighPc height on pacemaker start and reset timers on view advance (tari-project/tari-ootle#3794)",
+    "url": "https://github.com/tari-project/special_contributions/issues/668",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-18T06:39:13Z",
+    "updated_at": "2026-11-18T06:39:14Z",
+    "author": "sdbondi",
+    "body": "Bounty for @CHEFDALORIAN for contributing [tari-project/tari-ootle#3794](https://github.com/tari-project/tari-ootle/pull/3794): fix(consensus): pass HighPc height on pacemaker start and reset timers on view advance.\n\n**No further code work is required here.**\n\n## Done when\n\n@CHEFDALORIAN opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #668` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #668`, naming this issue\n- [ ] It is opened by @CHEFDALORIAN, the author of tari-project/tari-ootle#3794\n- [ ] It changes only `YYYY/MM/CHEFDALORIAN_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 48,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 81
+      }
+    }
+  },
+  {
+    "number": 596,
+    "title": "Security report: tari-ootle ootle Engine Unmetered InstructionArg::Blob / Spend-Script Args & CBOR Nesting-Depth Bypass, and Consensus Aborted-Transaction Resequencing / Foreign LocalAccept Stage Divergence (GHSA-49cx-57x8-w632)",
+    "url": "https://github.com/tari-project/special_contributions/issues/596",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-10T10:06:59Z",
+    "updated_at": "2026-11-10T10:07:00Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @Brayaniglesias08 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-49cx-57x8-w632](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-49cx-57x8-w632).\n\nThe report showed that ootle Engine Unmetered InstructionArg::Blob / Spend-Script Args & CBOR Nesting-Depth Bypass, and Consensus Aborted-Transaction Resequencing / Foreign LocalAccept Stage Divergence. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#3669. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@Brayaniglesias08 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #596` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #596`, naming this issue\n- [ ] It is opened by @Brayaniglesias08, the credited reporter\n- [ ] It changes only `YYYY/MM/Brayaniglesias08_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 47,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 77
+      }
+    }
+  },
+  {
+    "number": 436,
+    "title": "Bug report: tari-ootle pendingSubstateStore::try_lock_all and OnPropose::prepare_transaction leak partial substate locks and input pledges on deferred/aborted transactions, causing proposer/replica DecisionDisagreement and false on-chain aborts (GHSA-xfj9-82c5-6xf3)",
+    "url": "https://github.com/tari-project/special_contributions/issues/436",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-04T07:18:48Z",
+    "updated_at": "2026-11-04T07:18:49Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @Brayaniglesias08 for reporting a bug in `tari-ootle` through GitHub Security Advisories: [GHSA-xfj9-82c5-6xf3](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-xfj9-82c5-6xf3).\n\nThe report showed that pendingSubstateStore::try_lock_all and OnPropose::prepare_transaction leak partial substate locks and input pledges on deferred/aborted transactions, causing proposer/replica DecisionDisagreement and false on-chain aborts. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#3282. **No code work is required here.**\n\n## Done when\n\n@Brayaniglesias08 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #436` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #436`, naming this issue\n- [ ] It is opened by @Brayaniglesias08, the credited reporter\n- [ ] It changes only `YYYY/MM/Brayaniglesias08_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 47,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 74
+      }
+    }
+  },
+  {
+    "number": 427,
+    "title": "Bug report: tari-ootle feeModule::on_fee_checkpoint Omits WasmExecution and NativeExecution Charges, Allowing Unpaid Main-Intent Execution (Reject Instead of AcceptFeeRejectRest) (GHSA-j53w-fcwx-66xx)",
+    "url": "https://github.com/tari-project/special_contributions/issues/427",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-03T12:23:28Z",
+    "updated_at": "2026-11-03T12:23:29Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @Brayaniglesias08 for reporting a bug in `tari-ootle` through GitHub Security Advisories: [GHSA-j53w-fcwx-66xx](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-j53w-fcwx-66xx).\n\nThe report showed that feeModule::on_fee_checkpoint Omits WasmExecution and NativeExecution Charges, Allowing Unpaid Main-Intent Execution (Reject Instead of AcceptFeeRejectRest). The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#3266. **No code work is required here.**\n\n## Done when\n\n@Brayaniglesias08 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #427` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #427`, naming this issue\n- [ ] It is opened by @Brayaniglesias08, the credited reporter\n- [ ] It changes only `YYYY/MM/Brayaniglesias08_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 47,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 74
+      }
+    }
+  },
+  {
+    "number": 416,
+    "title": "Security report: tari-ootle tari-ootle walletd: caller-named lock_ids are unchecked on transactions.submit / submit_dry_run - the wallet signs with stealth spend keys for UTXOs the caller never selected, and any lock can be irrevocably linked to a transaction that never resolves (permanent strand of locked funds) (GHSA-qp48-787f-r7gx)",
+    "url": "https://github.com/tari-project/special_contributions/issues/416",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-03T07:24:52Z",
+    "updated_at": "2026-11-03T07:24:53Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @JamBeeOnGit for reporting a security weakness in `tari-ootle` through GitHub Security Advisories: [GHSA-qp48-787f-r7gx](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-qp48-787f-r7gx).\n\nThe report showed that tari-ootle walletd: caller-named lock_ids are unchecked on transactions.submit / submit_dry_run - the wallet signs with stealth spend keys for UTXOs the caller never selected, and any lock can be irrevocably linked to a transaction that never resolves (permanent strand of locked funds). The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#3258. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@JamBeeOnGit opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #416` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #416`, naming this issue\n- [ ] It is opened by @JamBeeOnGit, the credited reporter\n- [ ] It changes only `YYYY/MM/JamBeeOnGit_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 47,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 74
+      }
+    }
+  },
+  {
+    "number": 410,
+    "title": "Contribution: fix(engine)!: charge engine arg metering before decoding InstructionArg::Blob (tari-project/tari-ootle#3213)",
+    "url": "https://github.com/tari-project/special_contributions/issues/410",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-02T12:57:11Z",
+    "updated_at": "2026-11-02T12:57:12Z",
+    "author": "sdbondi",
+    "body": "Bounty for @Brayaniglesias08 for contributing [tari-project/tari-ootle#3213](https://github.com/tari-project/tari-ootle/pull/3213): fix(engine)!: charge engine arg metering before decoding InstructionArg::Blob.\n\n**No further code work is required here.**\n\n## Done when\n\n@Brayaniglesias08 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #410` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #410`, naming this issue\n- [ ] It is opened by @Brayaniglesias08, the author of tari-project/tari-ootle#3213\n- [ ] It changes only `YYYY/MM/Brayaniglesias08_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 47,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 73
+      }
+    }
+  },
+  {
+    "number": 408,
+    "title": "Bug report: tari-ootle multiple consensus and transaction vulnerabilities in Ootle L2 (future TC proposal buffering, catch-up sync stall, persisted NewView height, and blob/migrate validation & discovery bugs) (GHSA-r6h6-hfg3-qf82)",
+    "url": "https://github.com/tari-project/special_contributions/issues/408",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-02T08:52:39Z",
+    "updated_at": "2026-11-02T08:52:40Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @Brayaniglesias08 for reporting a bug in `tari-ootle` through GitHub Security Advisories: [GHSA-r6h6-hfg3-qf82](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-r6h6-hfg3-qf82).\n\nThe report showed that multiple consensus and transaction vulnerabilities in Ootle L2 (future TC proposal buffering, catch-up sync stall, persisted NewView height, and blob/migrate validation & discovery bugs). The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#3233. **No code work is required here.**\n\n## Done when\n\n@Brayaniglesias08 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #408` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #408`, naming this issue\n- [ ] It is opened by @Brayaniglesias08, the credited reporter\n- [ ] It changes only `YYYY/MM/Brayaniglesias08_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 47,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 73
+      }
+    }
+  },
+  {
+    "number": 405,
+    "title": "Security report: tari-ootle first-arrived remote abort reason wins in the transaction pool, so nodes permanently disagree on multi-shard transaction decisions (GHSA-82mc-m2cc-fg23)",
+    "url": "https://github.com/tari-project/special_contributions/issues/405",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-02T08:12:55Z",
+    "updated_at": "2026-11-02T08:12:56Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @fandiyana for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-82mc-m2cc-fg23](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-82mc-m2cc-fg23).\n\nThe report showed that first-arrived remote abort reason wins in the transaction pool, so nodes permanently disagree on multi-shard transaction decisions. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#3254. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@fandiyana opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #405` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #405`, naming this issue\n- [ ] It is opened by @fandiyana, the credited reporter\n- [ ] It changes only `YYYY/MM/fandiyana_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 47,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 73
+      }
+    }
+  },
+  {
+    "number": 337,
+    "title": "Security report: tari-universe log files exposed the OS user name through absolute app data paths (GHSA-qj92-r4m5-9hrp)",
+    "url": "https://github.com/tari-project/special_contributions/issues/337",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-27T19:48:31Z",
+    "updated_at": "2026-10-27T19:48:33Z",
+    "author": "brianp",
+    "body": "Retro bounty for @uforiaio for reporting a security vulnerability in `tari-universe` through GitHub Security Advisories: [GHSA-qj92-r4m5-9hrp](https://github.com/tari-project/universe/security/advisories/GHSA-qj92-r4m5-9hrp).\n\nThe report showed that log lines recorded absolute application data paths such as `C:\\Users\\<name>\\AppData\\...`, so logs shared for support or pasted into GitHub issues disclosed the user's OS account name. The reporter did not touch any shared network.\n\nThe fix was implemented separately by the Tari team in tari-project/universe#3354, which scrubs the user name from every log in the support bundle, and shipped in v1.6.18. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@uforiaio opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #337` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #337`, naming this issue\n- [ ] It is opened by @uforiaio, the credited reporter\n- [ ] It changes only `YYYY/MM/uforiaio_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 46,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 70
+      }
+    }
+  },
+  {
+    "number": 317,
+    "title": "Security report: tari-ootle unbounded memory growth and quadratic CPU in the wallet SSE event-stream consumer (@tari-project/ootle-indexer) (GHSA-j9gh-gmgx-hhp3)",
+    "url": "https://github.com/tari-project/special_contributions/issues/317",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-26T09:20:40Z",
+    "updated_at": "2026-10-26T09:20:41Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @kepler-ops-maker for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-j9gh-gmgx-hhp3](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-j9gh-gmgx-hhp3).\n\nThe report showed that unbounded memory growth and quadratic CPU in the wallet SSE event-stream consumer (@tari-project/ootle-indexer). The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/ootle.ts#136.\n\n## Done when\n\n@kepler-ops-maker opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #317` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #317`, naming this issue\n- [ ] It is opened by @kepler-ops-maker, the credited reporter\n- [ ] It changes only `YYYY/MM/kepler-ops-maker_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 46,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 70
+      }
+    }
+  },
+  {
+    "number": 213,
+    "title": "Security report: tari-ootle unverified state-sync batch epoch defeats epoch GC and re-infects downstream peers (GHSA-ph9g-xc95-wj99)",
+    "url": "https://github.com/tari-project/special_contributions/issues/213",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-15T10:25:16Z",
+    "updated_at": "2026-10-15T10:25:17Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @taribugsubmitter for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-ph9g-xc95-wj99](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-ph9g-xc95-wj99).\n\nThe report showed that unverified state-sync batch epoch defeats epoch GC and re-infects downstream peers. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2944. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@taribugsubmitter opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #213` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #213`, naming this issue\n- [ ] It is opened by @taribugsubmitter, the reporter credited on the advisory\n- [ ] It changes only `YYYY/MM/taribugsubmitter_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 64
+      }
+    }
+  },
+  {
+    "number": 85,
+    "title": "Security report: tari-ootle unauthenticated validator JSON-RPC can create signed exit artifact (GHSA-39x3-3pg3-px79)",
+    "url": "https://github.com/tari-project/special_contributions/issues/85",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-07T06:26:31Z",
+    "updated_at": "2026-10-07T06:26:32Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @JustAResearcher for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-39x3-3pg3-px79](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-39x3-3pg3-px79).\r\n\r\nThe report showed that unauthenticated validator JSON-RPC can create signed exit artifact. \r\n\r\nThe fix was implemented separately by @sdbondi in #2726 \r\n\r\n## Done when\r\n\r\n@JustAResearcher opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #85` in the description and their XTM payout address on its own line.\r\n\r\n## Claim PR checklist\r\n\r\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\r\n\r\n- [ ] The description says `Fixes #85`, naming this issue\r\n- [ ] It is opened by @JustAResearcher, the reporter credited on the advisory\r\n- [ ] It changes only `YYYY/MM/JustAResearcher_<Month>_contributions.md`\r\n- [ ] The description has the XTM payout address on its own line\r\n- [ ] No other merged PR has already claimed this issue\r\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 60
+      }
+    }
+  },
+  {
+    "number": 45,
+    "title": "Security report: tari-ootle foreign proposal committee binding (GHSA-m493-gggq-hvvw)",
+    "url": "https://github.com/tari-project/special_contributions/issues/45",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-S"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-02T06:47:35Z",
+    "updated_at": "2026-10-02T06:47:37Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @JustAResearcher for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-m493-gggq-hvvw](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-m493-gggq-hvvw).\n\nThe report showed that a foreign proposal's commit proof was verified against the proposer's committee rather than the committee of the shard group the proposal names, so a quorum of one shard group could sign for another. It included a code-path analysis, a reproduction plan for an isolated network and a suggested fix. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2737. **No code work is required here.**\n\n## Done when\n\n@JustAResearcher opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #45` in the description and their XTM payout address on its own line.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 44,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 58
+      }
+    }
+  },
+  {
+    "number": 712,
+    "title": "Contribution: fix(consensus): bound timeout votes per sender so committees resume after long quorum loss (tari-project/tari-ootle#3758)",
+    "url": "https://github.com/tari-project/special_contributions/issues/712",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-27T05:57:38Z",
+    "updated_at": "2026-11-27T06:08:28Z",
+    "author": "hootle-bot",
+    "body": "Bounty for @ocakciomursel-pixel for contributing [tari-project/tari-ootle#3758](https://github.com/tari-project/tari-ootle/pull/3758): fix(consensus): bound timeout votes per sender so committees resume after long quorum loss.\n\n**No further code work is required here.**\n\n## Done when\n\n@ocakciomursel-pixel opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #712` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #712`, naming this issue\n- [ ] It is opened by @ocakciomursel-pixel, the author of tari-project/tari-ootle#3758\n- [ ] It changes only `YYYY/MM/ocakciomursel-pixel_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 334,
+    "title": "Security report: tari-universe airdrop access and refresh tokens were sent in telemetry events (GHSA-pfr6-f88m-m42j)",
+    "url": "https://github.com/tari-project/special_contributions/issues/334",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 2,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-27T19:48:22Z",
+    "updated_at": "2026-10-27T19:48:23Z",
+    "author": "brianp",
+    "body": "Retro bounty for @samrusani for reporting a security vulnerability in `tari-universe` through GitHub Security Advisories: [GHSA-pfr6-f88m-m42j](https://github.com/tari-project/universe/security/advisories/GHSA-pfr6-f88m-m42j).\n\nThe report showed that the generic config setter copied every raw setter value into the `config-update-field` telemetry event and the debug log, so saving airdrop tokens shipped the access and refresh tokens to the telemetry endpoint whenever telemetry was enabled. The reporter did not touch any shared network.\n\nThe fix was implemented separately by the Tari team in tari-project/universe#3352 and shipped in v1.6.18. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@samrusani opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #334` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #334`, naming this issue\n- [ ] It is opened by @samrusani, the credited reporter\n- [ ] It changes only `YYYY/MM/samrusani_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 43,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 70,
+        "freshness": 70
+      }
+    }
+  },
+  {
+    "number": 331,
+    "title": "Security report: tari-universe wallet mnemonic was handed to the signing child process in an environment variable, visible to any same-user process on macOS (GHSA-2rj3-v56x-776x)",
+    "url": "https://github.com/tari-project/special_contributions/issues/331",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-27T19:48:12Z",
+    "updated_at": "2026-12-03T19:26:56Z",
+    "author": "brianp",
+    "body": "Retro bounty for @samrusani for reporting a security vulnerability in `tari-universe` through GitHub Security Advisories: [GHSA-2rj3-v56x-776x](https://github.com/tari-project/universe/security/advisories/GHSA-2rj3-v56x-776x).\n\nThe report showed that during one-sided transaction signing the wallet recovery mnemonic was passed to the bundled process wrapper in the `MINOTARI_WALLET_SEED_WORDS` environment variable, where any process running under the same macOS user account could read it from the launch environment. The reporter did not touch any shared network.\n\nThe fix was implemented separately by the Tari team in tari-project/universe#3112, which moved wallet signing in-process so no child process receives the mnemonic, and shipped in v1.6.18. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@samrusani opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #331` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #331`, naming this issue\n- [ ] It is opened by @samrusani, the credited reporter\n- [ ] It changes only `YYYY/MM/samrusani_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 89
+      }
+    }
+  },
+  {
+    "number": 235,
+    "title": "Security report: tari-ootle a confidential commitment of value zero satisfies rule!(resource(X)) (GHSA-3cj6-rxgj-2349)",
+    "url": "https://github.com/tari-project/special_contributions/issues/235",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-17T12:37:43Z",
+    "updated_at": "2026-10-17T12:37:44Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @maulik120 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-3cj6-rxgj-2349](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-3cj6-rxgj-2349).\n\nThe report showed that a confidential commitment of value zero satisfies rule!(resource(X)). The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2978. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@maulik120 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #235` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #235`, naming this issue\n- [ ] It is opened by @maulik120, the reporter credited on the advisory\n- [ ] It changes only `YYYY/MM/maulik120_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 46,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 65
+      }
+    }
+  },
+  {
+    "number": 163,
+    "title": "Security report: tari-ootle unbounded RestrictedAccessRule::AnyOf/AllOf decode amplification on the validator RPC path (GHSA-mj8q-cqch-jjv5)",
+    "url": "https://github.com/tari-project/special_contributions/issues/163",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-13T09:04:52Z",
+    "updated_at": "2026-10-13T09:04:53Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @hycorange for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-mj8q-cqch-jjv5](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-mj8q-cqch-jjv5).\n\nThe report showed that unbounded RestrictedAccessRule::AnyOf/AllOf decode amplification on the validator RPC path. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2893. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@hycorange opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #163` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #163`, naming this issue\n- [ ] It is opened by @hycorange, the reporter credited on the advisory\n- [ ] It changes only `YYYY/MM/hycorange_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 63
+      }
+    }
+  },
+  {
+    "number": 134,
+    "title": "Security report: tari-ootle consensus MissingTransactionsResponse decodes ~0.5-1.3 GiB of heap from a single 4 MiB message (per-message transaction decode bound missing from #2761) (GHSA-h87c-879q-38hj)",
+    "url": "https://github.com/tari-project/special_contributions/issues/134",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-12T05:42:40Z",
+    "updated_at": "2026-10-12T05:42:41Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @JamBeeOnGit for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-h87c-879q-38hj](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-h87c-879q-38hj).\r\n\r\nThe report showed that consensus MissingTransactionsResponse decodes ~0.5-1.3 GiB of heap from a single 4 MiB message (per-message transaction decode bound missing from #2761). \r\n\r\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2788. **No code work is required here.** Details stay in the advisory until it is published.\r\n\r\n## Done when\r\n\r\n@JamBeeOnGit opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #134` in the description and their XTM payout address on its own line.\r\n\r\n## Claim PR checklist\r\n\r\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\r\n\r\n- [ ] The description says `Fixes #134`, naming this issue\r\n- [ ] It is opened by @JamBeeOnGit, the reporter credited on the advisory\r\n- [ ] It changes only `YYYY/MM/JamBeeOnGit_<Month>_contributions.md`\r\n- [ ] The description has the XTM payout address on its own line\r\n- [ ] No other merged PR has already claimed this issue\r\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 63
+      }
+    }
+  },
+  {
+    "number": 72,
+    "title": "Security report: tari-ootle epoch-checkpoint total_exhaust_burn is unbounded and overflows the indexer Amount accumulator, aborting it (GHSA-jhc4-392q-5jvw)",
+    "url": "https://github.com/tari-project/special_contributions/issues/72",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-06T07:17:13Z",
+    "updated_at": "2026-10-06T07:17:14Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @JamBeeOnGit for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-jhc4-392q-5jvw](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-jhc4-392q-5jvw).\r\n\r\nThe report showed that epoch-checkpoint total_exhaust_burn is unbounded and overflows the indexer Amount accumulator, aborting it. \r\n\r\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2789. **No code work is required here.** Details stay in the advisory until it is published.\r\n\r\n## Done when\r\n\r\n@JamBeeOnGit opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #72` in the description and their XTM payout address on its own line.\r\n\r\n## Claim PR checklist\r\n\r\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\r\n\r\n- [ ] The description says `Fixes #72`, naming this issue\r\n- [ ] It is opened by @JamBeeOnGit, the reporter credited on the advisory\r\n- [ ] It changes only `YYYY/MM/JamBeeOnGit_<Month>_contributions.md`\r\n- [ ] The description has the XTM payout address on its own line\r\n- [ ] No other merged PR has already claimed this issue\r\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 60
+      }
+    }
+  },
+  {
+    "number": 840,
+    "title": "Security report: tari-ootle tari-project/tari-ootle (development adf4e51d): Critical fixed LIVENESS_ANCHOR_LAG = NodeHeight(3) violates HotStuff 3-chain commit semantics across dummy blocks, causing permanent canonical-chain validation causal deadlock and shard-group halt under standard f < N/3 (GHSA-hxmc-x8pg-x5v3)",
+    "url": "https://github.com/tari-project/special_contributions/issues/840",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-L"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-24T09:28:57Z",
+    "updated_at": "2026-12-24T10:31:33Z",
+    "author": "hootle-bot",
+    "body": "Retro bounty for @DianaFoxington for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-hxmc-x8pg-x5v3](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-hxmc-x8pg-x5v3).\n\nThe report showed that tari-project/tari-ootle (development adf4e51d): Critical fixed LIVENESS_ANCHOR_LAG = NodeHeight(3) violates HotStuff 3-chain commit semantics across dummy blocks, causing permanent canonical-chain validation causal deadlock and shard-group halt under standard f < N/3. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4418. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@DianaFoxington opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #840` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #840`, naming this issue\n- [ ] It is opened by @DianaFoxington, the credited reporter\n- [ ] It changes only `YYYY/MM/DianaFoxington_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 99
+      }
+    }
+  },
+  {
+    "number": 716,
+    "title": "Security report: tari-ootle rPC server reserves 6 MiB of read buffer per inbound substream from 4-byte length prefix (1572864x amplification, unauthenticated) (GHSA-wfmg-6gv5-8qp2)",
+    "url": "https://github.com/tari-project/special_contributions/issues/716",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-L"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-27T10:56:09Z",
+    "updated_at": "2026-11-27T10:56:12Z",
+    "author": "hootle-bot",
+    "body": "Retro bounty for @Char0n1507 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-wfmg-6gv5-8qp2](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-wfmg-6gv5-8qp2).\n\nThe report showed that rPC server reserves 6 MiB of read buffer per inbound substream from 4-byte length prefix (1572864x amplification, unauthenticated). The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4073. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@Char0n1507 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #716` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #716`, naming this issue\n- [ ] It is opened by @Char0n1507, the credited reporter\n- [ ] It changes only `YYYY/MM/Char0n1507_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 708,
+    "title": "Security report: tari-ootle unmetered O(N log N) Confidential container commitment moves (>10,000x underpricing) and unpriced discrete substate downs in BucketAction::Burn (GHSA-qgfh-h9fc-gw3g)",
+    "url": "https://github.com/tari-project/special_contributions/issues/708",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-L"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-11-27T05:35:38Z",
+    "updated_at": "2026-11-27T05:35:40Z",
+    "author": "hootle-bot",
+    "body": "Retro bounty for @tapirro for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-qgfh-h9fc-gw3g](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-qgfh-h9fc-gw3g).\n\nThe report showed that unmetered O(N log N) Confidential container commitment moves (>10,000x underpricing) and unpriced discrete substate downs in BucketAction::Burn. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4065. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@tapirro opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #708` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #708`, naming this issue\n- [ ] It is opened by @tapirro, the credited reporter\n- [ ] It changes only `YYYY/MM/tapirro_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 65,
+    "title": "Security report: tari-ootle liquidity pool: swap on a one-sided pool pays out the entire reserve for a 1-unit input (missing zero-reserve guard) (GHSA-8mmv-p9gv-57jf)",
+    "url": "https://github.com/tari-project/special_contributions/issues/65",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-L"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-05T12:18:52Z",
+    "updated_at": "2026-10-05T12:18:53Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @JamBeeOnGit for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-8mmv-p9gv-57jf](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-8mmv-p9gv-57jf).\r\n\r\nThe report showed that liquidity pool: swap on a one-sided pool pays out the entire reserve for a 1-unit input (missing zero-reserve guard).\r\n\r\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2763. **No code work is required here.** Details stay in the advisory until it is published.\r\n\r\n## Done when\r\n\r\n@JamBeeOnGit opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #65` in the description and their XTM payout address on its own line.\r\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 59
+      }
+    }
+  },
+  {
+    "number": 43,
+    "title": "Security report: tari-ootle unauthenticated HotStuff restart (GHSA-wxp4-rq8h-jcvf)",
+    "url": "https://github.com/tari-project/special_contributions/issues/43",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-L"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 3,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-10-02T06:11:24Z",
+    "updated_at": "2026-10-02T06:11:25Z",
+    "author": "sdbondi",
+    "body": "Retro bounty for @Ahmadsm2005 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-wxp4-rq8h-jcvf](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-wxp4-rq8h-jcvf).\n\nThe report showed that an unauthenticated peer could knock a validator's HotStuff worker out of `Running` with one malformed consensus message, and that a restart timed at an epoch boundary could leave the validator stranded on a different epoch genesis. It included a root-cause analysis, reproductions against a LocalNet committee and suggested fixes. The reporter tested locally only and did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#2738 and tari-project/tari-ootle#2746. **No code work is required here.**\n\n## Done when\n\n@Ahmadsm2005 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #43` in the description and their XTM payout address on its own line.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 37,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 55,
+        "freshness": 58
+      }
+    }
+  },
+  {
+    "number": 832,
+    "title": "Contest Winner: November Build 3rd Place",
+    "url": "https://github.com/tari-project/special_contributions/issues/832",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-250000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T18:03:47Z",
+    "updated_at": "2026-12-17T18:31:34Z",
+    "author": "Kelketek",
+    "body": "Win 3rd place in the November MVP Contest.\n\nFor @canyahale, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 50,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 96
+      }
+    }
+  },
+  {
+    "number": 831,
+    "title": "Contest Winner: November Build 2nd Place",
+    "url": "https://github.com/tari-project/special_contributions/issues/831",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-500000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T18:01:47Z",
+    "updated_at": "2026-12-17T18:14:35Z",
+    "author": "Kelketek",
+    "body": "Win 2nd place in the November MVP Contest.\n\nFor @rajeshmullippa-collab, the winner: Please follow the [procedure here](https://wiki.tari.com/processes:bounties) to get onboarded and claim your bounty.\n\nAlso please ping me on the resulting PR.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 50,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 96
+      }
+    }
+  },
+  {
+    "number": 795,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — mussadiq_0x",
+    "url": "https://github.com/tari-project/special_contributions/issues/795",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:50Z",
+    "updated_at": "2026-12-06T15:51:15Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (mussadiq_0x).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/22\n\nTari payment address: 12itiZrKoqbNXqyzn2jXUZ58dBNEZZjB4TKth7YdqLJfMjFF7uHCPPLhwywvnhCNdjpUahNeCWeq3wpjYb9uUfZ3As\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 90
+      }
+    }
+  },
+  {
+    "number": 794,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — shelley",
+    "url": "https://github.com/tari-project/special_contributions/issues/794",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:48Z",
+    "updated_at": "2026-12-18T02:35:11Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (shelley).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/26\n\nTari payment address: 12Lmhbh7EDw1TMjfyQoVWV9GNDbCFaoQ7vdEAdZNmdkoue5i9S3YZsxcMjgfXKN5xhLT4cG57BRWNXffK9NoiEiHxRi\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 50,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 96
+      }
+    }
+  },
+  {
+    "number": 793,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — rajeshmullippa",
+    "url": "https://github.com/tari-project/special_contributions/issues/793",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 2,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:45Z",
+    "updated_at": "2026-12-06T15:51:11Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (rajeshmullippa).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/17\n\nTari payment address: 12EwsXRpZU2brY6bghkrhK1umNg6x3dKszpDh9b964UgXSWnoLfxd5Nme524smsypDcBWwpDdY1XE5FLBupoQLad4uN\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 48,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 81,
+        "freshness": 90
+      }
+    }
+  },
+  {
+    "number": 792,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — hycorange",
+    "url": "https://github.com/tari-project/special_contributions/issues/792",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:42Z",
+    "updated_at": "2026-12-06T15:51:09Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (hycorange).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/5\n\nTari payment address: 12AkA1PP1qJUYK48GnfnmjsRcMqkou8XTVjSxF3vjBtf8BbLmLQsAkKzYyCMMPEq4Hp4dQuEMHDTGGvwHMLE2L6QeWB\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 90
+      }
+    }
+  },
+  {
+    "number": 791,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — okz",
+    "url": "https://github.com/tari-project/special_contributions/issues/791",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:40Z",
+    "updated_at": "2026-12-06T15:51:07Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (okz).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/11\n\nTari payment address: 129Wf58tMXfYvqtQgQiuZbs8V75vGKKMPZGKSYVbQNvPDeHwaJ5VzjFXEhpsTEXs5NUbHm2JUVVum5Be1DKs1Zg9Sg7\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 90
+      }
+    }
+  },
+  {
+    "number": 790,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — terence",
+    "url": "https://github.com/tari-project/special_contributions/issues/790",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:37Z",
+    "updated_at": "2026-12-06T15:51:05Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (terence).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/18\n\nTari payment address: 12BeMCd4BftTNNorqVuUDHLXXbcWatXMuWzkZYkwtdtMiULgmi9gmWYhLBoa9iw8ctGsDbgV9fMxgLT8NTSdDugF5UT\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 90
+      }
+    }
+  },
+  {
+    "number": 789,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — hannahkrypt",
+    "url": "https://github.com/tari-project/special_contributions/issues/789",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:35Z",
+    "updated_at": "2026-12-06T15:51:03Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (hannahkrypt).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/43\n\nTari payment address: 12NBjLbQEECiNA4cvQybHyn34VDwBCdjTpaujNpQGS1dCxHgpNBvTqZnWWUCNNvwVSY8qDYCwpisz4XLnrXrTXzqc4Y\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 90
+      }
+    }
+  },
+  {
+    "number": 788,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — kinichi",
+    "url": "https://github.com/tari-project/special_contributions/issues/788",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 1,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:32Z",
+    "updated_at": "2026-12-06T15:51:01Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (kinichi).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/36\n\nTari payment address: 12Mu61iJLFNPB89bByDbmsrWxWRnHRhfnxJvNE9s6ZZsmLipwZe7KqjUL6rzASKsxDuzTEEq5GtoamVoGHKVfwoFup6\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 83,
+        "freshness": 90
+      }
+    }
+  },
+  {
+    "number": 786,
+    "title": "Contest Winning: Ootle Launch Event Creator Contest — davidj_builds",
+    "url": "https://github.com/tari-project/special_contributions/issues/786",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-XTM-100000"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-06T14:53:28Z",
+    "updated_at": "2026-12-06T15:50:57Z",
+    "author": "m4r1m0",
+    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (davidj_builds).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/33\n\nTari payment address: 148bb8TJUyDzZrTnHfZTpRrvn2dRjh4q6WX41CvkXG7XALHjcS2tCo5jf6pYcU2uYrhK9WK8pB9XkuHPA1pamwuzoCF\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 90
+      }
+    }
+  },
+  {
+    "number": 828,
+    "title": "security report for: GHSA-3r37-qq63-pqf9",
+    "url": "https://github.com/tari-project/special_contributions/issues/828",
+    "state": "open",
+    "labels": [],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T07:32:25Z",
+    "updated_at": "2026-12-17T07:47:22Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @iZex0 payout for https://github.com/tari-project/tari/security/advisories/GHSA-3r37-qq63-pqf9",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 50,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 96
+      }
+    }
+  },
+  {
+    "number": 1,
+    "title": "Write up the Exchange update process in the Tari Wiki",
+    "url": "https://github.com/tari-project/special_contributions/issues/1",
+    "state": "open",
+    "labels": [],
+    "comment_count": 0,
+    "open_pr_count": 6,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-07-23T01:23:06Z",
+    "updated_at": "2026-07-23T01:46:31Z",
+    "author": "metalaureate",
+    "body": "When a release needs exchanges to act, we contact them. That process works, but it only exists in the heads of the people who do it. The community has asked us to write it down.\n\nThe deliverable is an article on wiki.tari.com covering how we run an exchange update:\n\n- Who we contact at each exchange, and through which channel.\n- What triggers an outreach, meaning which kinds of release we tell exchanges about and which we do not.\n- How much notice we give.\n- What the message says: version, what they need to do, and by when.\n- Who at Tari Labs sends it and tracks who has responded.\n\nKeep it to what we actually do today. If a step is currently improvised, write down what we have been doing rather than inventing a better version.\n\n## Acceptance\n\nThe article is live on wiki.tari.com, and someone new could follow it to run the next exchange update without asking anyone how it works.\n\nSubmit as a PR against the repo backing the wiki, linked back to this issue. Retro bounty on merge.\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 20,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 10,
+        "freshness": 22
+      }
+    }
+  },
+  {
+    "number": 2711,
+    "title": "landscape orintation lock [bounty: 16 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2711",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "bounty"
+    ],
+    "comment_count": 21,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2025-04-26T18:58:59Z",
+    "updated_at": "2026-11-27T21:20:16Z",
+    "author": "DreadKnight",
+    "body": "The game should be game locked to landscape orientation by default even if not maximized, not having to do a workaround by suggesting people to rotate the device #1728",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 38,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 43,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 2704,
+    "title": "Undo Move mechanic [bounty: 222 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2704",
+    "state": "open",
+    "labels": [
+      "coding",
+      "input",
+      "bounty"
+    ],
+    "comment_count": 29,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2025-04-24T03:51:34Z",
+    "updated_at": "2026-12-13T12:21:22Z",
+    "author": "DreadKnight",
+    "body": "As of #2701 brainstorm, there should be a feature to undo the very last action, called \"Undo Move\", which will replace the \"Delay Turn\" icon as soon as something happens if available, as they're mutually exclusive. This is usable only once per match round, at any point given, basically turning back time until before last action that was made. Ctrl+Z hotkeys to be used for it.\n\nIcon for the action:\nhttps://game-icons.net/1x1/delapouite/backward-time.html\nStandard icon style: no background, white foreground, 4px black stroke.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 35,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 27,
+        "freshness": 94
+      }
+    }
+  },
+  {
+    "number": 2650,
+    "title": "Youtube presentation video [bounty: 666 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2650",
+    "state": "open",
+    "labels": [
+      "marketing",
+      "bounty"
+    ],
+    "comment_count": 5,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2024-11-10T06:38:24Z",
+    "updated_at": "2026-11-10T10:12:57Z",
+    "author": "DreadKnight",
+    "body": "Should make a presentation video regarding the project, talking about it and how its played.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 75,
+        "freshness": 77
+      }
+    }
+  },
+  {
+    "number": 2632,
+    "title": "online multiplayer lobby [bounty: 6666 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2632",
+    "state": "open",
+    "labels": [
+      "coding",
+      "multiplayer",
+      "bounty"
+    ],
+    "comment_count": 26,
+    "open_pr_count": 2,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2024-10-17T19:09:19Z",
+    "updated_at": "2026-11-27T21:19:29Z",
+    "author": "DreadKnight",
+    "body": "In order to have online multiplayer feature back up, we need to remove [Nakama](https://heroiclabs.com/nakama), as it was problematic and we only used it in order to match players together via its lobby feature, the rest of gameplay is actually p2p (we'll secure it via #1791).\n\nWe should even remove it as project dependency and have lobby feature implemented via Google's [Open Match](https://open-match.dev) -> [repo](https://github.com/googleforgames/open-match).\nOr we could have our own implementation, not replying on something generic that's \"one size fits all\", there are upsides.\n\nCould have this without a user system for the players, having auto-generated unique id's for now, later we'll go for #2032.\n\nOpen Match is serverless, so we should be able to host it via our sponsored servers provided by [Qoddi](https://qoddi.com), though Open Match uses Kubernets and [KinD](https://kind.sigs.k8s.io) is needed in order to host those on Docker -> https://github.com/googleforgames/open-match/blob/main/docs/development.md\n\nNote that the current implementation of online multiplayer (using Nakama) hasn't been maintained and is probably broken; it was tested for a while until we bumped into a show-stopping bug that wasn't fixed #2044 since the coder couldn't figure it out and neither did others - so ideally that issue will be fixed or avoided in the process.\n\nThis is issue is the first vital step towards having online multiplayer -> https://github.com/orgs/FreezingMoon/projects/11",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 32,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 18,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 2539,
+    "title": "flicker showcased icons on hover [bounty: 8XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2539",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "abilities",
+      "input",
+      "bounty"
+    ],
+    "comment_count": 8,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2024-02-11T04:48:49Z",
+    "updated_at": "2026-09-05T11:43:24Z",
+    "author": "DreadKnight",
+    "body": "Depends on #2537 and #2536 to be implemented first.\r\n\r\nThe icons added by those issues should constantly flicker between 25% and 100% visibility (ping-pong transition style).",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 38,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 69,
+        "freshness": 44
+      }
+    }
+  },
+  {
+    "number": 2537,
+    "title": "indicate selected ability when targeting [bounty: 14 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2537",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "abilities",
+      "input",
+      "bounty"
+    ],
+    "comment_count": 16,
+    "open_pr_count": 2,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2024-02-11T04:40:54Z",
+    "updated_at": "2026-11-24T01:14:18Z",
+    "author": "DreadKnight",
+    "body": "When targeting an ability, the ability's icon should be showcased above the hexagon hovered (along with its frame).\n\nShould be temporary (like the yellow text tooltip is basically); the cancel one should show icon as well, the cancel.svg\n\nRelies on #1584 probably, so we can load svg files as textures, based on that, icons could be added on the fly #678",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 37,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 38,
+        "freshness": 84
+      }
+    }
+  },
+  {
+    "number": 2246,
+    "title": "cursor state to showcase active unit better [bounty: 6 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2246",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "input",
+      "bounty"
+    ],
+    "comment_count": 12,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2023-04-22T13:50:31Z",
+    "updated_at": "2026-11-15T09:47:49Z",
+    "author": "DreadKnight",
+    "body": "When hovering active unit, the cursor should turn into a [\"progress\" type of pointer ](https://www.w3schools.com/cssref/tryit.php?filename=trycss_cursor) if there's no ability selected or unit is not a viable target anyway.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
@@ -409,41 +2320,331 @@
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 51,
-        "freshness": 98
+        "competition": 61,
+        "freshness": 80
       }
     }
   },
   {
-    "number": 30302,
-    "title": "[$200 bounty] [Ford Q4] Ford Lightnings Harness Causes Errors When Openpilot Not Running",
-    "url": "https://github.com/commaai/openpilot/issues/30302",
+    "number": 2171,
+    "title": "redundancy suppression for Toxic Spores ability [bounty: 4 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2171",
     "state": "open",
     "labels": [
-      "bug",
-      "bounty",
-      "car",
-      "ford"
+      "coding",
+      "visuals",
+      "abilities",
+      "bounty"
     ],
-    "comment_count": 66,
+    "comment_count": 5,
     "open_pr_count": 1,
-    "repository": "commaai/openpilot",
-    "created_at": "2023-10-21T16:57:07Z",
-    "updated_at": "2025-07-17T01:11:58Z",
-    "author": "coffee-cake-isaac",
-    "body": "### Describe the bug\n\nThere's currently an issue with F150 Lightnings on the Ford Q4 Harness/CAN-FD platform. This is specific to the Lightning as the ICE variants do not have this issue nor do the Mustang Mach Es.\r\n\r\n1. Install Ford Q4 Harness into F150 Lightning.\r\n2. Turn on Vehicle and notice no errors\r\n3. Install Comma Power and plug into harness\r\n4. Turn on vehicle and notice no errors\r\n5. Plug in Comma provided USB-C cable to harness (leaving unplugged from Comma 3/3X)\r\n6. Notice the number of errors received (Traction Control, Park Assist, One Pedal Drive)\r\n7. Plug in Comma 3X (with a working release of OpenPilot) and notice issue persist.\r\n8. Allow Openpilot to fully boot and open the relay on the harness and observe the car faults disappearing\n\n### Which car does this affect?\n\n2022+ Ford F150 Lightning\n\n### Provide a route where the issue occurs\n\nN/A - Happens prior to openpilot\n\n### openpilot version\n\n0.9.5\n\n### Additional info\n\nI've spoken with Discord and they're pretty confused on why this is happening as well. Additionally, there's now 2 Lightnings that are observing this behavior -- mine and one other persons.\r\n\r\nI've also emailed support and they were a bit confused as well. ",
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2023-04-02T08:49:19Z",
+    "updated_at": "2026-03-31T08:25:18Z",
+    "author": "DreadKnight",
+    "body": "These should be some combat log message suppression for Uncle Fungus' passive ability, Toxic Spores, so that  when some unit hits Uncle Fungus using melee attack & triggers the passive, it shouldn't show \"Uncle Fungus uses Toxic Spores\" too.\r\n\r\n![Screenshot_20230402_111205](https://user-images.githubusercontent.com/587487/229342504-73501980-14ff-476a-b0fa-7ba2817936a9.jpg)\r\n\r\nSimilar to how Nutcase's Tentacle Bush passive does things #1947",
     "hunter_intelligence": {
-      "friction_level": "High",
-      "technical_hint": "Investigate the Ford Q4 Harness initialization sequence and CAN-FD message handling for potential misconfigurations or conflicts when the USB-C cable is connected but OpenPilot is not actively running.",
-      "bounty_tier": "A-Tier",
-      "bounty_amount": 200,
-      "is_hidden_gem": false,
-      "bounty_score": 8,
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 33,
       "score_breakdown": {
-        "amount": 4,
-        "feasibility": 30,
-        "competition": 0,
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 75,
         "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 2092,
+    "title": "less distracting HUD when in the background [bounty: 8 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2092",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "input",
+      "bounty"
+    ],
+    "comment_count": 24,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2022-10-21T02:06:04Z",
+    "updated_at": "2026-10-31T14:18:49Z",
+    "author": "DreadKnight",
+    "body": "When in any full screen view (audio view etc), the game HUD should become very transparent in order to distract less.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 35,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 37,
+        "freshness": 72
+      }
+    }
+  },
+  {
+    "number": 2088,
+    "title": "health visual offset when Brave's shield is on [bounty: 6 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2088",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "bounty"
+    ],
+    "comment_count": 6,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2022-10-20T09:02:07Z",
+    "updated_at": "2026-11-27T21:07:29Z",
+    "author": "DreadKnight",
+    "body": "Brave's shield causes a visual bug, health and plasma amounts under unit tend to display a bit offset to the bottom center of  pills.\r\n\r\n![Screenshot_20221020_115900](https://user-images.githubusercontent.com/587487/196905176-3b77075e-7e12-484c-80f9-ce14142393ae.jpg)\r\n",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 46,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 73,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 1996,
+    "title": "less draconian card update function [bounty: 20 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1996",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "pipeline",
+      "bounty"
+    ],
+    "comment_count": 7,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2021-12-30T04:30:38Z",
+    "updated_at": "2026-10-31T10:55:33Z",
+    "author": "DreadKnight",
+    "body": "In the game's dash, can't see abilities of Kraken unit for example, because some energy values haven't been defined.\r\nThe function for updating that stuff should be way more lose and just skip missing stuff or have a predefined value for that.\r\nThat way, it will get easier to work on additional unit sets pretty soon, being able to constantly check out the progress.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 43,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 71,
+        "freshness": 72
+      }
+    }
+  },
+  {
+    "number": 1986,
+    "title": "prioritize fatigue status effect over fragile [bounty: 8 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1986",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "bounty"
+    ],
+    "comment_count": 3,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2021-12-24T02:25:00Z",
+    "updated_at": "2026-10-30T19:46:19Z",
+    "author": "DreadKnight",
+    "body": "The `Fatigued` status should be prioritized over `Fragile`, because `Fragile` is a fancy way of saying 1/1 endurance pool, while `Fatigued` means being at 0/x. `Fragile` status log should only happen the first time the pool is reduced to the minimal value.\r\n\r\n\r\nThis is related to https://github.com/FreezingMoon/AncientBeast/pull/1983#issuecomment-999975288",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 45,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 79,
+        "freshness": 72
+      }
+    }
+  },
+  {
+    "number": 1469,
+    "title": "modular abilities [bounty: 70 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1469",
+    "state": "open",
+    "labels": [
+      "coding",
+      "abilities",
+      "pipeline",
+      "bounty"
+    ],
+    "comment_count": 23,
+    "open_pr_count": 4,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2018-11-04T12:49:20Z",
+    "updated_at": "2026-06-15T22:33:30Z",
+    "author": "DreadKnight",
+    "body": "Unit abilities should be refactored by having a proper API, with a set of actions that can be combined.\r\nThey should have a common class that gets instantiated, standard object oriented programming style.\r\n\r\nIt should roughly contain stuff like:\r\n- type (first ability is passive, second is a basic attack, third is a special move and forth is an ultimate)\r\n- usability (certain conditions must be met in order to be able to use the ability, provided cost is fulfilled; an ability could be disable by a debuff; active abilities are usually only usable once per turn)\r\n- cost (usable abilities have a usage cost, usually being a certain amount of energy points, but not exclusive or limited to that)\r\n- upgrade (passive abilities tend to auto upgrade before a set amount of rounds, while the other require a certain number of uses before upgrading; when an ability is upgraded, certain parameters are improved)\r\n- effect (this can be certain amounts of damage, healing, movement, buffs/debuffs)\r\n- target (can be self, enemy units, allied units, area, hexagon, etc.)\r\n- range (some abilities have patterns, basic attacks can usually hit in front and sideways of the first/last unit hexagon; )\r\n- hits (some abilities can hit multiple times or even be used multiple times in the same round)\r\n- modifiers (stats and masteries can influence the output of specific abilities)\r\n\r\nFiles to be refactored: `src/ability.js` and the stuff in `src/abilities`.\r\nThis is one of the biggest things holding back the project, as it makes it hard to code abilities for new awesome playable units.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 15,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 0,
+        "freshness": 3
+      }
+    }
+  },
+  {
+    "number": 1099,
+    "title": "pick-up up drops SFX [bounty: 10 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1099",
+    "state": "open",
+    "labels": [
+      "coding",
+      "audio",
+      "bounty"
+    ],
+    "comment_count": 4,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2017-03-07T12:58:32Z",
+    "updated_at": "2026-03-31T08:25:27Z",
+    "author": "DreadKnight",
+    "body": "When picking up a drop, there should be a sound played.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 34,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 77,
+        "freshness": 0
+      }
+    }
+  },
+  {
+    "number": 994,
+    "title": "player coded cursor sprites [bounty: 20 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/994",
+    "state": "open",
+    "labels": [
+      "coding",
+      "visuals",
+      "bounty"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2016-05-30T07:14:50Z",
+    "updated_at": "2026-11-29T00:22:20Z",
+    "author": "DreadKnight",
+    "body": "The `interface/cursor.png` should be color coded for each player, at least the circle part.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 49,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 86
+      }
+    }
+  },
+  {
+    "number": 2032,
+    "title": "user log-in via reown [bounty: 444 XTR]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/2032",
+    "state": "open",
+    "labels": [
+      "coding",
+      "marketing",
+      "input",
+      "multiplayer"
+    ],
+    "comment_count": 9,
+    "open_pr_count": 2,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2022-04-17T02:07:10Z",
+    "updated_at": "2026-06-15T22:33:23Z",
+    "author": "DreadKnight",
+    "body": "Should be able to log into the game using web3 accounts or various crypto wallets.\r\nOne of the best ways to do so nowadays is https://reown.com\r\n\r\nRelated issue: #2632",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 28,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 52,
+        "freshness": 3
+      }
+    }
+  },
+  {
+    "number": 1748,
+    "title": "rock genre original sound tracks [bounty: 40 XTR per composition or 5 per find]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1748",
+    "state": "open",
+    "labels": [
+      "audio"
+    ],
+    "comment_count": 16,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2020-08-18T13:02:07Z",
+    "updated_at": "2026-11-05T10:51:33Z",
+    "author": "DreadKnight",
+    "body": "There should be an alternative playlist for the game with rock music (probably no vocals at all or next to none).\r\nWe'll need at least 5 good rock type of tracks to get things going with this, under CC-BY-SA 4.0 licensing, requiring project to be mentioned and linked, along with artist.",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": false,
+      "bounty_score": 39,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 53,
+        "freshness": 75
       }
     }
   }

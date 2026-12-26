@@ -4,10 +4,8 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
 	"strings"
-	"time"
 )
 
 const projectItemsQuery = `
@@ -30,7 +28,8 @@ query($org: String!, $number: Int!, $cursor: String) {
               updatedAt
               author { login }
               body
-              labels(first: 20) {
+              labels(first: 100) {
+                totalCount
                 nodes { name }
               }
               repository {
@@ -60,7 +59,6 @@ type graphQLResponse struct {
 
 type graphQLError struct {
 	Message string `json:"message"`
-	Type    string `json:"type,omitempty"`
 }
 
 type graphQLData struct {
@@ -108,7 +106,8 @@ type graphQLAuthor struct {
 }
 
 type graphQLLabels struct {
-	Nodes []graphQLLabelNode `json:"nodes"`
+	TotalCount int                `json:"totalCount"`
+	Nodes      []graphQLLabelNode `json:"nodes"`
 }
 
 type graphQLLabelNode struct {
@@ -144,84 +143,35 @@ func (c *Client) DoGraphQLRequest(query string, variables map[string]interface{}
 		return nil, fmt.Errorf("marshaling GraphQL request: %w", err)
 	}
 
-	var retryDelay time.Duration
-	for attempt := 0; attempt < maxRetries; attempt++ {
-		if retryDelay > 0 {
-			fmt.Printf("  Retrying GraphQL in %v (attempt %d/%d)...\n", retryDelay, attempt+1, maxRetries)
-			time.Sleep(retryDelay)
-		}
-		retryDelay = 0
-
+	return c.send(bucketGraphQL, "GraphQL HTTP", func() (*http.Request, error) {
 		req, err := http.NewRequest("POST", c.graphQLURL(), bytes.NewReader(bodyBytes))
 		if err != nil {
 			return nil, err
 		}
-
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Accept", "application/json")
 		req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
 		if c.Token != "" {
 			req.Header.Set("Authorization", "Bearer "+c.Token)
 		}
-
-		httpClient := c.HTTPClient
-		if httpClient == nil {
-			httpClient = http.DefaultClient
-		}
-		resp, err := httpClient.Do(req)
-		if err != nil {
-			return nil, err
-		}
-
-		body, _ := io.ReadAll(resp.Body)
-		resp.Body.Close()
-
-		if resp.StatusCode == http.StatusOK {
-			if isGraphQLRateLimitResponse(resp.Header, body) {
-				if attempt < maxRetries-1 {
-					retryDelay = c.rateLimitRetryDelay(c.graphQLURL(), resp.Header, attempt)
-					if retryDelay < 0 {
-						return nil, newRateLimitError(resp.StatusCode, resp.Header, body)
-					}
-					continue
-				}
-				return nil, newRateLimitError(resp.StatusCode, resp.Header, body)
-			}
-			return body, nil
-		}
-
-		if isRateLimitResponse(resp.StatusCode, resp.Header, body) {
-			if attempt < maxRetries-1 {
-				retryDelay = c.rateLimitRetryDelay(c.graphQLURL(), resp.Header, attempt)
-				if retryDelay < 0 {
-					return nil, newRateLimitError(resp.StatusCode, resp.Header, body)
-				}
-				continue
-			}
-			return nil, newRateLimitError(resp.StatusCode, resp.Header, body)
-		}
-
-		return nil, fmt.Errorf("GraphQL HTTP %d: %s", resp.StatusCode, string(body))
-	}
-
-	return nil, fmt.Errorf("GraphQL max retries exceeded")
+		return req, nil
+	}, graphQLRateLimited)
 }
 
-// isGraphQLRateLimitResponse handles GitHub's 200 response with a RATE_LIMITED
-// GraphQL error. REST-style status checks alone miss this form of throttling.
-func isGraphQLRateLimitResponse(headers http.Header, body []byte) bool {
-	var envelope struct {
-		Errors []graphQLError `json:"errors"`
+// graphQLRateLimited reports whether a 200 GraphQL response carries a
+// RATE_LIMITED error, which GitHub uses for an exhausted primary limit.
+func graphQLRateLimited(body []byte) bool {
+	var resp struct {
+		Errors []struct {
+			Type    string `json:"type"`
+			Message string `json:"message"`
+		} `json:"errors"`
 	}
-	if err := json.Unmarshal(body, &envelope); err != nil || len(envelope.Errors) == 0 {
+	if json.Unmarshal(body, &resp) != nil {
 		return false
 	}
-	for _, graphQLError := range envelope.Errors {
-		typeName := strings.ToLower(graphQLError.Type)
-		message := strings.ToLower(graphQLError.Message)
-		if typeName == "rate_limited" || strings.Contains(typeName, "rate") ||
-			strings.Contains(message, "rate limit") || strings.Contains(message, "secondary rate limit") ||
-			(headers.Get("X-RateLimit-Remaining") == "0" && strings.TrimSpace(message) != "") {
+	for _, e := range resp.Errors {
+		if strings.EqualFold(e.Type, "RATE_LIMITED") || strings.Contains(strings.ToLower(e.Message), "rate limit") {
 			return true
 		}
 	}
@@ -242,8 +192,6 @@ func (c *Client) FetchProjectItems(orgLogin string, projectNumber int) ([]GitHub
 		if cursor != nil {
 			variables["cursor"] = *cursor
 		}
-
-		time.Sleep(requestDelay)
 
 		data, err := c.DoGraphQLRequest(projectItemsQuery, variables)
 		if err != nil {
@@ -279,6 +227,11 @@ func (c *Client) FetchProjectItems(orgLogin string, projectNumber int) ([]GitHub
 			// Skip closed issues
 			if strings.ToLower(node.Content.State) != "open" {
 				continue
+			}
+
+			// Exclusion and bounty-label checks need every label.
+			if n := node.Content.Labels.TotalCount; n > len(node.Content.Labels.Nodes) {
+				return nil, fmt.Errorf("issue %s has %d labels, more than the %d fetched", node.Content.URL, n, len(node.Content.Labels.Nodes))
 			}
 
 			labels := make([]GitHubLabel, len(node.Content.Labels.Nodes))

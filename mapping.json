@@ -27,8 +27,8 @@
     },
     {
       "name": "calcom",
-      "labels": ["💎 Bounty"],
-      "note": "Open-source scheduling infrastructure; the main repository now uses the Algora bounty label."
+      "labels": ["bounty", "💰 Bounty", "💎 Bounty"],
+      "note": "Open-source scheduling infrastructure (formerly cal-com)."
     },
     {
       "name": "twentyhq",
@@ -52,7 +52,7 @@
     },
     {
       "name": "triggerdotdev",
-      "labels": ["💎 Bounty"],
+      "labels": ["bounty", "💎 Bounty"],
       "note": "Open-source background job framework (Trigger.dev)."
     },
     {
@@ -106,14 +106,58 @@
       "note": "Open-source alert management platform."
     },
     {
+      "name": "tailcallhq",
+      "labels": ["💎 Bounty"],
+      "note": "GraphQL gateway. Algora bounties $50-$500."
+    },
+    {
       "name": "tenstorrent",
-      "labels": ["bounty", "bounty_difficulty/hard"],
-      "note": "AI hardware company with high-value C++ and Metal bounties."
+      "labels": ["bounty", "bounty_difficulty/warmup", "bounty_difficulty/easy", "bounty_difficulty/medium", "bounty_difficulty/hard"],
+      "note": "AI hardware company, $500-$10k bounties. Labeled bounty or bounty_difficulty/*; some are announced only in the title. C++/Metal.",
+      "text_searches": [
+        {"in": "title", "phrase": "bounty"}
+      ]
+    },
+    {
+      "name": "archestra-ai",
+      "labels": ["💎 Bounty"],
+      "note": "AI platform, $25-$4k bounties. TypeScript."
+    },
+    {
+      "name": "tscircuit",
+      "labels": ["💎 Bounty"],
+      "note": "Circuit design framework, $1-$170 bounties. TypeScript."
+    },
+    {
+      "name": "activepieces",
+      "labels": ["💎 Bounty"],
+      "note": "Open-source automation platform, $50-$100 bounties. TypeScript."
+    },
+    {
+      "name": "coollabsio",
+      "labels": ["💎 ."],
+      "note": "Coolify (open-source Heroku alternative), $7-$100 Algora bounties. The Algora label is literally '💎 .'. PHP/Laravel."
+    },
+    {
+      "name": "screenpipe",
+      "labels": ["bounty", "💎 Bounty"],
+      "note": "Screenpipe (formerly under mediar-ai), AI screen recording. Algora bounties up to $1k. Rust."
     },
     {
       "name": "tari-project",
-      "labels": ["bounty", "bounty-S", "bounty-M", "bounty-L"],
-      "note": "Privacy-focused Rust blockchain project with recurring open bounties."
+      "labels": ["bounty", "bounty-S", "bounty-M", "bounty-L", "retro-bounty"],
+      "note": "Privacy blockchain project. Sized bounties (bounty-S/M/L) and retro bounties paid on merge. Rust.",
+      "text_searches": [
+        {"in": "body", "phrase": "retro bounty"}
+      ]
+    },
+    {
+      "name": "FreezingMoon",
+      "labels": ["bounty"],
+      "note": "Ancient Beast, open-source turn-based game. XTR bounties, often only in the title ('[bounty: 40 XTR]'). JS/CSS.",
+      "text_searches": [
+        {"in": "title", "phrase": "bounty"}
+      ]
     },
     {
       "name": "mergeos-bounties",
@@ -126,49 +170,50 @@
       "note": "Mixed bug bounty and feature bounty program."
     },
     {
-      "name": "archestra-ai",
+      "name": "mediar-ai",
       "labels": ["💎 Bounty"],
-      "note": "AI platform with active Algora-managed TypeScript bounties."
+      "note": "Terminator desktop automation tooling; Screenpipe moved to the screenpipe organization."
+    }
+  ],
+  "exclude_labels": [
+    "💰 Rewarded",
+    "⏸️ Hold",
+    "on hold",
+    "👥 Core Team Only",
+    "only for core team",
+    "Reserved for SE interview",
+    "bounty_candidate"
+  ],
+  "inactive_organizations": [
+    {
+      "name": "maybe-finance",
+      "labels": ["bounty"],
+      "note": "Personal finance app. Completed 61 bounties; the program is paused."
     },
     {
-      "name": "tscircuit",
+      "name": "Cap-go",
       "labels": ["💎 Bounty"],
-      "note": "Circuit design framework with frequent low-friction TypeScript bounties."
+      "note": "Capacitor updater. 94 historical Algora bounties; none open and no new ones since 2024-10."
     },
     {
-      "name": "activepieces",
-      "labels": ["💎 Bounty"],
-      "note": "Open-source automation platform with recurring workflow bounties."
+      "name": "zed-industries",
+      "labels": ["bounty"],
+      "note": "Code editor. Listed as a candidate; no issue has ever carried the bounty label."
     },
     {
       "name": "Dokploy",
       "labels": ["💎 Bounty"],
-      "note": "Open-source Vercel and Netlify alternative with active Algora bounties."
+      "note": "Open-source Vercel alternative. Bounties are posted on Algora without a GitHub label, so this scanner cannot see them."
     },
     {
-      "name": "coollabsio",
-      "labels": ["💎 ."],
-      "note": "Coolify open-source PaaS; its monetary-reward issues use the exact label `💎 .`."
-    },
-    {
-      "name": "mediar-ai",
+      "name": "getkyo",
       "labels": ["💎 Bounty"],
-      "note": "Terminator desktop automation tooling; Screenpipe moved to the screenpipe organization."
-    },
-    {
-      "name": "screenpipe",
-      "labels": ["💎 Bounty"],
-      "note": "Screenpipe's repository moved from mediar-ai and retains its Algora bounty label."
+      "note": "Scala ecosystem. Algora removes the bounty label from kyo issues; no labeled issue since 2025-01."
     },
     {
       "name": "PX4",
       "labels": ["💎 Bounty"],
-      "note": "PX4 autopilot project with occasional high-signal bounty issues."
-    },
-    {
-      "name": "FreezingMoon",
-      "labels": ["bounty"],
-      "note": "Ancient Beast turn-based game with entry-level open source bounties."
+      "note": "Drone autopilot. Only one bounty ever (2022, closed)."
     }
   ],
   "projects": [

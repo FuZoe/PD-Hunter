@@ -153,18 +153,14 @@ func TestDoGraphQLRequest_RateLimitedGraphQLPayloadRetries(t *testing.T) {
 		w.Header().Set("X-RateLimit-Reset", "1")
 		w.WriteHeader(http.StatusOK)
 		if callCount < 2 {
-			_, _ = w.Write([]byte(`{"data":null,"errors":[{"type":"RATE_LIMITED","message":"API rate limit exceeded"}]}`))
+			_, _ = w.Write([]byte(`{"data":null,"errors":[{"message":"secondary rate limit exceeded"}]}`))
 			return
 		}
 		_, _ = w.Write([]byte(`{"data": {}}`))
 	}))
 	defer server.Close()
 
-	client := &Client{
-		HTTPClient: &http.Client{Timeout: 5 * time.Second},
-		Token:      "test-token",
-		BaseURL:    server.URL,
-	}
+	client, _ := newClockClient(server.URL)
 
 	data, err := client.DoGraphQLRequest("query { viewer { login } }", nil)
 	if err != nil {
@@ -179,8 +175,7 @@ func TestDoGraphQLRequest_RateLimitedGraphQLPayloadRetries(t *testing.T) {
 }
 
 func TestIsGraphQLRateLimitResponseDoesNotFlagSuccessfulPayload(t *testing.T) {
-	headers := http.Header{"X-RateLimit-Remaining": []string{"0"}}
-	if isGraphQLRateLimitResponse(headers, []byte(`{"data": {}}`)) {
+	if graphQLRateLimited([]byte(`{"data": {}}`)) {
 		t.Fatal("did not expect a successful GraphQL payload to be rate limited")
 	}
 }

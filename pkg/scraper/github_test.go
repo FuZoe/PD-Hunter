@@ -96,7 +96,7 @@ func TestDoRequest_NoToken(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient("")
+	client := newMockClient(server.URL, "")
 	_, err := client.DoRequest(server.URL)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -110,7 +110,7 @@ func TestDoRequest_ServerError(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient("")
+	client := newMockClient(server.URL, "")
 	_, err := client.DoRequest(server.URL)
 	if err == nil {
 		t.Fatal("expected error for 500 response, got nil")
@@ -135,8 +135,8 @@ func TestDoRequest_RateLimitError(t *testing.T) {
 	if !errors.As(err, &rateLimitErr) {
 		t.Fatalf("expected RateLimitError, got %T: %v", err, err)
 	}
-	if requestCount != maxRetries {
-		t.Errorf("expected %d attempts, got %d", maxRetries, requestCount)
+	if requestCount != maxAttempts {
+		t.Errorf("expected %d attempts, got %d", maxAttempts, requestCount)
 	}
 }
 
@@ -168,6 +168,7 @@ func newMockClient(serverURL, token string) *Client {
 		HTTPClient: &http.Client{Timeout: 5 * time.Second},
 		Token:      token,
 		BaseURL:    serverURL,
+		sleep:      func(time.Duration) {},
 	}
 }
 
@@ -205,6 +206,9 @@ func TestNewClient(t *testing.T) {
 	}
 	if client.BaseURL != defaultBaseURL {
 		t.Errorf("expected BaseURL '%s', got '%s'", defaultBaseURL, client.BaseURL)
+	}
+	if client.SearchInterval != searchDelayAuthenticated || NewClient("").SearchInterval != searchDelayUnauthenticated {
+		t.Error("incorrect search pacing")
 	}
 }
 
@@ -294,7 +298,10 @@ func TestGetOpenPRCount_WithResults(t *testing.T) {
 	defer server.Close()
 
 	client := newMockClient(server.URL, "test")
-	count := client.GetOpenPRCount("org/repo", 42)
+	count, err := client.GetOpenPRCount("org/repo", 42)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 	if count != 3 {
 		t.Errorf("expected 3 PRs, got %d", count)
 	}
@@ -308,7 +315,10 @@ func TestGetOpenPRCount_Zero(t *testing.T) {
 	defer server.Close()
 
 	client := newMockClient(server.URL, "test")
-	count := client.GetOpenPRCount("org/repo", 99)
+	count, err := client.GetOpenPRCount("org/repo", 99)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 	if count != 0 {
 		t.Errorf("expected 0 PRs, got %d", count)
 	}
@@ -322,7 +332,10 @@ func TestGetOpenPRCount_Error(t *testing.T) {
 	defer server.Close()
 
 	client := newMockClient(server.URL, "test")
-	count := client.GetOpenPRCount("org/repo", 1)
+	count, err := client.GetOpenPRCount("org/repo", 1)
+	if err == nil {
+		t.Fatal("expected an error, not silently zero")
+	}
 	if count != 0 {
 		t.Errorf("expected 0 on error, got %d", count)
 	}
@@ -336,7 +349,10 @@ func TestGetOpenPRCount_InvalidJSON(t *testing.T) {
 	defer server.Close()
 
 	client := newMockClient(server.URL, "test")
-	count := client.GetOpenPRCount("org/repo", 1)
+	count, err := client.GetOpenPRCount("org/repo", 1)
+	if err == nil {
+		t.Fatal("expected an error, not silently zero")
+	}
 	if count != 0 {
 		t.Errorf("expected 0 on invalid JSON, got %d", count)
 	}
@@ -467,8 +483,8 @@ func TestScanAll_SkipsPRs(t *testing.T) {
 		w.Write([]byte(`{
 			"total_count": 2,
 			"items": [
-				{"number": 1, "title": "This is a PR", "html_url": "https://github.com/org/repo/pull/1", "state": "open", "labels": [], "comments": 0, "created_at": "2024-01-01T00:00:00Z", "updated_at": "2024-01-01T00:00:00Z", "user": {"login": "dev"}, "body": "", "pull_request": {}},
-				{"number": 2, "title": "Real issue", "html_url": "https://github.com/org/repo/issues/2", "state": "open", "labels": [], "comments": 0, "created_at": "2024-01-01T00:00:00Z", "updated_at": "2024-01-01T00:00:00Z", "user": {"login": "dev"}, "body": ""}
+				{"number": 1, "title": "This is a PR", "html_url": "https://github.com/org/repo/pull/1", "state": "open", "labels": [{"name":"bounty"}], "comments": 0, "created_at": "2024-01-01T00:00:00Z", "updated_at": "2024-01-01T00:00:00Z", "user": {"login": "dev"}, "body": "", "pull_request": {}},
+				{"number": 2, "title": "Real issue", "html_url": "https://github.com/org/repo/issues/2", "state": "open", "labels": [{"name":"bounty"}], "comments": 0, "created_at": "2024-01-01T00:00:00Z", "updated_at": "2024-01-01T00:00:00Z", "user": {"login": "dev"}, "body": ""}
 			]
 		}`))
 	}))
@@ -567,7 +583,10 @@ func TestGetOpenPRCount_TimelineRequest(t *testing.T) {
 	defer server.Close()
 
 	client := newMockClient(server.URL, "test")
-	count := client.GetOpenPRCount("commaai/flash", 42)
+	count, err := client.GetOpenPRCount("commaai/flash", 42)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
 	if count != 0 {
 		t.Errorf("expected 0 PRs, got %d", count)
 	}
@@ -614,7 +633,7 @@ func TestGetOpenPRCount_DeduplicatesOpenPRsAndPaginates(t *testing.T) {
 	defer server.Close()
 
 	client := newMockClient(server.URL, "test")
-	count, err := client.getOpenPRCount("org/repo", 42)
+	count, err := client.GetOpenPRCount("org/repo", 42)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
