@@ -215,18 +215,23 @@ func (c *Client) retryAt(h http.Header, body []byte, limited bool, attempt int) 
 // "GraphQL HTTP"). limitedBody, if set, detects rate limits reported in the
 // body of a 200 response (GraphQL does this).
 func (c *Client) send(b rateBucket, errPrefix string, newReq func() (*http.Request, error), limitedBody func([]byte) bool) ([]byte, error) {
+	body, _, err := c.sendWithHeaders(b, errPrefix, newReq, limitedBody)
+	return body, err
+}
+
+func (c *Client) sendWithHeaders(b rateBucket, errPrefix string, newReq func() (*http.Request, error), limitedBody func([]byte) bool) ([]byte, http.Header, error) {
 	var lastErr error
 	for attempt := 0; attempt < maxAttempts; attempt++ {
 		if err := c.waitTurn(b); err != nil {
 			if lastErr != nil {
-				return nil, fmt.Errorf("%w (last error: %w)", err, lastErr)
+				return nil, nil, fmt.Errorf("%w (last error: %w)", err, lastErr)
 			}
-			return nil, err
+			return nil, nil, err
 		}
 
 		req, err := newReq()
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 
 		retryAt := c.currentTime().Add(time.Duration(attempt+1) * 5 * time.Second)
@@ -246,7 +251,7 @@ func (c *Client) send(b rateBucket, errPrefix string, newReq func() (*http.Reque
 			case readErr != nil:
 				lastErr = fmt.Errorf("reading response: %w", readErr)
 			case resp.StatusCode == http.StatusOK && (limitedBody == nil || !limitedBody(body)):
-				return body, nil
+				return body, resp.Header, nil
 			case resp.StatusCode == http.StatusOK:
 				retryAt, _ = c.retryAt(resp.Header, body, true, attempt)
 				lastErr = &RateLimitError{StatusCode: resp.StatusCode, RetryAt: retryAt, Body: string(body)}
@@ -257,7 +262,7 @@ func (c *Client) send(b rateBucket, errPrefix string, newReq func() (*http.Reque
 					lastErr = &RateLimitError{StatusCode: resp.StatusCode, RetryAt: retryAt, Body: string(body)}
 				} else if resp.StatusCode < 500 {
 					// Client errors other than rate limits will not succeed on retry.
-					return nil, lastErr
+					return nil, nil, lastErr
 				}
 			}
 		}
@@ -268,12 +273,17 @@ func (c *Client) send(b rateBucket, errPrefix string, newReq func() (*http.Reque
 		fmt.Printf("  %s; retrying (attempt %d/%d)...\n", shorten(lastErr.Error(), 160), attempt+2, maxAttempts)
 		c.holdUntil(b, retryAt)
 	}
-	return nil, fmt.Errorf("giving up after %d attempts: %w", maxAttempts, lastErr)
+	return nil, nil, fmt.Errorf("giving up after %d attempts: %w", maxAttempts, lastErr)
 }
 
 // DoRequest performs an authenticated, paced HTTP GET with retries.
 func (c *Client) DoRequest(reqURL string) ([]byte, error) {
-	return c.send(bucketFor(reqURL), "HTTP", func() (*http.Request, error) {
+	body, _, err := c.doRequestWithHeaders(reqURL)
+	return body, err
+}
+
+func (c *Client) doRequestWithHeaders(reqURL string) ([]byte, http.Header, error) {
+	return c.sendWithHeaders(bucketFor(reqURL), "HTTP", func() (*http.Request, error) {
 		req, err := http.NewRequest("GET", reqURL, nil)
 		if err != nil {
 			return nil, err
@@ -381,13 +391,13 @@ func (c *Client) GetOpenPRCount(repoFullName string, issueNumber int) (int, erro
 		return 0, fmt.Errorf("invalid repository name %q", repoFullName)
 	}
 
-	seen := make(map[string]bool)
+	seen := make(map[int]bool)
 	count := 0
 	for page := 1; page <= 100; page++ {
 		apiURL := fmt.Sprintf("%s/repos/%s/%s/issues/%d/timeline?per_page=100&page=%d",
 			c.baseURL(), url.PathEscape(parts[0]), url.PathEscape(parts[1]), issueNumber, page)
 
-		data, err := c.DoRequest(apiURL)
+		data, headers, err := c.doRequestWithHeaders(apiURL)
 		if err != nil {
 			return 0, fmt.Errorf("fetching issue timeline for %s#%d: %w", repoFullName, issueNumber, err)
 		}
@@ -417,17 +427,18 @@ func (c *Client) GetOpenPRCount(repoFullName string, issueNumber int) (int, erro
 			if !strings.EqualFold(sourceRepo, repoFullName) {
 				continue
 			}
-			key := event.Source.Issue.HTMLURL
-			if key == "" {
-				key = fmt.Sprintf("%d", event.Source.Issue.Number)
-			}
-			if !seen[key] {
-				seen[key] = true
+			// Pull request numbers are unique within the already matched
+			// repository, including references with different or missing URLs.
+			number := event.Source.Issue.Number
+			if number > 0 && !seen[number] {
+				seen[number] = true
 				count++
 			}
 		}
 
-		if len(events) < 100 {
+		// The Link header is authoritative: a full final page has no
+		// next link, and a short page can still have a next page.
+		if !strings.Contains(strings.Join(headers.Values("Link"), ","), `rel="next"`) {
 			break
 		}
 		if page == 100 {

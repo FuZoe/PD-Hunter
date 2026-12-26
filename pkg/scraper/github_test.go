@@ -596,22 +596,33 @@ func TestGetOpenPRCount_DeduplicatesOpenPRsAndPaginates(t *testing.T) {
 	var requests []string
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests = append(requests, r.URL.Query().Get("page"))
-		w.WriteHeader(http.StatusOK)
-
 		if r.URL.Query().Get("page") == "1" {
-			events := make([]map[string]any, 0, 100)
-			for i := 0; i < 99; i++ {
-				events = append(events, timelinePullRequestEvent(i+1,
-					"https://github.com/org/repo/pull/1", "open"))
-			}
-			// Exactly 100 events force the second timeline page.
-			events = append(events, map[string]any{"event": "labeled"})
-			writeTimeline(t, w, events)
+			// Even a short page can have a next link.
+			w.Header().Set("Link", `<https://api.github.com/repos/org/repo/issues/42/timeline?per_page=100&page=2>; rel="next"`)
+			w.WriteHeader(http.StatusOK)
+			writeTimeline(t, w, []map[string]any{
+				timelinePullRequestEvent(1, "https://github.com/org/repo/pull/1", "open"),
+				map[string]any{"event": "labeled"},
+			})
 			return
 		}
 
-		writeTimeline(t, w, []map[string]any{
-			timelinePullRequestEvent(1, "https://github.com/org/repo/pull/1", "open"),
+		w.Header().Set("Link", `<https://api.github.com/repos/org/repo/issues/42/timeline?per_page=100&page=1>; rel="prev"`)
+		w.WriteHeader(http.StatusOK)
+		events := []map[string]any{
+			// Same PR, with different URL casing and a missing URL.
+			timelinePullRequestEvent(1, "https://github.com/ORG/Repo/pull/1", "open"),
+			{
+				"event": "cross-referenced",
+				"source": map[string]any{
+					"issue": map[string]any{
+						"number":       1,
+						"state":        "open",
+						"pull_request": map[string]any{},
+						"repository":   map[string]any{"full_name": "org/repo"},
+					},
+				},
+			},
 			timelinePullRequestEvent(2, "https://github.com/org/repo/pull/2", "open"),
 			timelinePullRequestEvent(3, "https://github.com/org/repo/pull/3", "closed"),
 			timelinePullRequestEvent(4, "https://github.com/other/repo/pull/4", "open"),
@@ -628,7 +639,12 @@ func TestGetOpenPRCount_DeduplicatesOpenPRsAndPaginates(t *testing.T) {
 				},
 			},
 			map[string]any{"event": "mentioned", "source": map[string]any{"issue": map[string]any{"number": 4}}},
-		})
+		}
+		// A full final page without a next link must not trigger page 3.
+		for len(events) < 100 {
+			events = append(events, map[string]any{"event": "labeled"})
+		}
+		writeTimeline(t, w, events)
 	}))
 	defer server.Close()
 
