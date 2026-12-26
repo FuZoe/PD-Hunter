@@ -1,6 +1,7 @@
 package scraper
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -157,5 +158,86 @@ func TestLoadConfig_TextOnlyOrganization(t *testing.T) {
 	}
 	if _, err := LoadConfig(path); err != nil {
 		t.Fatalf("an organization with only text_searches should be valid: %v", err)
+	}
+}
+
+// TestRepositoryMappingIsConsistent guards the active/inactive distinction and
+// README count while preserving label and text-search coverage from main.
+func TestRepositoryMappingIsConsistent(t *testing.T) {
+	config, err := LoadConfig("../../mapping.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	active := map[string]Organization{}
+	for _, org := range config.Organizations {
+		active[strings.ToLower(org.Name)] = org
+	}
+	for orgName, labels := range map[string][]string{
+		"golemcloud":       {"bounty", "💎 Bounty"},
+		"zio":              {"bounty", "💎 Bounty"},
+		"calcom":           {"bounty", "💰 Bounty", "💎 Bounty"},
+		"screenpipe":       {"bounty", "💎 Bounty"},
+		"coollabsio":       {"💎 ."},
+		"triggerdotdev":    {"bounty", "💎 Bounty"},
+		"mediar-ai":        {"💎 Bounty"},
+		"mergeos-bounties": {"bounty", "bounty: feature", "bounty: bug"},
+		"securebananalabs": {"bounty", "bug bounty"},
+		"tailcallhq":       {"💎 Bounty"},
+		"tenstorrent":      {"bounty", "bounty_difficulty/warmup", "bounty_difficulty/easy", "bounty_difficulty/medium", "bounty_difficulty/hard"},
+		"tari-project":     {"retro-bounty"},
+	} {
+		org, ok := active[orgName]
+		if !ok {
+			t.Errorf("missing active organization %q", orgName)
+			continue
+		}
+		set := labelSet(org.Labels)
+		for _, label := range labels {
+			if !set[normalizeLabel(label)] {
+				t.Errorf("%s missing label %q", orgName, label)
+			}
+		}
+	}
+	for name, want := range map[string]TextSearch{
+		"tenstorrent":  {In: "title", Phrase: "bounty"},
+		"freezingmoon": {In: "title", Phrase: "bounty"},
+		"tari-project": {In: "body", Phrase: "retro bounty"},
+	} {
+		found := false
+		for _, search := range active[name].TextSearches {
+			if search == want {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("%s lost text search %+v", name, want)
+		}
+	}
+	inactive := map[string]bool{}
+	for _, org := range config.InactiveOrganizations {
+		inactive[strings.ToLower(org.Name)] = true
+	}
+	for _, name := range []string{"maybe-finance", "cap-go", "zed-industries", "dokploy", "getkyo", "px4"} {
+		if _, ok := active[name]; ok || !inactive[name] {
+			t.Errorf("expected %s to remain inactive only", name)
+		}
+	}
+	if _, ok := active["trigger-dev"]; ok {
+		t.Error("stale Trigger.dev login remains active")
+	}
+	for _, label := range []string{"💰 Rewarded", "⏸️ Hold", "on hold", "👥 Core Team Only", "only for core team", "Reserved for SE interview", "bounty_candidate"} {
+		if !labelSet(config.ExcludeLabels)[normalizeLabel(label)] {
+			t.Errorf("missing excluded label %q", label)
+		}
+	}
+	count := len(config.Organizations)
+	for _, file := range []string{"../../README.md", "../../README_CN.md"} {
+		content, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Count(string(content), fmt.Sprintf("%d+", count)) != 2 || !strings.Contains(string(content), fmt.Sprintf("%d%%2B_orgs", count)) {
+			t.Errorf("%s must use the active count %d in badge, text and diagram", file, count)
+		}
 	}
 }

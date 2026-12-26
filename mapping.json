@@ -27,7 +27,7 @@
     },
     {
       "name": "calcom",
-      "labels": ["bounty", "💰 Bounty"],
+      "labels": ["bounty", "💰 Bounty", "💎 Bounty"],
       "note": "Open-source scheduling infrastructure (formerly cal-com)."
     },
     {
@@ -51,9 +51,9 @@
       "note": "Open-source full-stack monitoring platform."
     },
     {
-      "name": "trigger-dev",
-      "labels": ["bounty"],
-      "note": "Open-source background job framework."
+      "name": "triggerdotdev",
+      "labels": ["bounty", "💎 Bounty"],
+      "note": "Open-source background job framework (Trigger.dev)."
     },
     {
       "name": "algora-io",
@@ -87,7 +87,7 @@
     },
     {
       "name": "golemcloud",
-      "labels": ["bounty"],
+      "labels": ["bounty", "💎 Bounty"],
       "note": "Invincible distributed computing platform."
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "name": "zio",
-      "labels": ["bounty"],
+      "labels": ["bounty", "💎 Bounty"],
       "note": "Type-safe composable asynchronous programming for Scala."
     },
     {
@@ -140,7 +140,7 @@
     },
     {
       "name": "screenpipe",
-      "labels": ["bounty"],
+      "labels": ["bounty", "💎 Bounty"],
       "note": "Screenpipe (formerly under mediar-ai), AI screen recording. Algora bounties up to $1k. Rust."
     },
     {
@@ -158,6 +158,21 @@
       "text_searches": [
         {"in": "title", "phrase": "bounty"}
       ]
+    },
+    {
+      "name": "mergeos-bounties",
+      "labels": ["bounty", "bounty: feature", "bounty: bug"],
+      "note": "MergeOS bounty tracker for Go and Vue issues."
+    },
+    {
+      "name": "SecureBananaLabs",
+      "labels": ["bounty", "bug bounty"],
+      "note": "Mixed bug bounty and feature bounty program."
+    },
+    {
+      "name": "mediar-ai",
+      "labels": ["💎 Bounty"],
+      "note": "Terminator desktop automation tooling; Screenpipe moved to the screenpipe organization."
     }
   ],
   "exclude_labels": [

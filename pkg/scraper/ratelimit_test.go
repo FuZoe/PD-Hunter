@@ -348,17 +348,21 @@ func TestSearchBountyIssues_TooManyResultsFails(t *testing.T) {
 }
 
 // scanServer serves label/text searches from a query→items map and answers
-// PR-count queries with prCount (or 500 when prCount < 0).
+// issue timeline requests with prCount linked open PRs (or 500 when prCount < 0).
 func scanServer(t *testing.T, results map[string]string, prCount int) *httptest.Server {
 	t.Helper()
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query().Get("q")
-		if strings.Contains(q, "is:pr") {
+		if strings.HasSuffix(r.URL.Path, "/timeline") {
 			if prCount < 0 {
 				w.WriteHeader(http.StatusInternalServerError)
 				return
 			}
-			fmt.Fprintf(w, `{"total_count": %d, "items": []}`, prCount)
+			events := []map[string]any{}
+			for i := 0; i < prCount; i++ {
+				events = append(events, timelinePullRequestEvent(i+1, fmt.Sprintf("https://github.com/org/repo/pull/%d", i+1), "open"))
+			}
+			writeTimeline(t, w, events)
 			return
 		}
 		for needle, items := range results {
@@ -547,5 +551,28 @@ func TestTruncate_KeepsRunesIntact(t *testing.T) {
 	}
 	if got := truncate("short", 50); got != "short" {
 		t.Errorf("truncate changed a short string: %q", got)
+	}
+}
+
+func TestDoRequest_RetryAfterDate(t *testing.T) {
+	var clock *fakeClock
+	calls := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		if calls == 1 {
+			w.Header().Set("Retry-After", clock.t.Add(9*time.Second).UTC().Format(http.TimeFormat))
+			w.WriteHeader(http.StatusTooManyRequests)
+			return
+		}
+		w.Write([]byte("{}"))
+	}))
+	defer server.Close()
+	client, c := newClockClient(server.URL)
+	clock = c
+	if _, err := client.DoRequest(server.URL); err != nil {
+		t.Fatal(err)
+	}
+	if clock.total() != 9*time.Second {
+		t.Errorf("expected 9s wait, got %v", clock.total())
 	}
 }
