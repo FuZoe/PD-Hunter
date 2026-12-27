@@ -9,11 +9,11 @@
       "maintainer approved",
       "💎 Bounty"
     ],
-    "comment_count": 225,
+    "comment_count": 227,
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-23T14:24:47Z",
+    "updated_at": "2026-12-27T20:09:32Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. "
   },
@@ -1417,6 +1417,22 @@
     "body": "The `interface/cursor.png` should be color coded for each player, at least the circle part."
   },
   {
+    "number": 1748,
+    "title": "rock genre original sound tracks [bounty: 40 XTR per composition or 5 per find]",
+    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1748",
+    "state": "open",
+    "labels": [
+      "audio"
+    ],
+    "comment_count": 17,
+    "open_pr_count": 1,
+    "repository": "FreezingMoon/AncientBeast",
+    "created_at": "2020-08-18T13:02:07Z",
+    "updated_at": "2026-12-27T17:16:25Z",
+    "author": "DreadKnight",
+    "body": "There should be an alternative playlist for the game with rock music (probably no vocals at all or next to none).\r\nWe'll need at least 5 good rock type of tracks to get things going with this, under CC-BY-SA 4.0 licensing, requiring project to be mentioned and linked, along with artist."
+  },
+  {
     "number": 2032,
     "title": "user log-in via reown [bounty: 444 XTR]",
     "url": "https://github.com/FreezingMoon/AncientBeast/issues/2032",
@@ -1434,21 +1450,5 @@
     "updated_at": "2026-06-15T22:33:23Z",
     "author": "DreadKnight",
     "body": "Should be able to log into the game using web3 accounts or various crypto wallets.\r\nOne of the best ways to do so nowadays is https://reown.com\r\n\r\nRelated issue: #2632"
-  },
-  {
-    "number": 1748,
-    "title": "rock genre original sound tracks [bounty: 40 XTR per composition or 5 per find]",
-    "url": "https://github.com/FreezingMoon/AncientBeast/issues/1748",
-    "state": "open",
-    "labels": [
-      "audio"
-    ],
-    "comment_count": 16,
-    "open_pr_count": 1,
-    "repository": "FreezingMoon/AncientBeast",
-    "created_at": "2020-08-18T13:02:07Z",
-    "updated_at": "2026-11-05T10:51:33Z",
-    "author": "DreadKnight",
-    "body": "There should be an alternative playlist for the game with rock music (probably no vocals at all or next to none).\r\nWe'll need at least 5 good rock type of tracks to get things going with this, under CC-BY-SA 4.0 licensing, requiring project to be mentioned and linked, along with artist."
   }
 ]
