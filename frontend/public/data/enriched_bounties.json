@@ -213,7 +213,7 @@
         "amount": 40,
         "feasibility": 30,
         "competition": 61,
-        "freshness": 95
+        "freshness": 94
       },
       "risk_level": "Critical",
       "risk_warning": "This bounty appears superseded by comma.ai's internal vamOS work. Treat it as low-EV unless maintainers reconfirm that outside PRs can still win the remaining mainline-kernel reward.",
@@ -339,12 +339,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 3,
       "is_hidden_gem": false,
-      "bounty_score": 27,
+      "bounty_score": 26,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 80
+        "freshness": 79
       }
     }
   },
@@ -952,7 +952,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -983,7 +983,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },
@@ -1014,7 +1014,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 74
+        "freshness": 73
       }
     }
   },
@@ -1138,7 +1138,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1169,7 +1169,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1262,7 +1262,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 64
+        "freshness": 63
       }
     }
   },
@@ -1293,7 +1293,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 60
+        "freshness": 59
       }
     }
   },
@@ -1479,7 +1479,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 63
+        "freshness": 62
       }
     }
   },
@@ -1572,7 +1572,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 99
+        "freshness": 98
       }
     }
   },
@@ -1665,7 +1665,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 59
+        "freshness": 58
       }
     }
   },
@@ -2188,7 +2188,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 77
+        "freshness": 76
       }
     }
   },
@@ -2254,7 +2254,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 44
+        "freshness": 43
       }
     }
   },
@@ -2452,7 +2452,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
