@@ -1820,7 +1820,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -2093,7 +2093,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 10,
-        "freshness": 22
+        "freshness": 21
       }
     }
   },
@@ -2288,7 +2288,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
