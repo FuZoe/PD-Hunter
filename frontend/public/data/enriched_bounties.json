@@ -13,7 +13,7 @@
     "open_pr_count": 1,
     "repository": "onyx-dot-app/onyx",
     "created_at": "2024-08-30T23:46:34Z",
-    "updated_at": "2026-12-27T20:09:32Z",
+    "updated_at": "2026-12-28T07:33:29Z",
     "author": "Weves",
     "body": "Pull in all tickets from a specified [Jira Service Management](https://www.atlassian.com/software/jira/service-management) project. \r\n\r\nCheckout the connector creation README here for more details on the best way to add new connectors: https://github.com/danswer-ai/danswer/blob/main/backend/danswer/connectors/README.md. ",
     "hunter_intelligence": {
@@ -89,7 +89,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -797,7 +797,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -828,7 +828,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 91
+        "freshness": 90
       }
     }
   },
@@ -885,12 +885,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -921,7 +921,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 81
+        "freshness": 80
       }
     }
   },
@@ -1045,7 +1045,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1076,7 +1076,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 73
+        "freshness": 72
       }
     }
   },
@@ -1231,7 +1231,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 69
+        "freshness": 68
       }
     }
   },
@@ -1324,7 +1324,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 57
+        "freshness": 56
       }
     }
   },
@@ -1350,12 +1350,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1510,7 +1510,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 62
+        "freshness": 61
       }
     }
   },
@@ -1541,7 +1541,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 59
+        "freshness": 58
       }
     }
   },
@@ -1567,7 +1567,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 51,
+      "bounty_score": 50,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1598,12 +1598,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1629,12 +1629,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 49,
+      "bounty_score": 48,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -1660,7 +1660,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 45,
+      "bounty_score": 44,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1696,7 +1696,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 55,
-        "freshness": 57
+        "freshness": 56
       }
     }
   },
@@ -2065,7 +2065,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -2157,7 +2157,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 27,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2321,7 +2321,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 61,
-        "freshness": 79
+        "freshness": 78
       }
     }
   },
