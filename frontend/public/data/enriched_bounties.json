@@ -281,40 +281,7 @@
         "amount": 40,
         "feasibility": 60,
         "competition": 65,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 64732,
-    "title": "[Bounty $100] Sharded `ttnn.transpose(x, -2, -1)` and `ttnn.bcast(..., BcastOpDim.H)` compute wrong cores/offsets on offset and non-full-width core grids",
-    "url": "https://github.com/tenstorrent/tt-metal/issues/64732",
-    "state": "open",
-    "labels": [
-      "op_cat: TM",
-      "community",
-      "bounty",
-      "bounty_difficulty/easy"
-    ],
-    "comment_count": 12,
-    "open_pr_count": 1,
-    "repository": "tenstorrent/tt-metal",
-    "created_at": "2026-11-07T01:47:04Z",
-    "updated_at": "2026-12-24T21:47:33Z",
-    "author": "hyc-alt",
-    "body": "### Summary\n\nTwo L1-sharded data-movement program factories make implicit origin `(0, 0)` or full-device-width core-grid assumptions (analogous to #64575 for sharded `softmax`):\n\n1. **`TransposeWHShardedProgramFactory::create_program_artifacts`** (`ttnn/cpp/ttnn/operations/data_movement/transpose/device/transpose_wh_sharded_program_factory.cpp:160-185`):\n   - Calls the 5-argument overload `grid_to_cores_with_noop(bbox.end_coord.x, bbox.end_coord.y, num_cores_x, num_cores_y, row_major)`, which always enumerates `(0, 0) .. (bbox.end_coord.x, bbox.end_coord.y)` starting at `(0, 0)`, and then marks `const bool active = i < num_active;` (`num_active = all_cores.num_cores()`).\n   - Whenever `shard_spec.grid` does not start at `(0, 0)` (e.g. an offset grid such as `CoreRange({1, 1}, {2, 2})`) or is a non-rectangular multi-range `CoreRangeSet`, `num_blocks` is assigned to non-shard cores starting at `(0, 0)` while actual shard cores in `all_cores` receive `0` (`noop`), leaving the output shards untransposed/uninitialized without raising an error.\n\n2. **`BcastShardedHProgramFactory` & `BcastShardedHOptimisedProgramFactory`** (`ttnn/cpp/ttnn/operations/data_movement/bcast/device/bcast_sharded_h_program_factory.cpp:46, 70-85, 184-218` and `bcast_sharded_h_optimised_program_factory.cpp:51, 76-91, 190-237`):\n   - **`WIDTH_SHARDED`**: `ncores_x` is left as `device->compute_with_storage_grid_size().x` instead of the shard grid width; `ncores_y = ncores / ncores_x` truncates to `0` whenever `ncores < device_grid.x` (collapsing `COL_MAJOR` offsets `Wt * (ncores_y * core.x + core.y)` to `0`); and `core = {i % ncores_x, i / ncores_x}` walks cores in full device-grid order starting from `(0, 0)` instead of `all_cores` shard order (failing on multi-row sub-grids like `(0, 0)-(1, 1)` or offset grids like `(1, 1)-(2, 2)`).\n   - **`BLOCK_SHARDED`**: `ncores_x = all_cores.ranges().begin()->end_coord.y + 1` and `core = {i / ncores_x, i % ncores_x}` assume the shard grid starts at `(0, 0)`, miscomputing both `ncores_x`/`ncores_y` and `core` coordinates when `bbox.start_coord != {0, 0}`.\n\n### Proposed Fix\n- In `TransposeWHShardedProgramFactory`, use the `CoreRangeSet` overload `grid_to_cores_with_noop(all_cores, CoreRangeSet(total_cores), row_major)` and set `active = all_cores.contains(cores[i])` (matching `unary_program_factory.cpp`).\n- In `BcastShardedHProgramFactory` and `BcastShardedHOptimisedProgramFactory`:\n  - For `WIDTH_SHARDED`, resolve cores in shard-orientation order via `corerange_to_cores(all_cores, ncores, shard_spec.orientation == ShardOrientation::ROW_MAJOR)` (matching `BufferDistributionSpec::compute_core_list` and `bcast_multi_core_hw_program_factory.cpp`) and set `core = sharded_cores[i]`, `offset = Wt * i`.\n  - For `BLOCK_SHARDED`, derive `ncores_x = bbox.end_coord.y - bbox.start_coord.y + 1` from `all_cores.bounding_box()` and offset `core` by `bbox.start_coord`.\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 100,
-      "is_hidden_gem": false,
-      "bounty_score": 45,
-      "score_breakdown": {
-        "amount": 2,
-        "feasibility": 60,
-        "competition": 61,
-        "freshness": 98
+        "freshness": 99
       }
     }
   },
@@ -1200,7 +1167,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 69
+        "freshness": 68
       }
     }
   },
@@ -1355,7 +1322,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 69
+        "freshness": 68
       }
     }
   },
@@ -1851,7 +1818,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -1913,7 +1880,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 81,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -1944,7 +1911,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -1975,7 +1942,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -2006,7 +1973,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -2037,7 +2004,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -2068,7 +2035,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 89
+        "freshness": 88
       }
     }
   },
@@ -2548,7 +2515,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 2
+        "freshness": 1
       }
     }
   },
