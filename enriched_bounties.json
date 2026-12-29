@@ -121,7 +121,7 @@
         "amount": 100,
         "feasibility": 60,
         "competition": 55,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -182,7 +182,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 53,
-        "freshness": 98
+        "freshness": 97
       }
     }
   },
@@ -263,11 +263,11 @@
       "bounty",
       "bounty_difficulty/medium"
     ],
-    "comment_count": 11,
+    "comment_count": 10,
     "open_pr_count": 1,
     "repository": "tenstorrent/tt-metal",
     "created_at": "2026-11-12T22:43:59Z",
-    "updated_at": "2026-12-24T22:01:05Z",
+    "updated_at": "2026-12-28T15:59:19Z",
     "author": "jberkowitzTT",
     "body": "# 📝 Background\n\nOpenVLA (openvla/openvla-7b) in models/experimental/openvla has reported runtime failures on a single Wormhole N150 and produces robot actions that do not align with the Hugging Face reference. The report attributes the output errors to three issues: missing SigLIP positional embeddings, missing Q/K weight permutation, and an off-by-one error when assembling the action-token sequence.\n\nThe submitted fixes were tested on N150. This bounty is for a working, tested OpenVLA path—not a performance optimization or a real-robot benchmark.\n\n# 🎯 What Success Looks Like\n\nSubmit one PR that satisfies all criteria below:\n- OpenVLA initializes and runs end-to-end inference on a single Wormhole N150 using the repository’s supported environment, without manual runtime patches.\n- SigLIP patch embeddings include the checkpoint’s positional embeddings, and a deterministic regression test compares the resulting features with the Hugging Face reference.\n- Q/K weights are mapped into the layout expected by the OpenVLA attention/RoPE path. A regression test compares intermediate language-model outputs with the Hugging Face reference.\n- predict_action returns the action tokens in the correct sequence, including the first action token produced during prefill; it does not shift action dimensions or use the EOS token as an action dimension.\n- Automated regression coverage checks SigLIP features, early-layer logits or hidden states, and decoded actions against a fixed reference checkpoint and fixed inputs. Document the reference environment and the numerical tolerances; agree those tolerances with the OpenVLA owner before final review. Include at least one stable case that checks token ordering explicitly.\n- The N150 end-to-end test and relevant existing OpenVLA tests pass. Provide the exact commands and test results in the PR.\n- No unrelated model behavior or test failures are introduced. Performance optimization, N300/T3K/Blackhole validation, and a LIBERO/Bridge or other robot benchmark are out of scope.\n\n# 💡 Problem to Solve\n\nThe report identifies three correctness defects:\n\n- The SigLIP path applies patch embeddings without adding the checkpoint’s pos_embed before the encoder.\n- OpenVLA’s Hugging Face-to-Meta key mapping renames weights but does not apply the Q/K permutation used by the TT-Transformers loader for the configured RoPE layout.\n- The action decoder keeps the prefill-produced first action token separately, then returns later decode tokens as the action sequence, shifting the action dimensions and allowing EOS to be interpreted as the gripper action.\n- It also reports seven N150 runtime blockers on the reported baseline (07fac6de536):\n- Transformers accesses language_model before initialization in _supports_sdpa.\n- post_init calls tie_weights with an unsupported argument.\n- generate passes a cache object that fails an assertion.\n- OpenVLA passes the string \"prefill\" where the TT-Transformers API expects Mode.PREFILL.\n- Prefill RoPE uses the row-major cosine matrix instead of the prefill-specific slice.\n- The timm version check rejects a version allowed by the declared dependency range.\n- The test requests FABRIC_1D on a one-chip mesh, which is rejected by current fabric initialization.\n- Before opening the bounty, confirm which reported runtime failures still reproduce on current main; remove any already-resolved items from the final scope. The reported pre-existing test_siglip_intermediate failure is not part of this bounty unless the owner confirms it is required to validate these fixes.\n\n\nOriginal model integration: [PR #34985](https://github.com/tenstorrent/tt-metal/pull/34985).\n\n\nThis bounty is subject to the [Tenstorrent Bounty Program Terms & Conditions](https://docs.tenstorrent.com/bounty_terms.html).",
     "hunter_intelligence": {
@@ -275,13 +275,13 @@
       "technical_hint": "Review the issue details and related code.",
       "bounty_tier": "S-Tier",
       "bounty_amount": 2000,
-      "is_hidden_gem": false,
-      "bounty_score": 59,
+      "is_hidden_gem": true,
+      "bounty_score": 60,
       "score_breakdown": {
         "amount": 40,
         "feasibility": 60,
-        "competition": 63,
-        "freshness": 98
+        "competition": 65,
+        "freshness": 100
       }
     }
   },
@@ -1417,7 +1417,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 88
+        "freshness": 87
       }
     }
   },
@@ -1679,7 +1679,7 @@
       "bounty-L"
     ],
     "comment_count": 0,
-    "open_pr_count": 3,
+    "open_pr_count": 2,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-10-02T06:11:24Z",
     "updated_at": "2026-10-02T06:11:25Z",
@@ -1691,11 +1691,11 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 37,
+      "bounty_score": 40,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 55,
+        "competition": 70,
         "freshness": 56
       }
     }
@@ -1727,7 +1727,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1758,7 +1758,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 95
+        "freshness": 94
       }
     }
   },
@@ -1949,37 +1949,6 @@
     }
   },
   {
-    "number": 789,
-    "title": "Contest Winning: Ootle Launch Event Creator Contest — hannahkrypt",
-    "url": "https://github.com/tari-project/special_contributions/issues/789",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-XTM-100000"
-    ],
-    "comment_count": 1,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-06T14:53:35Z",
-    "updated_at": "2026-12-06T15:51:03Z",
-    "author": "m4r1m0",
-    "body": "This ticket is for the winner of the Ootle Launch Event Creator Contest (hannahkrypt).\n\nCreator contest submission: https://community.tari.com/t/ootle-launch-event-creator-contest/503/43\n\nTari payment address: 12NBjLbQEECiNA4cvQybHyn34VDwBCdjTpaujNpQGS1dCxHgpNBvTqZnWWUCNNvwVSY8qDYCwpisz4XLnrXrTXzqc4Y\n\nTo claim the winnings, please follow the process to close this issue using [the instructions here in the wiki](https://wiki.tari.com/processes:bounties#special-contributions).\n\nPlease also fill out your details in [the bounty portal](https://hq.tari.com/bounty-portal/a9fe4c78-0d28-4901-8997-1ec4f505bf43) so that the payment can be dispensed.\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 49,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 83,
-        "freshness": 89
-      }
-    }
-  },
-  {
     "number": 788,
     "title": "Contest Winning: Ootle Launch Event Creator Contest — kinichi",
     "url": "https://github.com/tari-project/special_contributions/issues/788",
@@ -2125,7 +2094,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 43,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -2220,7 +2189,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 18,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -2288,7 +2257,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 38,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -2414,12 +2383,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 46,
+      "bounty_score": 45,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 85
+        "freshness": 84
       }
     }
   },
@@ -2484,7 +2453,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 79,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -2611,7 +2580,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 51,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
