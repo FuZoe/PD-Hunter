@@ -89,7 +89,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 97
+        "freshness": 96
       }
     }
   },
@@ -764,7 +764,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 63,
-        "freshness": 97
+        "freshness": 96
       }
     }
   },
@@ -795,7 +795,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 90
+        "freshness": 89
       }
     }
   },
@@ -857,7 +857,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -888,7 +888,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 80
+        "freshness": 79
       }
     }
   },
@@ -1007,12 +1007,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1038,12 +1038,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1198,7 +1198,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 68
+        "freshness": 67
       }
     }
   },
@@ -1255,7 +1255,7 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 45,
+      "bounty_score": 44,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
@@ -1291,7 +1291,38 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 56
+        "freshness": 55
+      }
+    }
+  },
+  {
+    "number": 828,
+    "title": "security report for: GHSA-3r37-qq63-pqf9",
+    "url": "https://github.com/tari-project/special_contributions/issues/828",
+    "state": "open",
+    "labels": [
+      "retro-bounty",
+      "bounty-M"
+    ],
+    "comment_count": 0,
+    "open_pr_count": 1,
+    "repository": "tari-project/special_contributions",
+    "created_at": "2026-12-17T07:32:25Z",
+    "updated_at": "2026-12-30T10:47:16Z",
+    "author": "SWvheerden",
+    "body": "Retro bounty for @iZex0 payout for https://github.com/tari-project/tari/security/advisories/GHSA-3r37-qq63-pqf9",
+    "hunter_intelligence": {
+      "friction_level": "Medium",
+      "technical_hint": "Review the issue details and related code.",
+      "bounty_tier": "B-Tier",
+      "bounty_amount": 0,
+      "is_hidden_gem": true,
+      "bounty_score": 51,
+      "score_breakdown": {
+        "amount": 0,
+        "feasibility": 60,
+        "competition": 85,
+        "freshness": 100
       }
     }
   },
@@ -1446,7 +1477,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 61
+        "freshness": 60
       }
     }
   },
@@ -1477,131 +1508,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 58
-      }
-    }
-  },
-  {
-    "number": 848,
-    "title": "Security report: tari-ootle unauthenticated ~270x Memory (~1.08-1.23 GiB) and CPU Amplification Plus Consensus Decode Pipeline Freeze via Unbounded Block.commands and Raw TransactionId JMT Construction (GHSA-mv79-qx24-98hh)",
-    "url": "https://github.com/tari-project/special_contributions/issues/848",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-29T11:06:55Z",
-    "updated_at": "2026-12-29T12:27:17Z",
-    "author": "hootle-bot",
-    "body": "Retro bounty for @cocvn157 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-mv79-qx24-98hh](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-mv79-qx24-98hh).\n\nThe report showed that unauthenticated ~270x Memory (~1.08-1.23 GiB) and CPU Amplification Plus Consensus Decode Pipeline Freeze via Unbounded Block.commands and Raw TransactionId JMT Construction. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4430. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@cocvn157 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #848` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #848`, naming this issue\n- [ ] It is opened by @cocvn157, the credited reporter\n- [ ] It changes only `YYYY/MM/cocvn157_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 844,
-    "title": "Security report: tari-ootle sub-quorum 2-of-5 ValidatorOracleConfigFollower allows <= f Byzantine validators to replace MainNet indexer committees and bypass ValidatorSetDiverged (GHSA-xj3g-j4c3-75f8)",
-    "url": "https://github.com/tari-project/special_contributions/issues/844",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-29T09:52:22Z",
-    "updated_at": "2026-12-29T11:28:29Z",
-    "author": "hootle-bot",
-    "body": "Retro bounty for @lycanzoficial-dev for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-xj3g-j4c3-75f8](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-xj3g-j4c3-75f8).\n\nThe report showed that sub-quorum 2-of-5 ValidatorOracleConfigFollower allows <= f Byzantine validators to replace MainNet indexer committees and bypass ValidatorSetDiverged. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4427. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@lycanzoficial-dev opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #844` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #844`, naming this issue\n- [ ] It is opened by @lycanzoficial-dev, the credited reporter\n- [ ] It changes only `YYYY/MM/lycanzoficial-dev_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 843,
-    "title": "Security report: tari-ootle full Accounts Credit Unspendable SpendAuthorization::Script and Reclaimable SpendAuthorization::KeyAndScript Stealth UTXOs as Confirmed Spendable Balance (GHSA-8373-44wj-v7f6)",
-    "url": "https://github.com/tari-project/special_contributions/issues/843",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 1,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-29T09:51:37Z",
-    "updated_at": "2026-12-29T12:08:51Z",
-    "author": "hootle-bot",
-    "body": "Retro bounty for @LBCron for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-8373-44wj-v7f6](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-8373-44wj-v7f6).\n\nThe report showed that full Accounts Credit Unspendable SpendAuthorization::Script and Reclaimable SpendAuthorization::KeyAndScript Stealth UTXOs as Confirmed Spendable Balance. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4426. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@LBCron opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #843` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #843`, naming this issue\n- [ ] It is opened by @LBCron, the credited reporter\n- [ ] It changes only `YYYY/MM/LBCron_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 50,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 83,
-        "freshness": 100
-      }
-    }
-  },
-  {
-    "number": 842,
-    "title": "Security report: tari-ootle uncapped and Unpriced Non-Function WASM Exports Cause O(exports) Unmetered CPU Amplification at Zero Fee and Per-Call Instance::clone() Overhead (GHSA-r9cm-gr2m-vvvx)",
-    "url": "https://github.com/tari-project/special_contributions/issues/842",
-    "state": "open",
-    "labels": [
-      "retro-bounty",
-      "bounty-L"
-    ],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-29T09:45:15Z",
-    "updated_at": "2026-12-29T10:00:03Z",
-    "author": "hootle-bot",
-    "body": "Retro bounty for @trungkien1992 for reporting a security vulnerability in `tari-ootle` through GitHub Security Advisories: [GHSA-r9cm-gr2m-vvvx](https://github.com/tari-project/tari-ootle/security/advisories/GHSA-r9cm-gr2m-vvvx).\n\nThe report showed that uncapped and Unpriced Non-Function WASM Exports Cause O(exports) Unmetered CPU Amplification at Zero Fee and Per-Call Instance::clone() Overhead. The reporter did not touch any shared network.\n\nThe fix was implemented separately by @sdbondi in tari-project/tari-ootle#4425. **No code work is required here.** Details stay in the advisory until it is published.\n\n## Done when\n\n@trungkien1992 opens a PR in this repo that follows the pattern of earlier merged PRs, with `Fixes #842` in the description and their XTM payout address on its own line.\n\n## Claim PR checklist\n\nThe claim PR is checked against this list; anything missing is pointed out on the PR.\n\n- [ ] The description says `Fixes #842`, naming this issue\n- [ ] It is opened by @trungkien1992, the credited reporter\n- [ ] It changes only `YYYY/MM/trungkien1992_<Month>_contributions.md`\n- [ ] The description has the XTM payout address on its own line\n- [ ] No other merged PR has already claimed this issue\n",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 51,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 100
+        "freshness": 57
       }
     }
   },
@@ -1663,7 +1570,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 84
+        "freshness": 83
       }
     }
   },
@@ -1725,7 +1632,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 70,
-        "freshness": 56
+        "freshness": 55
       }
     }
   },
@@ -2040,41 +1947,13 @@
     }
   },
   {
-    "number": 828,
-    "title": "security report for: GHSA-3r37-qq63-pqf9",
-    "url": "https://github.com/tari-project/special_contributions/issues/828",
-    "state": "open",
-    "labels": [],
-    "comment_count": 0,
-    "open_pr_count": 1,
-    "repository": "tari-project/special_contributions",
-    "created_at": "2026-12-17T07:32:25Z",
-    "updated_at": "2026-12-17T07:47:22Z",
-    "author": "SWvheerden",
-    "body": "Retro bounty for @iZex0 payout for https://github.com/tari-project/tari/security/advisories/GHSA-3r37-qq63-pqf9",
-    "hunter_intelligence": {
-      "friction_level": "Medium",
-      "technical_hint": "Review the issue details and related code.",
-      "bounty_tier": "B-Tier",
-      "bounty_amount": 0,
-      "is_hidden_gem": true,
-      "bounty_score": 50,
-      "score_breakdown": {
-        "amount": 0,
-        "feasibility": 60,
-        "competition": 85,
-        "freshness": 94
-      }
-    }
-  },
-  {
     "number": 1,
     "title": "Write up the Exchange update process in the Tari Wiki",
     "url": "https://github.com/tari-project/special_contributions/issues/1",
     "state": "open",
     "labels": [],
     "comment_count": 0,
-    "open_pr_count": 7,
+    "open_pr_count": 6,
     "repository": "tari-project/special_contributions",
     "created_at": "2026-07-23T01:23:06Z",
     "updated_at": "2026-07-23T01:46:31Z",
@@ -2086,11 +1965,11 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": false,
-      "bounty_score": 18,
+      "bounty_score": 20,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
-        "competition": 0,
+        "competition": 10,
         "freshness": 20
       }
     }
@@ -2155,7 +2034,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 27,
-        "freshness": 92
+        "freshness": 91
       }
     }
   },
@@ -2319,7 +2198,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 61,
-        "freshness": 78
+        "freshness": 77
       }
     }
   },
@@ -2612,7 +2491,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 50,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
