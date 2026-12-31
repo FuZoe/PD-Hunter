@@ -59,7 +59,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 65,
-        "freshness": 94
+        "freshness": 93
       }
     }
   },
@@ -213,7 +213,7 @@
         "amount": 40,
         "feasibility": 30,
         "competition": 61,
-        "freshness": 93
+        "freshness": 92
       },
       "risk_level": "Critical",
       "risk_warning": "This bounty appears superseded by comma.ai's internal vamOS work. Treat it as low-EV unless maintainers reconfirm that outside PRs can still win the remaining mainline-kernel reward.",
@@ -311,7 +311,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 0,
-        "freshness": 78
+        "freshness": 77
       }
     }
   },
@@ -919,7 +919,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 79
+        "freshness": 78
       }
     }
   },
@@ -950,7 +950,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -976,12 +976,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 47,
+      "bounty_score": 46,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 72
+        "freshness": 71
       }
     }
   },
@@ -1074,7 +1074,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -1105,7 +1105,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -1136,7 +1136,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 71
+        "freshness": 70
       }
     }
   },
@@ -1229,7 +1229,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 62
+        "freshness": 61
       }
     }
   },
@@ -1260,7 +1260,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 58
+        "freshness": 57
       }
     }
   },
@@ -1322,7 +1322,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 100
+        "freshness": 99
       }
     }
   },
@@ -1415,7 +1415,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 63
+        "freshness": 62
       }
     }
   },
@@ -1446,7 +1446,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 61
+        "freshness": 60
       }
     }
   },
@@ -1539,7 +1539,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 97
+        "freshness": 96
       }
     }
   },
@@ -1601,7 +1601,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 57
+        "freshness": 56
       }
     }
   },
@@ -2060,12 +2060,12 @@
       "bounty_tier": "B-Tier",
       "bounty_amount": 0,
       "is_hidden_gem": true,
-      "bounty_score": 45,
+      "bounty_score": 44,
       "score_breakdown": {
         "amount": 0,
         "feasibility": 60,
         "competition": 75,
-        "freshness": 75
+        "freshness": 74
       }
     }
   },
@@ -2131,7 +2131,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 69,
-        "freshness": 42
+        "freshness": 41
       }
     }
   },
@@ -2329,7 +2329,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 71,
-        "freshness": 70
+        "freshness": 69
       }
     }
   },
