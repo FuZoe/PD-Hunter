@@ -121,7 +121,7 @@
         "amount": 100,
         "feasibility": 60,
         "competition": 55,
-        "freshness": 90
+        "freshness": 89
       }
     }
   },
@@ -137,7 +137,7 @@
     "open_pr_count": 1,
     "repository": "commaai/flash",
     "created_at": "2025-04-03T18:35:54Z",
-    "updated_at": "2026-12-30T14:18:10Z",
+    "updated_at": "2027-01-01T19:16:37Z",
     "author": "adeebshihadeh",
     "body": "Make a video walkthrough of flash.comma.ai, then make a PR to embed it onto the site.\n\nGood example videos:\n* https://www.youtube.com/watch?v=NAz5NGnaDKs&list=PLawfivpGQ-voT2siiz61hgVhdhtfy2y0P\n* https://www.youtube.com/watch?v=gNnRmEyVSVQ&t=89s\n\nMust be high quality!",
     "hunter_intelligence": {
@@ -151,7 +151,7 @@
         "amount": 2,
         "feasibility": 60,
         "competition": 61,
-        "freshness": 99
+        "freshness": 100
       }
     }
   },
@@ -182,7 +182,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 53,
-        "freshness": 96
+        "freshness": 95
       }
     }
   },
@@ -276,7 +276,7 @@
       "bounty_tier": "S-Tier",
       "bounty_amount": 2000,
       "is_hidden_gem": true,
-      "bounty_score": 60,
+      "bounty_score": 59,
       "score_breakdown": {
         "amount": 40,
         "feasibility": 60,
@@ -1384,7 +1384,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 83,
-        "freshness": 86
+        "freshness": 85
       }
     }
   },
@@ -1663,7 +1663,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -1694,7 +1694,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 85,
-        "freshness": 93
+        "freshness": 92
       }
     }
   },
@@ -2002,7 +2002,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 43,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -2097,7 +2097,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 18,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -2296,7 +2296,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 73,
-        "freshness": 83
+        "freshness": 82
       }
     }
   },
@@ -2361,7 +2361,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 79,
-        "freshness": 69
+        "freshness": 68
       }
     }
   },
@@ -2521,7 +2521,7 @@
         "amount": 0,
         "feasibility": 60,
         "competition": 51,
-        "freshness": 98
+        "freshness": 97
       }
     }
   }
