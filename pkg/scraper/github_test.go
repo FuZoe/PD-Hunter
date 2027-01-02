@@ -2,6 +2,7 @@ package scraper
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -95,7 +96,7 @@ func TestDoRequest_NoToken(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client := NewClient("")
+	client := newMockClient(server.URL, "")
 	_, err := client.DoRequest(server.URL)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -116,12 +117,82 @@ func TestDoRequest_ServerError(t *testing.T) {
 	}
 }
 
+func TestDoRequest_RateLimitError(t *testing.T) {
+	requestCount := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requestCount++
+		w.WriteHeader(http.StatusForbidden)
+		w.Write([]byte(`{"message":"API rate limit exceeded"}`))
+	}))
+	defer server.Close()
+
+	client := newMockClient(server.URL, "test")
+	_, err := client.DoRequest(server.URL)
+	if err == nil {
+		t.Fatal("expected rate limit error")
+	}
+	var rateLimitErr *RateLimitError
+	if !errors.As(err, &rateLimitErr) {
+		t.Fatalf("expected RateLimitError, got %T: %v", err, err)
+	}
+	if requestCount != maxAttempts {
+		t.Errorf("expected %d attempts, got %d", maxAttempts, requestCount)
+	}
+}
+
+func TestDoRequest_NonRateLimitForbiddenDoesNotRetry(t *testing.T) {
+	requestCount := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requestCount++
+		w.WriteHeader(http.StatusForbidden)
+		w.Write([]byte(`{"message":"Resource not accessible by integration"}`))
+	}))
+	defer server.Close()
+
+	client := newMockClient(server.URL, "test")
+	_, err := client.DoRequest(server.URL)
+	if err == nil {
+		t.Fatal("expected forbidden error")
+	}
+	var rateLimitErr *RateLimitError
+	if errors.As(err, &rateLimitErr) {
+		t.Fatalf("permission error should not be classified as rate limiting: %v", err)
+	}
+	if requestCount != 1 {
+		t.Errorf("expected one attempt, got %d", requestCount)
+	}
+}
+
 func newMockClient(serverURL, token string) *Client {
 	return &Client{
 		HTTPClient: &http.Client{Timeout: 5 * time.Second},
 		Token:      token,
 		BaseURL:    serverURL,
 		sleep:      func(time.Duration) {},
+	}
+}
+
+func timelinePullRequestEvent(number int, htmlURL, state string) map[string]any {
+	repository := ExtractRepoName(htmlURL)
+	return map[string]any{
+		"event": "cross-referenced",
+		"source": map[string]any{
+			"issue": map[string]any{
+				"number":       number,
+				"html_url":     htmlURL,
+				"state":        state,
+				"pull_request": map[string]any{},
+				"repository":   map[string]any{"full_name": repository},
+			},
+		},
+	}
+}
+
+func writeTimeline(t *testing.T, w http.ResponseWriter, events []map[string]any) {
+	t.Helper()
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(events); err != nil {
+		t.Fatalf("failed to encode timeline response: %v", err)
 	}
 }
 
@@ -136,11 +207,8 @@ func TestNewClient(t *testing.T) {
 	if client.BaseURL != defaultBaseURL {
 		t.Errorf("expected BaseURL '%s', got '%s'", defaultBaseURL, client.BaseURL)
 	}
-	if client.SearchInterval != searchDelayAuthenticated {
-		t.Errorf("expected authenticated search interval %v, got %v", searchDelayAuthenticated, client.SearchInterval)
-	}
-	if NewClient("").SearchInterval != searchDelayUnauthenticated {
-		t.Error("expected slower search pacing without a token")
+	if client.SearchInterval != searchDelayAuthenticated || NewClient("").SearchInterval != searchDelayUnauthenticated {
+		t.Error("incorrect search pacing")
 	}
 }
 
@@ -204,10 +272,28 @@ func TestSearchBountyIssues_APIError(t *testing.T) {
 	}
 }
 
+func TestSearchBountyIssues_IncompleteResults(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		w.Write([]byte(`{"total_count":1,"incomplete_results":true,"items":[]}`))
+	}))
+	defer server.Close()
+
+	client := newMockClient(server.URL, "test")
+	_, err := client.SearchBountyIssues("org", "bounty")
+	if err == nil {
+		t.Fatal("expected incomplete search results to fail")
+	}
+}
+
 func TestGetOpenPRCount_WithResults(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{"total_count": 3, "items": []}`))
+		writeTimeline(t, w, []map[string]any{
+			timelinePullRequestEvent(1, "https://github.com/org/repo/pull/1", "open"),
+			timelinePullRequestEvent(2, "https://github.com/org/repo/pull/2", "open"),
+			timelinePullRequestEvent(3, "https://github.com/org/repo/pull/3", "open"),
+		})
 	}))
 	defer server.Close()
 
@@ -224,7 +310,7 @@ func TestGetOpenPRCount_WithResults(t *testing.T) {
 func TestGetOpenPRCount_Zero(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{"total_count": 0, "items": []}`))
+		writeTimeline(t, w, nil)
 	}))
 	defer server.Close()
 
@@ -246,8 +332,12 @@ func TestGetOpenPRCount_Error(t *testing.T) {
 	defer server.Close()
 
 	client := newMockClient(server.URL, "test")
-	if _, err := client.GetOpenPRCount("org/repo", 1); err == nil {
-		t.Error("expected an error so the scan does not publish a wrong PR count")
+	count, err := client.GetOpenPRCount("org/repo", 1)
+	if err == nil {
+		t.Fatal("expected an error, not silently zero")
+	}
+	if count != 0 {
+		t.Errorf("expected 0 on error, got %d", count)
 	}
 }
 
@@ -259,8 +349,12 @@ func TestGetOpenPRCount_InvalidJSON(t *testing.T) {
 	defer server.Close()
 
 	client := newMockClient(server.URL, "test")
-	if _, err := client.GetOpenPRCount("org/repo", 1); err == nil {
-		t.Error("expected an error for invalid JSON")
+	count, err := client.GetOpenPRCount("org/repo", 1)
+	if err == nil {
+		t.Fatal("expected an error, not silently zero")
+	}
+	if count != 0 {
+		t.Errorf("expected 0 on invalid JSON, got %d", count)
 	}
 }
 
@@ -268,12 +362,13 @@ func TestScanAll_FullFlow(t *testing.T) {
 	requestCount := 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requestCount++
-		query := r.URL.Query().Get("q")
 		w.WriteHeader(http.StatusOK)
 
-		// PR count queries
-		if strings.Contains(query, "is:pr") {
-			w.Write([]byte(`{"total_count": 2, "items": []}`))
+		if strings.Contains(r.URL.Path, "/timeline") {
+			writeTimeline(t, w, []map[string]any{
+				timelinePullRequestEvent(1, "https://github.com/testorg/testrepo/pull/1", "open"),
+				timelinePullRequestEvent(2, "https://github.com/testorg/testrepo/pull/2", "open"),
+			})
 			return
 		}
 
@@ -332,11 +427,10 @@ func TestScanAll_FullFlow(t *testing.T) {
 
 func TestScanAll_DeduplicatesIssues(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		query := r.URL.Query().Get("q")
 		w.WriteHeader(http.StatusOK)
 
-		if strings.Contains(query, "is:pr") {
-			w.Write([]byte(`{"total_count": 0, "items": []}`))
+		if strings.Contains(r.URL.Path, "/timeline") {
+			writeTimeline(t, w, nil)
 			return
 		}
 
@@ -348,7 +442,7 @@ func TestScanAll_DeduplicatesIssues(t *testing.T) {
 				"title": "Duplicate issue",
 				"html_url": "https://github.com/org/repo/issues/1",
 				"state": "open",
-				"labels": [{"name": "bounty"}, {"name": "reward"}],
+				"labels": [{"name": "bounty"}],
 				"comments": 1,
 				"created_at": "2024-01-01T00:00:00Z",
 				"updated_at": "2024-01-01T00:00:00Z",
@@ -378,11 +472,10 @@ func TestScanAll_DeduplicatesIssues(t *testing.T) {
 
 func TestScanAll_SkipsPRs(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		query := r.URL.Query().Get("q")
 		w.WriteHeader(http.StatusOK)
 
-		if strings.Contains(query, "is:pr") {
-			w.Write([]byte(`{"total_count": 0, "items": []}`))
+		if strings.Contains(r.URL.Path, "/timeline") {
+			writeTimeline(t, w, nil)
 			return
 		}
 
@@ -390,8 +483,8 @@ func TestScanAll_SkipsPRs(t *testing.T) {
 		w.Write([]byte(`{
 			"total_count": 2,
 			"items": [
-				{"number": 1, "title": "This is a PR", "html_url": "https://github.com/org/repo/pull/1", "state": "open", "labels": [{"name": "bounty"}], "comments": 0, "created_at": "2024-01-01T00:00:00Z", "updated_at": "2024-01-01T00:00:00Z", "user": {"login": "dev"}, "body": "", "pull_request": {}},
-				{"number": 2, "title": "Real issue", "html_url": "https://github.com/org/repo/issues/2", "state": "open", "labels": [{"name": "bounty"}], "comments": 0, "created_at": "2024-01-01T00:00:00Z", "updated_at": "2024-01-01T00:00:00Z", "user": {"login": "dev"}, "body": ""}
+				{"number": 1, "title": "This is a PR", "html_url": "https://github.com/org/repo/pull/1", "state": "open", "labels": [{"name":"bounty"}], "comments": 0, "created_at": "2024-01-01T00:00:00Z", "updated_at": "2024-01-01T00:00:00Z", "user": {"login": "dev"}, "body": "", "pull_request": {}},
+				{"number": 2, "title": "Real issue", "html_url": "https://github.com/org/repo/issues/2", "state": "open", "labels": [{"name":"bounty"}], "comments": 0, "created_at": "2024-01-01T00:00:00Z", "updated_at": "2024-01-01T00:00:00Z", "user": {"login": "dev"}, "body": ""}
 			]
 		}`))
 	}))
@@ -430,28 +523,62 @@ func TestScanAll_SearchError(t *testing.T) {
 		},
 	}
 
-	// A failed search must fail the scan instead of publishing partial data.
 	issues, err := client.ScanAll(config)
 	if err == nil {
-		t.Fatal("expected ScanAll to fail when a search fails")
+		t.Fatal("expected ScanAll to return search error")
 	}
 	if issues != nil {
-		t.Errorf("expected no issues on failure, got %d", len(issues))
+		t.Errorf("expected no issues when search fails, got %d", len(issues))
 	}
 }
 
-func TestGetOpenPRCount_QueryUsesHashPrefix(t *testing.T) {
+func TestScanAll_TimelineErrorDoesNotReturnPartialResults(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		query := r.URL.Query().Get("q")
-		// The query must contain "#42" (quoted) instead of bare 42
-		if !strings.Contains(query, `"#42"`) {
-			t.Errorf("expected query to contain '\"#42\"', got: %s", query)
-		}
-		if strings.Contains(query, " 42") && !strings.Contains(query, "#42") {
-			t.Errorf("query should not contain bare number without # prefix: %s", query)
+		if strings.Contains(r.URL.Path, "/timeline") {
+			w.WriteHeader(http.StatusInternalServerError)
+			w.Write([]byte(`timeline unavailable`))
+			return
 		}
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{"total_count": 0, "items": []}`))
+		w.Write([]byte(`{
+			"total_count": 1,
+			"items": [{
+				"number": 1,
+				"title": "Bounty",
+				"html_url": "https://github.com/org/repo/issues/1",
+				"state": "open",
+				"labels": [{"name": "bounty"}],
+				"comments": 0,
+				"user": {"login": "dev"}
+			}]
+		}`))
+	}))
+	defer server.Close()
+
+	client := newMockClient(server.URL, "test")
+	config := &Config{Organizations: []Organization{{Name: "org", Labels: []string{"bounty"}}}}
+	issues, err := client.ScanAll(config)
+	if err == nil {
+		t.Fatal("expected timeline error")
+	}
+	if issues != nil {
+		t.Fatalf("expected no partial issues, got %d", len(issues))
+	}
+}
+
+func TestGetOpenPRCount_TimelineRequest(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/repos/commaai/flash/issues/42/timeline" {
+			t.Errorf("unexpected timeline path: %s", r.URL.Path)
+		}
+		if got := r.URL.Query().Get("per_page"); got != "100" {
+			t.Errorf("expected per_page=100, got %q", got)
+		}
+		if got := r.URL.Query().Get("page"); got != "1" {
+			t.Errorf("expected page=1, got %q", got)
+		}
+		w.WriteHeader(http.StatusOK)
+		writeTimeline(t, w, nil)
 	}))
 	defer server.Close()
 
@@ -462,6 +589,75 @@ func TestGetOpenPRCount_QueryUsesHashPrefix(t *testing.T) {
 	}
 	if count != 0 {
 		t.Errorf("expected 0 PRs, got %d", count)
+	}
+}
+
+func TestGetOpenPRCount_DeduplicatesOpenPRsAndPaginates(t *testing.T) {
+	var requests []string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		requests = append(requests, r.URL.Query().Get("page"))
+		if r.URL.Query().Get("page") == "1" {
+			// Even a short page can have a next link.
+			w.Header().Set("Link", `<https://api.github.com/repos/org/repo/issues/42/timeline?per_page=100&page=2>; rel="next"`)
+			w.WriteHeader(http.StatusOK)
+			writeTimeline(t, w, []map[string]any{
+				timelinePullRequestEvent(1, "https://github.com/org/repo/pull/1", "open"),
+				map[string]any{"event": "labeled"},
+			})
+			return
+		}
+
+		w.Header().Set("Link", `<https://api.github.com/repos/org/repo/issues/42/timeline?per_page=100&page=1>; rel="prev"`)
+		w.WriteHeader(http.StatusOK)
+		events := []map[string]any{
+			// Same PR, with different URL casing and a missing URL.
+			timelinePullRequestEvent(1, "https://github.com/ORG/Repo/pull/1", "open"),
+			{
+				"event": "cross-referenced",
+				"source": map[string]any{
+					"issue": map[string]any{
+						"number":       1,
+						"state":        "open",
+						"pull_request": map[string]any{},
+						"repository":   map[string]any{"full_name": "org/repo"},
+					},
+				},
+			},
+			timelinePullRequestEvent(2, "https://github.com/org/repo/pull/2", "open"),
+			timelinePullRequestEvent(3, "https://github.com/org/repo/pull/3", "closed"),
+			timelinePullRequestEvent(4, "https://github.com/other/repo/pull/4", "open"),
+			map[string]any{
+				"event": "mentioned",
+				"source": map[string]any{
+					"issue": map[string]any{
+						"number":       5,
+						"html_url":     "https://github.com/org/repo/pull/5",
+						"state":        "open",
+						"pull_request": map[string]any{},
+						"repository":   map[string]any{"full_name": "org/repo"},
+					},
+				},
+			},
+			map[string]any{"event": "mentioned", "source": map[string]any{"issue": map[string]any{"number": 4}}},
+		}
+		// A full final page without a next link must not trigger page 3.
+		for len(events) < 100 {
+			events = append(events, map[string]any{"event": "labeled"})
+		}
+		writeTimeline(t, w, events)
+	}))
+	defer server.Close()
+
+	client := newMockClient(server.URL, "test")
+	count, err := client.GetOpenPRCount("org/repo", 42)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if count != 2 {
+		t.Fatalf("expected 2 unique open PRs, got %d", count)
+	}
+	if len(requests) != 2 || requests[0] != "1" || requests[1] != "2" {
+		t.Errorf("expected timeline pages 1 and 2, got %v", requests)
 	}
 }
 

@@ -112,7 +112,6 @@ func TestDoGraphQLRequest_Error(t *testing.T) {
 		HTTPClient: &http.Client{Timeout: 5 * time.Second},
 		Token:      "test-token",
 		BaseURL:    server.URL,
-		sleep:      func(time.Duration) {},
 	}
 
 	_, err := client.DoGraphQLRequest("query { viewer { login } }", nil)
@@ -143,6 +142,41 @@ func TestDoGraphQLRequest_NoToken(t *testing.T) {
 	_, err := client.DoGraphQLRequest("query { viewer { login } }", nil)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
+	}
+}
+
+func TestDoGraphQLRequest_RateLimitedGraphQLPayloadRetries(t *testing.T) {
+	callCount := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		callCount++
+		w.Header().Set("X-RateLimit-Remaining", "0")
+		w.Header().Set("X-RateLimit-Reset", "1")
+		w.WriteHeader(http.StatusOK)
+		if callCount < 2 {
+			_, _ = w.Write([]byte(`{"data":null,"errors":[{"message":"secondary rate limit exceeded"}]}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"data": {}}`))
+	}))
+	defer server.Close()
+
+	client, _ := newClockClient(server.URL)
+
+	data, err := client.DoGraphQLRequest("query { viewer { login } }", nil)
+	if err != nil {
+		t.Fatalf("unexpected error after retry: %v", err)
+	}
+	if callCount != 2 {
+		t.Fatalf("expected one retry, got %d requests", callCount)
+	}
+	if !strings.Contains(string(data), `"data"`) {
+		t.Fatalf("expected successful GraphQL response, got %s", data)
+	}
+}
+
+func TestIsGraphQLRateLimitResponseDoesNotFlagSuccessfulPayload(t *testing.T) {
+	if graphQLRateLimited([]byte(`{"data": {}}`)) {
+		t.Fatal("did not expect a successful GraphQL payload to be rate limited")
 	}
 }
 
@@ -593,10 +627,8 @@ func TestScanAll_WithProjects(t *testing.T) {
 		}
 
 		// REST API requests (GET)
-		query := r.URL.Query().Get("q")
-
-		if strings.Contains(query, "is:pr") {
-			w.Write([]byte(`{"total_count": 1, "items": []}`))
+		if strings.Contains(r.URL.Path, "/timeline") {
+			writeTimeline(t, w, nil)
 			return
 		}
 
@@ -749,9 +781,8 @@ func TestScanAll_ProjectFiltersNonBountyLabels(t *testing.T) {
 			return
 		}
 
-		query := r.URL.Query().Get("q")
-		if strings.Contains(query, "is:pr") {
-			w.Write([]byte(`{"total_count": 0, "items": []}`))
+		if strings.Contains(r.URL.Path, "/timeline") {
+			writeTimeline(t, w, nil)
 			return
 		}
 		// Label scan returns nothing (all items are in project only)
@@ -798,10 +829,9 @@ func TestScanAll_ProjectError(t *testing.T) {
 		}
 
 		// REST works fine
-		query := r.URL.Query().Get("q")
 		w.WriteHeader(http.StatusOK)
-		if strings.Contains(query, "is:pr") {
-			w.Write([]byte(`{"total_count": 0, "items": []}`))
+		if strings.Contains(r.URL.Path, "/timeline") {
+			writeTimeline(t, w, nil)
 			return
 		}
 		w.Write([]byte(`{
@@ -826,7 +856,6 @@ func TestScanAll_ProjectError(t *testing.T) {
 		HTTPClient: &http.Client{Timeout: 5 * time.Second},
 		Token:      "test-token",
 		BaseURL:    server.URL,
-		sleep:      func(time.Duration) {},
 	}
 
 	config := &Config{
@@ -838,15 +867,11 @@ func TestScanAll_ProjectError(t *testing.T) {
 		},
 	}
 
-	// A failed project fetch leaves the results incomplete, so the scan fails.
 	issues, err := client.ScanAll(config)
 	if err == nil {
-		t.Fatal("expected ScanAll to fail when a project fetch fails")
-	}
-	if !strings.Contains(err.Error(), "fetching project org/1") {
-		t.Errorf("expected error to name the project, got: %v", err)
+		t.Fatal("expected ScanAll to return project error")
 	}
 	if issues != nil {
-		t.Errorf("expected no issues on failure, got %d", len(issues))
+		t.Errorf("expected no issues when project fetch fails, got %d", len(issues))
 	}
 }

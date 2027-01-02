@@ -84,6 +84,21 @@ func (c *Client) baseURL() string {
 	return defaultBaseURL
 }
 
+// RateLimitError reports a GitHub response that explicitly indicates rate
+// limiting. RetryAt is populated when GitHub supplied a reset/retry time.
+type RateLimitError struct {
+	StatusCode int
+	RetryAt    time.Time
+	Body       string
+}
+
+func (e *RateLimitError) Error() string {
+	if !e.RetryAt.IsZero() {
+		return fmt.Sprintf("GitHub rate limit exceeded (HTTP %d), retry after %s", e.StatusCode, e.RetryAt.UTC().Format(time.RFC3339))
+	}
+	return fmt.Sprintf("GitHub rate limit exceeded (HTTP %d)", e.StatusCode)
+}
+
 func (c *Client) sleepFor(d time.Duration) {
 	if d <= 0 {
 		return
@@ -167,9 +182,15 @@ func (c *Client) rateLimitRetryAt(resp *http.Response, body []byte, attempt int)
 // must mention a rate limit.
 func (c *Client) retryAt(h http.Header, body []byte, limited bool, attempt int) (time.Time, bool) {
 	now := c.currentTime()
-	if s := h.Get("Retry-After"); s != "" {
+	if s := strings.TrimSpace(h.Get("Retry-After")); s != "" {
 		if secs, err := strconv.Atoi(s); err == nil && secs >= 0 {
 			return now.Add(time.Duration(secs) * time.Second), true
+		}
+		if when, err := http.ParseTime(s); err == nil {
+			if !when.After(now) {
+				when = now.Add(time.Second)
+			}
+			return when, true
 		}
 	}
 	if h.Get("X-RateLimit-Remaining") == "0" {
@@ -194,22 +215,31 @@ func (c *Client) retryAt(h http.Header, body []byte, limited bool, attempt int) 
 // "GraphQL HTTP"). limitedBody, if set, detects rate limits reported in the
 // body of a 200 response (GraphQL does this).
 func (c *Client) send(b rateBucket, errPrefix string, newReq func() (*http.Request, error), limitedBody func([]byte) bool) ([]byte, error) {
+	body, _, err := c.sendWithHeaders(b, errPrefix, newReq, limitedBody)
+	return body, err
+}
+
+func (c *Client) sendWithHeaders(b rateBucket, errPrefix string, newReq func() (*http.Request, error), limitedBody func([]byte) bool) ([]byte, http.Header, error) {
 	var lastErr error
 	for attempt := 0; attempt < maxAttempts; attempt++ {
 		if err := c.waitTurn(b); err != nil {
 			if lastErr != nil {
-				return nil, fmt.Errorf("%w (last error: %v)", err, lastErr)
+				return nil, nil, fmt.Errorf("%w (last error: %w)", err, lastErr)
 			}
-			return nil, err
+			return nil, nil, err
 		}
 
 		req, err := newReq()
 		if err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 
 		retryAt := c.currentTime().Add(time.Duration(attempt+1) * 5 * time.Second)
-		resp, err := c.HTTPClient.Do(req)
+		httpClient := c.HTTPClient
+		if httpClient == nil {
+			httpClient = http.DefaultClient
+		}
+		resp, err := httpClient.Do(req)
 		if err != nil {
 			lastErr = err
 		} else {
@@ -221,17 +251,18 @@ func (c *Client) send(b rateBucket, errPrefix string, newReq func() (*http.Reque
 			case readErr != nil:
 				lastErr = fmt.Errorf("reading response: %w", readErr)
 			case resp.StatusCode == http.StatusOK && (limitedBody == nil || !limitedBody(body)):
-				return body, nil
+				return body, resp.Header, nil
 			case resp.StatusCode == http.StatusOK:
-				lastErr = fmt.Errorf("%s 200: rate limited: %s", errPrefix, string(body))
 				retryAt, _ = c.retryAt(resp.Header, body, true, attempt)
+				lastErr = &RateLimitError{StatusCode: resp.StatusCode, RetryAt: retryAt, Body: string(body)}
 			default:
 				lastErr = fmt.Errorf("%s %d: %s", errPrefix, resp.StatusCode, string(body))
 				if at, ok := c.rateLimitRetryAt(resp, body, attempt); ok {
 					retryAt = at
+					lastErr = &RateLimitError{StatusCode: resp.StatusCode, RetryAt: retryAt, Body: string(body)}
 				} else if resp.StatusCode < 500 {
 					// Client errors other than rate limits will not succeed on retry.
-					return nil, lastErr
+					return nil, nil, lastErr
 				}
 			}
 		}
@@ -242,12 +273,17 @@ func (c *Client) send(b rateBucket, errPrefix string, newReq func() (*http.Reque
 		fmt.Printf("  %s; retrying (attempt %d/%d)...\n", shorten(lastErr.Error(), 160), attempt+2, maxAttempts)
 		c.holdUntil(b, retryAt)
 	}
-	return nil, fmt.Errorf("giving up after %d attempts: %w", maxAttempts, lastErr)
+	return nil, nil, fmt.Errorf("giving up after %d attempts: %w", maxAttempts, lastErr)
 }
 
 // DoRequest performs an authenticated, paced HTTP GET with retries.
 func (c *Client) DoRequest(reqURL string) ([]byte, error) {
-	return c.send(bucketFor(reqURL), "HTTP", func() (*http.Request, error) {
+	body, _, err := c.doRequestWithHeaders(reqURL)
+	return body, err
+}
+
+func (c *Client) doRequestWithHeaders(reqURL string) ([]byte, http.Header, error) {
+	return c.sendWithHeaders(bucketFor(reqURL), "HTTP", func() (*http.Request, error) {
 		req, err := http.NewRequest("GET", reqURL, nil)
 		if err != nil {
 			return nil, err
@@ -326,14 +362,91 @@ func (c *Client) SearchTextIssues(org string, ts TextSearch) ([]GitHubIssue, err
 	return c.searchAllIssues(fmt.Sprintf("is:open is:issue org:%s in:%s \"%s\"", org, ts.In, ts.Phrase))
 }
 
-// GetOpenPRCount returns the number of open PRs referencing an issue number.
+// timelineEvent is the subset of an issue timeline event needed to identify
+// a referenced pull request. A map is used to deduplicate repeated references
+// to the same PR in the timeline.
+type timelineEvent struct {
+	Event  string `json:"event"`
+	Source *struct {
+		Issue *struct {
+			Number      int       `json:"number"`
+			HTMLURL     string    `json:"html_url"`
+			State       string    `json:"state"`
+			PullRequest *struct{} `json:"pull_request"`
+			Repository  *struct {
+				FullName string `json:"full_name"`
+			} `json:"repository"`
+		} `json:"issue"`
+	} `json:"source"`
+}
+
+// GetOpenPRCount uses GitHub's Core API cross-reference events rather than the
+// Search API. Search is limited to a small rolling quota and the old
+// implementation made one Search request per issue, which exhausted that
+// quota on large mappings. This intentionally counts GitHub-linked references;
+// it does not treat arbitrary text in a PR comment as a link.
 func (c *Client) GetOpenPRCount(repoFullName string, issueNumber int) (int, error) {
-	query := fmt.Sprintf("is:pr is:open repo:%s \"#%d\"", repoFullName, issueNumber)
-	result, err := c.searchIssues(query, 1, 1)
-	if err != nil {
-		return 0, err
+	parts := strings.Split(repoFullName, "/")
+	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
+		return 0, fmt.Errorf("invalid repository name %q", repoFullName)
 	}
-	return result.TotalCount, nil
+
+	seen := make(map[int]bool)
+	count := 0
+	for page := 1; page <= 100; page++ {
+		apiURL := fmt.Sprintf("%s/repos/%s/%s/issues/%d/timeline?per_page=100&page=%d",
+			c.baseURL(), url.PathEscape(parts[0]), url.PathEscape(parts[1]), issueNumber, page)
+
+		data, headers, err := c.doRequestWithHeaders(apiURL)
+		if err != nil {
+			return 0, fmt.Errorf("fetching issue timeline for %s#%d: %w", repoFullName, issueNumber, err)
+		}
+
+		var events []timelineEvent
+		if err := json.Unmarshal(data, &events); err != nil {
+			return 0, fmt.Errorf("parsing issue timeline for %s#%d: %w", repoFullName, issueNumber, err)
+		}
+
+		for _, event := range events {
+			if event.Event != "cross-referenced" {
+				continue
+			}
+			if event.Source == nil || event.Source.Issue == nil || event.Source.Issue.PullRequest == nil {
+				continue
+			}
+			if strings.ToLower(event.Source.Issue.State) != "open" {
+				continue
+			}
+			sourceRepo := ""
+			if event.Source.Issue.Repository != nil {
+				sourceRepo = event.Source.Issue.Repository.FullName
+			}
+			if sourceRepo == "" {
+				sourceRepo = ExtractRepoName(event.Source.Issue.HTMLURL)
+			}
+			if !strings.EqualFold(sourceRepo, repoFullName) {
+				continue
+			}
+			// Pull request numbers are unique within the already matched
+			// repository, including references with different or missing URLs.
+			number := event.Source.Issue.Number
+			if number > 0 && !seen[number] {
+				seen[number] = true
+				count++
+			}
+		}
+
+		// The Link header is authoritative: a full final page has no
+		// next link, and a short page can still have a next page.
+		if !strings.Contains(strings.Join(headers.Values("Link"), ","), `rel="next"`) {
+			break
+		}
+		if page == 100 {
+			return 0, fmt.Errorf("issue timeline for %s#%d exceeds the 10000-event safety limit", repoFullName, issueNumber)
+		}
+	}
+
+	return count, nil
 }
 
 // ScanAll scans every configured organization and project board and returns
@@ -551,6 +664,9 @@ func (c *Client) convertIssue(gh GitHubIssue) (Issue, error) {
 	}
 
 	repoName := ExtractRepoName(gh.HTMLURL)
+	if repoName == "" {
+		return Issue{}, fmt.Errorf("cannot determine repository from issue URL %q", gh.HTMLURL)
+	}
 
 	openPRCount, err := c.GetOpenPRCount(repoName, gh.Number)
 	if err != nil {

@@ -74,8 +74,8 @@ type graphQLProject struct {
 }
 
 type graphQLItems struct {
-	PageInfo graphQLPageInfo     `json:"pageInfo"`
-	Nodes    []graphQLItemNode   `json:"nodes"`
+	PageInfo graphQLPageInfo   `json:"pageInfo"`
+	Nodes    []graphQLItemNode `json:"nodes"`
 }
 
 type graphQLPageInfo struct {
@@ -88,16 +88,16 @@ type graphQLItemNode struct {
 }
 
 type graphQLIssueContent struct {
-	Number     int                `json:"number"`
-	Title      string             `json:"title"`
-	URL        string             `json:"url"`
-	State      string             `json:"state"`
-	CreatedAt  string             `json:"createdAt"`
-	UpdatedAt  string             `json:"updatedAt"`
-	Author     *graphQLAuthor     `json:"author"`
-	Body       string             `json:"body"`
-	Labels     graphQLLabels      `json:"labels"`
-	Repository graphQLRepo        `json:"repository"`
+	Number     int                 `json:"number"`
+	Title      string              `json:"title"`
+	URL        string              `json:"url"`
+	State      string              `json:"state"`
+	CreatedAt  string              `json:"createdAt"`
+	UpdatedAt  string              `json:"updatedAt"`
+	Author     *graphQLAuthor      `json:"author"`
+	Body       string              `json:"body"`
+	Labels     graphQLLabels       `json:"labels"`
+	Repository graphQLRepo         `json:"repository"`
 	Comments   graphQLCommentCount `json:"comments"`
 }
 
@@ -150,6 +150,7 @@ func (c *Client) DoGraphQLRequest(query string, variables map[string]interface{}
 		}
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Accept", "application/json")
+		req.Header.Set("X-GitHub-Api-Version", "2022-11-28")
 		if c.Token != "" {
 			req.Header.Set("Authorization", "Bearer "+c.Token)
 		}
@@ -162,14 +163,15 @@ func (c *Client) DoGraphQLRequest(query string, variables map[string]interface{}
 func graphQLRateLimited(body []byte) bool {
 	var resp struct {
 		Errors []struct {
-			Type string `json:"type"`
+			Type    string `json:"type"`
+			Message string `json:"message"`
 		} `json:"errors"`
 	}
 	if json.Unmarshal(body, &resp) != nil {
 		return false
 	}
 	for _, e := range resp.Errors {
-		if e.Type == "RATE_LIMITED" {
+		if strings.EqualFold(e.Type, "RATE_LIMITED") || strings.Contains(strings.ToLower(e.Message), "rate limit") {
 			return true
 		}
 	}

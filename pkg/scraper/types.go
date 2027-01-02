@@ -92,13 +92,15 @@ type GitHubRepo struct {
 
 // HunterIntelligence contains AI-generated analysis and calculated scores.
 type HunterIntelligence struct {
-	FrictionLevel  string         `json:"friction_level"`
-	TechnicalHint  string         `json:"technical_hint"`
-	BountyTier     string         `json:"bounty_tier"`
-	BountyAmount   int            `json:"bounty_amount"`
-	IsHiddenGem    bool           `json:"is_hidden_gem"`
-	BountyScore    *int           `json:"bounty_score,omitempty"`
-	ScoreBreakdown map[string]int `json:"score_breakdown,omitempty"`
+	FrictionLevel      string         `json:"friction_level"`
+	TechnicalHint      string         `json:"technical_hint"`
+	BountyTier         string         `json:"bounty_tier"`
+	BountyAmount       int            `json:"bounty_amount"`
+	BountyCurrency     *string        `json:"bounty_currency,omitempty"`
+	BountyNativeAmount *int           `json:"bounty_native_amount,omitempty"`
+	IsHiddenGem        bool           `json:"is_hidden_gem"`
+	BountyScore        *int           `json:"bounty_score,omitempty"`
+	ScoreBreakdown     map[string]int `json:"score_breakdown,omitempty"`
 }
 
 // EnrichedIssue represents the final output structure combining raw issue data and AI intelligence.
